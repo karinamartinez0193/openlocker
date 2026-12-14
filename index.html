@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: DRAFTED editorial, sport meets fashion and culture, confident and warm
+   IDEA a sports magazine feature where every girl gets her own locker and her own spread
+   PICTURE home: a row of yellow lockers with one door open; her page: her locker door drawn large with her number
+   COLOUR DRAFTED brand: black ground, pale yellow fields, lilac accents, white
+   TYPE Poppins: 900 uppercase for headlines and numbers, italic 500 for her words
+   LAYOUT laptop: logo bar, yellow hero band with scene, 5 across locker grid; her page is locker art left, story right; phone: stacks, 2 across */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#b8b8b8;--y:#fff7a1;--y2:#ebe08a;--l:#f3c5f6;--yt:#f5ec84;--line:#262626}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.bar img{height:22px;width:auto;display:block}
+.bar a.home{font-weight:800;font-size:14px;text-decoration:none;color:var(--yt);text-transform:uppercase}
+.hero{background:var(--y);color:#000;padding-bottom:0}
+.kicker{font-weight:800;font-size:15px;margin:0 0 10px;text-transform:uppercase}
+h1{font:900 clamp(56px,11vw,140px)/.9 Poppins,sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.03em}
+.drafted{font:italic 500 clamp(22px,3vw,34px)/1.2 Poppins,sans-serif;margin:14px 0 0}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.lede{font-size:17px;margin:0;max-width:32em;background:#fff;color:#000;border:3px solid #000;border-radius:16px;box-shadow:8px 8px 0 #000;padding:24px 28px}
+.lede p{margin:0}.lede .ldT{margin:16px 0 6px;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em}.lede .ldL{margin:0;padding-left:1.1em}.lede .ldL li{margin:4px 0}
+.pog{font-weight:900}
+.scene{display:block;width:100%;height:auto;margin-top:52px}
+h2{font:900 clamp(32px,5vw,52px)/1 Poppins,sans-serif;margin:0 0 20px;text-transform:uppercase;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.locker{background:var(--y);color:#000;border-radius:6px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;position:relative;text-decoration:none;box-shadow:inset 0 0 0 2px var(--y2),inset -10px 0 0 rgba(0,0,0,.05);transition:transform .15s}
+.locker:hover{transform:translateY(-3px)}
+.locker:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vents{display:grid;gap:4px;margin-bottom:4px}
+.vents span{height:4px;border-radius:2px;background:rgba(0,0,0,.25)}
+.num{font-weight:800;font-size:14px;letter-spacing:.04em;opacity:.7;align-self:flex-start}
+.who{font:900 clamp(30px,3vw,42px)/.95 Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.03em;overflow-wrap:anywhere}
+.sport{font-size:14px;font-weight:500}
+.quote{font:italic 500 15px/1.35 Poppins,sans-serif;margin:4px 0 0}
+.qby{font-size:12px;font-weight:800;text-transform:uppercase;margin:6px 0 0}
+.qnote{position:relative;background:var(--l);margin:14px 4px 10px;padding:16px 14px 12px;transform:rotate(-2deg);box-shadow:0 6px 0 -2px rgba(0,0,0,.15);align-self:stretch}
+.qnote::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,255,255,.75);transform:rotate(3deg)}
+.locker:nth-child(even) .qnote{transform:rotate(2deg)}
+.qnote .quote{margin:0}
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+.locker.full .qnote{background:#555;color:#fff}
+.btn.soon{border-color:#555;color:var(--soft);cursor:default}
+.gift{margin-top:32px;border:2px solid var(--l);border-radius:8px;padding:22px}
+.gift h3{font:900 24px/1.1 Poppins,sans-serif;text-transform:uppercase;margin:0 0 8px;color:var(--l)}
+.gift p{margin:0 0 14px;color:#e6e6e6}
+.gift .stores{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.gift .stores a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:var(--l);color:#000;font-weight:800;font-size:14px;text-decoration:none;text-transform:uppercase}
+.gift .stores a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gift .steps2{margin:0 0 14px;padding-left:20px;color:#e6e6e6}
+.gift .steps2 li{margin:4px 0}
+.gift .mail{font-weight:800;color:var(--yt)}
+.handle{position:absolute;right:12px;top:98px;width:8px;height:34px;border-radius:4px;background:rgba(0,0,0,.3)}
+.meet{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;font-weight:900;font-size:16px;letter-spacing:.02em;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.meet::after{content:"→";font-size:18px}
+.meet.shop{background:#ff2d6f;color:#fff}
+.locker:hover .meet{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.locker.full .meet::after{content:none}
+.locker.full .meet{box-shadow:none}
+@media (max-width:560px){.meet{font-size:13px;min-height:46px;gap:5px;padding:0 8px;letter-spacing:0;white-space:nowrap}.meet::after{font-size:14px}}
+.tally{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:24px}
+.tally b{font:900 32px/1 Poppins,sans-serif;color:var(--y);text-transform:uppercase;letter-spacing:-.02em}
+.cells{display:flex;gap:6px}
+.cells i{width:20px;height:30px;border-radius:3px;background:#363636}
+.cells i.on{background:var(--y)}
+.locker.full{background:#363636;color:var(--ink);box-shadow:inset 0 0 0 2px #4a4a4a}
+.locker.full .vents span{background:rgba(255,255,255,.18)}
+.locker.full .handle{background:rgba(255,255,255,.25)}
+.locker.full .meet{background:transparent;color:var(--soft);border:2px solid #555}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid var(--l);color:var(--l);font:900 20px/1 Poppins,sans-serif;padding:6px 10px;white-space:nowrap;background:rgba(0,0,0,.85)}
+.fullMsg{background:#363636;border-radius:6px;padding:16px 18px;margin:0 0 20px}
+.note{color:var(--soft);font-size:14px;margin:16px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{border:1px solid var(--line);border-radius:6px;padding:20px}
+.step h3{font:900 26px/1.1 Poppins,sans-serif;color:var(--yt);margin:0 0 8px;text-transform:uppercase}
+.step p{margin:0;color:#e6e6e6}
+.ybar{background:var(--l);color:#000}
+.ybar .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.ybar h2{margin:0}
+.ybar p{margin:0;font-size:17px}
+.wlc{background:var(--y);color:#000;border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.wlc h3{font:900 clamp(20px,2.4vw,28px)/1.15 Poppins,sans-serif;text-transform:uppercase;margin:0 0 4px}
+.wlc p{margin:0;font-size:15px}
+.wlc .nb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:900;font-size:14px;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:#000;color:var(--y)}
+.wlc .nb:hover{background:#222}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer img{height:16px;width:auto}
+footer .social{display:flex;gap:18px;flex-wrap:wrap}
+footer .social a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+footer .social a:hover{color:var(--y)}
+.her{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.art{background:var(--y);border-radius:8px;padding:20px;position:sticky;top:90px}
+.door2{position:relative;background:#fffbd0;border:12px solid #000;border-radius:10px;padding:26px 28px 24px 40px;color:#000;min-height:520px;display:flex;flex-direction:column;box-shadow:inset 22px 0 0 rgba(0,0,0,.06)}
+.door2 .dv{display:grid;gap:9px;width:62%;margin:0 auto 22px}
+.door2 .dv span{height:8px;border-radius:4px;background:rgba(0,0,0,.22)}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dnum{font:900 clamp(64px,9vw,104px)/.85 Poppins,sans-serif;letter-spacing:-.05em}
+.dsport{background:#000;color:var(--y);font-weight:800;font-size:14px;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(4deg);margin-top:8px;white-space:nowrap}
+.dhandle{position:absolute;right:14px;top:46%;width:12px;height:56px;border-radius:6px;background:rgba(0,0,0,.3)}
+.sticky{position:relative;background:var(--l);margin:26px 18px 26px 4px;padding:30px 22px 20px;transform:rotate(-3deg);box-shadow:0 10px 0 -4px rgba(0,0,0,.18);flex:1;display:flex;flex-direction:column;justify-content:center}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,247,161,.92);transform:rotate(2deg);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.sticky q{font:italic 600 clamp(20px,2.4vw,28px)/1.25 Poppins,sans-serif;quotes:"\201C" "\201D"}
+.sticky .sig{display:block;margin-top:14px;font-weight:800;font-size:15px;text-transform:uppercase}
+.tagl{font:900 clamp(20px,2.2vw,26px)/1.1 Poppins,sans-serif;text-transform:uppercase;margin:0 0 14px;letter-spacing:-.01em}
+.dlogo{display:block;width:150px;height:auto;margin:0 auto}
+.door2.full{background:#3a3a3a;color:#fff}
+.door2.full .dv span{background:rgba(255,255,255,.2)}
+.door2.full .sticky{opacity:.85}
+.door2 .stamp{top:23%;font-size:clamp(26px,3vw,36px);border-width:5px;padding:8px 14px;z-index:2}
+.herTop{font-weight:800;color:var(--yt);margin:0 0 6px;font-size:15px;text-transform:uppercase}
+.herName{font:900 clamp(52px,8vw,104px)/.9 Poppins,sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.03em}
+.herMeta{font-size:18px;font-weight:700;margin:12px 0 28px}
+.bigQuote{font:italic 500 clamp(24px,3vw,34px)/1.25 Poppins,sans-serif;margin:28px 0;padding-left:18px;border-left:4px solid var(--l)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 28px}
+.facts div{background:var(--bg);padding:14px 16px}
+.facts div:last-child:nth-child(odd){grid-column:1 / -1}
+.facts dt{font-size:13px;color:var(--soft);margin:0 0 4px}
+.facts dd{margin:0;font-weight:700}
+.listTitle{font:900 22px/1 Poppins,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.chips li{border:1px solid #444;border-radius:999px;padding:6px 14px;font-size:15px}
+.live{font-size:14px;color:var(--soft);margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--y);cursor:pointer;font-family:inherit;text-transform:uppercase}
+.btn.main{background:var(--y);color:#000}
+.btn.ghost{background:transparent;color:var(--y)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{font-weight:700;text-decoration:none;color:var(--yt);min-height:44px;display:flex;align-items:center}
+.hide{display:none}
+.why{background:var(--y);color:#000}
+.whyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.stat{background:#fff;color:#000;border:3px solid #000;border-radius:16px;box-shadow:8px 8px 0 #000;padding:24px 28px}
+.stat b{display:block;font:900 clamp(56px,8vw,96px)/.9 Poppins,sans-serif;color:#000;text-shadow:5px 5px 0 var(--l);letter-spacing:-.03em;margin-bottom:12px;text-transform:uppercase}
+.stat p{margin:0;font-size:18px;line-height:1.45}
+.src{font-size:13px;margin:24px 0 0}
+.meetP{font-size:18px;max-width:46em;margin:0 0 20px}
+.meetSec .tally{justify-content:center;margin:0}
+.tallyBox{border:2px solid #363636;border-radius:10px;padding:18px 20px;margin:0 0 28px}
+.meetSec h2,.meetSec .priv{text-align:center}
+.meetSec .meetP{text-align:center;margin-left:auto;margin-right:auto}
+.meetSec .note{text-align:center}
+.priv{font-style:italic;color:var(--soft);font-size:15px;margin:0 0 28px}
+@media(max-width:600px){.whyGrid{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.inum{font:900 28px/1 Poppins,sans-serif;color:var(--y);width:1.4em}
+.iname{font-weight:800;font-size:17px;line-height:1.25}
+.imeta{font-size:14px;color:var(--soft);margin-top:2px}
+.colorNote{font-size:15px;color:#e6e6e6;margin:-4px 0 14px}
+.colorNote b{color:var(--y)}
+.icolor{display:inline-block;background:#fff;color:#000;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-right:8px}
+.isize{display:inline-block;background:var(--l);color:#000;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px;margin-right:8px;white-space:nowrap}
+.ibtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.ibtns .btn{min-height:44px;padding:8px 16px;font-size:14px}
+.ibought{font-size:13px;font-weight:800;color:var(--y);text-align:center;min-height:40px;padding:6px 14px;border:2px solid var(--y);border-radius:4px;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ibought:hover{background:var(--y);color:#000}
+.item.claimed .iname,.item.claimed .imeta{opacity:.55}
+.item.claimed .inum{color:#ff2d6f}
+.item.claimed{position:relative}
+.got{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);border:3px solid #fff;color:#fff;background:#ff2d6f;font:900 20px/1 Poppins,sans-serif;padding:5px 12px;text-transform:uppercase;white-space:nowrap;z-index:1}
+.ship{border:2px solid var(--y);border-radius:8px;padding:22px;margin:0 0 20px}
+.ship h3{font:900 24px/1.1 Poppins,sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--y)}
+.ship p{margin:0 0 14px;color:#e6e6e6}
+.ship dl{display:grid;gap:8px;margin:0 0 14px}
+.ship dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;background:#111;border-radius:6px;padding:8px 10px}
+.ship dt{font-size:13px;color:var(--soft)}
+.ship dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.ship .cp{min-height:40px;padding:6px 12px;border-radius:4px;border:2px solid #444;background:transparent;color:#fff;font:800 13px Poppins,sans-serif;cursor:pointer;text-transform:uppercase}
+.ship .cp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ship .warn{color:var(--l);font-size:14px;font-weight:700;margin:0}
+.ship .addr{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#111;border-radius:6px;padding:14px 16px;margin:0 0 12px}
+.ship address{font-style:normal;font-weight:800;line-height:1.45}
+.ship .boxNote{margin:4px 0 10px;font-size:.95em}
+.ship .gmsg{margin:0;font-size:14px;color:var(--soft)}
+.ship .gmsg b{color:#fff}
+.howBox{background:var(--l);color:#000;border-radius:10px;padding:20px;margin:0 0 28px}
+.howT{font:900 22px/1 Poppins,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.homeHow{padding:clamp(20px,3vw,36px)}
+.homeHow .howT{font-size:clamp(28px,4vw,44px);margin-bottom:20px;color:#000}
+.homeHow .steps3 li{font-size:16px;padding:18px}
+.homeHow .steps3 b{font-size:22px}
+.taxNote{margin:20px 0 0;padding:16px 18px;border:2px solid #363636;border-radius:10px;color:#e6e6e6;font-size:15px}
+.taxNote b{color:var(--y)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.steps3 li{background:#fff;border:2px solid #000;border-radius:8px;padding:14px;font-size:15px;color:#111;box-shadow:4px 4px 0 #000}
+.steps3 b{display:block;font:900 18px/1.1 Poppins,sans-serif;color:#000;text-transform:uppercase;margin-bottom:6px}
+.favs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 28px;align-items:start}
+.favs div{border:2px solid #fff;border-radius:8px;padding:12px 14px}
+.favs span{display:block;font-size:13px;color:var(--soft)}
+.favs b{font-weight:800;font-size:16px}
+
+@media(max-width:600px){.item{grid-template-columns:auto minmax(0,1fr)}.ibtns{grid-column:2 / -1;flex-direction:row;align-items:center;gap:10px;margin-top:6px}.ibtns .btn{min-height:40px;padding:6px 22px}.ship dl div{grid-template-columns:minmax(0,1fr) auto}.ship dt{grid-column:1 / -1}.steps3,.favs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.her{grid-template-columns:minmax(0,1fr)}.art{position:static;max-width:420px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.who{font-size:28px}.quote{font-size:14px}.how,.heroGrid,.ybar .wrap{grid-template-columns:minmax(0,1fr)}.handle{top:86px}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.door{transform-box:fill-box;transform-origin:left center;animation:swing 1.6s ease-out .3s both}@keyframes swing{from{transform:scaleX(1)}to{transform:scaleX(.36)}}}
+
+/* LIGHT GIRL PAGES */
+body.herpage{background:#fbf8f1;color:#111}
+body.herpage #herView{--bg:#fbf8f1;--ink:#111;--soft:#4a4a4a;--line:#d9d2c2;font-size:17px}
+body.herpage footer{background:#000}
+body.herpage .herTop,body.herpage .pager a,body.herpage .inum,body.herpage .gift h3,body.herpage .ship h3,body.herpage .herName,body.herpage .listTitle{color:#000}
+body.herpage .herMeta{color:#111}
+body.herpage .priv{color:#4a4a4a}
+body.herpage .colorNote{color:#222;font-size:17px}body.herpage .colorNote b{color:#000;background:#fff7a1;padding:0 4px}
+body.herpage .facts{background:#000;border:3px solid #000;border-radius:12px}body.herpage .facts div{background:#fff}body.herpage .facts dt{color:#4a4a4a}
+body.herpage .favs div{border-color:#000;background:#fff}body.herpage .favs span{color:#4a4a4a}
+body.herpage .ship{border:3px solid #000;background:#fff}body.herpage .ship p,body.herpage .ship .gmsg{color:#333}body.herpage .ship .gmsg b{color:#000}body.herpage .ship .addr{background:#f3efe4}
+body.herpage .gift{border:3px solid #000;background:#fff}body.herpage .gift p,body.herpage .gift .steps2{color:#222}body.herpage .gift .mail{color:#c2185b}
+body.herpage .taxNote{background:#fff;border-color:#d9d2c2;color:#222}body.herpage .taxNote b{color:#000}
+body.herpage .btn.ghost{color:#000;border-color:#000}body.herpage .btn.main{border-color:#000}
+body.herpage .btn:focus-visible{outline-color:#000}
+body.herpage .ibought{color:#000;border-color:#000;background:#fff}body.herpage .ibought:hover{background:#fff7a1}
+body.herpage .icolor{border:1px solid #999}
+body.herpage .iname{font-size:19px}body.herpage .imeta{font-size:15px;color:#333}
+body.herpage .isize,body.herpage .icolor{font-size:14px}
+body.herpage .ibtns .btn,body.herpage .ibought{min-height:48px;font-size:15px}
+/* A notebook */
+body.herpage .list{background:#fff;border:3px solid #000;border-radius:16px;box-shadow:8px 8px 0 #000;padding:4px 22px}
+body.herpage .item{border-bottom:2px dashed #cfc7b5}body.herpage .item:last-child{border-bottom:0}
+
+body.herpage .listTitle{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:26px;margin:0 0 14px}
+body.herpage .listTitle .need{display:inline-block;font:900 17px/1 Poppins,sans-serif;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:#ff2d6f;color:#fff;border:3px solid #000}
+/* 3 Lilac dream */
+body.herpage.v3{background:#fbf0fc}body.herpage.v3 #herView{background:#fbf0fc;--bg:#fbf0fc}
+body.herpage.v3 .list{box-shadow:8px 8px 0 #ff2d6f}
+body.herpage.v3 .inum{color:#000;background:#fff7a1;border:2px solid #000;border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px}
+body.herpage.v3 .listTitle .lt{background:linear-gradient(transparent 55%,#f3c5f6 55%);padding:0 4px}
+body.herpage.v3 .facts div{background:#fff}body.herpage.v3 .facts{box-shadow:6px 6px 0 #f3c5f6}
+body.herpage.v3 .favs div{background:#fff7a1}
+
+
+/* Card A next girl */
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pager a.pcard{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #ff2d6f;border-radius:12px;padding:14px;color:#000;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;transition:transform .15s}
+.pager a.pcard:hover{transform:translate(-2px,-2px)}
+.pager a.pcard.next{text-align:right;align-items:flex-end}
+.pdir{font:800 13px Poppins,sans-serif;text-transform:uppercase}
+.pname{font:900 22px/1.05 Poppins,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.psub{font-weight:700;font-size:14px}
+.pager a.pall{grid-column:1/-1;justify-content:center;font-weight:800;color:#000;text-decoration:underline;text-underline-offset:3px}
+/* mini locker counter, light section */
+.meetSec{background:var(--secbg);color:#111}
+.meetSec h2{color:#000}.meetSec .meetP{color:#111}.meetSec .priv,.meetSec .note{color:#4a4a4a}
+.meetSec .tallyBox{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #ff2d6f;border-radius:14px;padding:18px 16px}
+.meetSec .tally{flex-direction:column;gap:14px}
+.meetSec .tally b{color:#000;font-size:clamp(24px,4vw,32px);text-align:center}
+.meetSec .tally .hl{background:var(--hl);padding:0 6px}
+.meetSec .cells{gap:5px;flex-wrap:wrap;justify-content:center}
+.meetSec .cells i{position:relative;width:26px;height:46px;border-radius:3px;background:#fff7a1;border:2px solid #000}
+.meetSec .cells i::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:5px;border-top:2px solid rgba(0,0,0,.35);border-bottom:2px solid rgba(0,0,0,.35)}
+.meetSec .cells i.on{background:#ff2d6f}
+.meetSec .cells i.on::before{display:none}
+.meetSec .cells i.on::after{content:"✓";position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#fff;font:900 15px Poppins,sans-serif}
+.meetSec .locker{box-shadow:inset 0 0 0 3px #000,inset -10px 0 0 rgba(0,0,0,.05)}
+.meetSec .locker.full{background:#ddd8cb;color:#000;box-shadow:inset 0 0 0 3px #000}
+.meetSec .locker.full .meet{color:#333;border-color:#999}
+.meetSec .locker.full .vents span{background:rgba(0,0,0,.18)}
+.meetSec .locker.full .handle{background:rgba(0,0,0,.3)}
+body.sec-cream{--secbg:#fbf8f1;--hl:#fff7a1}
+body.sec-lilac{--secbg:#fbf0fc;--hl:#f3c5f6}
+
+
+/* Fill her locker */
+.fillWrap{margin:0 0 30px}
+.fillHead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.fillHead .listTitle{margin:0}
+.fillHead .fcount{background:#ff2d6f;color:#fff;font:900 15px/1 Poppins,sans-serif;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:2px solid #000}
+.fillSub{margin:0 0 14px;color:#000;font-size:15px}
+.flocker{background:#fff;border:10px solid #000;border-radius:12px;box-shadow:8px 8px 0 #ff2d6f;overflow:hidden;color:#000}
+.flocker .ftop{display:flex;justify-content:space-between;align-items:center;background:#000;color:var(--y);padding:6px 12px 10px;font:900 14px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flocker .fvents{display:flex;gap:6px}
+.flocker .fvents i{display:block;width:26px;height:5px;border-radius:3px;background:#3a3a3a}
+.fshelf{display:grid;gap:8px;padding:16px 14px 0;border-bottom:8px solid #000;background:linear-gradient(#fff,#f6f3f8)}
+.fshelf + .fshelf{border-top:0}
+.fslot{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 2px 10px;min-width:0}
+.fslot::before{content:"";position:absolute;top:0;left:50%;width:14px;height:8px;margin-left:-7px;border-radius:0 0 7px 7px;background:#000}
+.fslot svg{width:100%;max-width:104px;aspect-ratio:1;overflow:visible}
+.fslot .flab{margin-top:6px;font:800 12px/1.15 Poppins,sans-serif;text-transform:uppercase;text-align:center;color:#8f8a99}
+.fslot svg *{fill:#f1eef4;stroke:#aaa4b5;stroke-width:2.5;stroke-dasharray:5 4;stroke-linejoin:round;stroke-linecap:round}
+.fslot svg .d{fill:none}
+.fslot.in svg *{fill:var(--m);stroke:#000;stroke-width:3;stroke-dasharray:none}
+.fslot.in svg .a{fill:var(--a)}
+.fslot.in svg .d{fill:none}
+.fslot.in .flab{color:#000}
+.fslot .fchk{display:none}
+.fslot.in .fchk{display:flex;position:absolute;top:10px;right:6px;width:26px;height:26px;border-radius:50%;background:#ff2d6f;border:2px solid #000;color:#fff;align-items:center;justify-content:center;font:900 14px/1 Poppins,sans-serif;z-index:1}
+.ffoot{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#000}
+.ffoot .fbar{flex:1;height:12px;border-radius:6px;background:#3a3a3a;overflow:hidden}
+.ffoot .fbar b{display:block;height:100%;background:linear-gradient(90deg,#ff2d6f,var(--l));border-radius:6px}
+.ffoot span{color:#fff;font:900 13px/1 Poppins,sans-serif;text-transform:uppercase;white-space:nowrap}
+.flocker.isfull{box-shadow:8px 8px 0 var(--y2)}
+@media(prefers-reduced-motion:no-preference){.fslot.in svg{animation:fpop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 120ms + 200ms)}.fslot.in .fchk{animation:fpop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 120ms + 600ms)}@keyframes fpop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}}
+@media(max-width:600px){.fslot .flab{font-size:11px}.fshelf{padding:14px 8px 0;gap:4px}}
+
+/* Open locker with gear inside */
+.art:has(.door2.open){padding-right:52px}
+.door2.open{padding:22px 18px 18px;background:#f3eedb;box-shadow:inset 0 16px 22px -12px rgba(0,0,0,.35),inset 16px 0 22px -12px rgba(0,0,0,.25),inset -10px 0 18px -12px rgba(0,0,0,.2)}
+.door2.open .sticky{flex:none;margin:18px 10px 18px 6px;padding:24px 18px 16px}
+.door2.open .sticky q{font-size:clamp(17px,1.8vw,22px)}
+.door2.open .tagl{font-size:clamp(16px,1.7vw,20px);margin-bottom:10px}
+.door2.open .sticky .sig{font-size:13px}
+.door2.open .dnum{font-size:clamp(52px,7vw,84px)}
+.inside{margin:4px -18px 0}
+.inside .fshelf{background:transparent;border-bottom:8px solid #000;padding:10px 12px 0;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.inside .fslot svg{max-width:96px}
+.inside .fslot .flab{color:#8f8a99}
+.inside .fslot.in .flab{color:#000}
+.ifoot{display:flex;align-items:center;gap:10px;margin:16px 0 16px}
+.ifoot .fcount{background:#ff2d6f;color:#fff;font:900 13px/1 Poppins,sans-serif;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:2px solid #000;white-space:nowrap}
+.ifoot .fbar{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.12);border:2px solid #000;overflow:hidden}
+.ifoot .fbar b{display:block;height:100%;background:linear-gradient(90deg,#ff2d6f,var(--l))}
+.ifoot .fleft{font:900 13px/1 Poppins,sans-serif;text-transform:uppercase;white-space:nowrap}
+.door2.open .dlogo{width:130px;margin-top:auto}
+.odoor{position:absolute;top:-12px;bottom:-12px;right:-48px;width:36px;height:calc(100% + 24px);overflow:visible}
+
+/* Two lockers: closed front + opened */
+.art:has(.pair){position:static;padding:18px 46px 18px 16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.door2.mini{border-width:9px;padding:16px 12px 14px 16px;min-height:0}
+.door2.mini .dv{width:70%;gap:6px;margin-bottom:14px}
+.door2.mini .dv span{height:6px}
+.door2.mini .dtop{flex-direction:column;gap:6px}
+.door2.mini .dnum{font-size:clamp(40px,4.6vw,60px)}
+.door2.mini .dsport{font-size:11px;padding:4px 9px;margin-top:0}
+.door2.mini .sticky{margin:16px 2px 16px 0;padding:20px 12px 12px;flex:1}
+.door2.mini .sticky::before{width:64px;height:18px;margin-left:-32px;top:-9px}
+.door2.mini .sticky q{font-size:clamp(14px,1.35vw,17px)}
+.door2.mini .tagl{font-size:clamp(12px,1.15vw,14px);margin-bottom:8px}
+.door2.mini .sticky .sig{font-size:10.5px;margin-top:10px}
+.door2.mini .dlogo{width:88px}
+.door2.mini .dhandle{right:6px;width:9px;height:42px}
+.door2.open.mini{padding:12px 10px 12px;display:flex;flex-direction:column}
+.otop{display:flex;justify-content:space-between;align-items:center;gap:6px;font:900 13px/1 Poppins,sans-serif;text-transform:uppercase;margin-bottom:6px}
+.otop .fcount{background:#ff2d6f;color:#fff;font:900 11px/1 Poppins,sans-serif;padding:5px 8px;border-radius:999px;border:2px solid #000;white-space:nowrap}
+.door2.open.mini .inside{margin:0 -10px;flex:1;display:flex;flex-direction:column}
+.door2.open.mini .fshelf{padding:8px 6px 0;gap:6px;flex:1;align-content:center}
+.door2.open.mini .fslot{padding:12px 0 8px}
+.door2.open.mini .fslot svg{max-width:74px}
+.door2.open.mini .fslot .flab{font-size:10px}
+.door2.open.mini .fchk{width:20px;height:20px;font-size:11px;top:8px;right:2px}
+.door2.open.mini .ifoot{margin:10px 0 0;gap:6px}
+.door2.open.mini .fleft{font-size:11px}
+.door2.open.mini .odoor{right:-42px;width:32px;top:-9px;bottom:-9px;height:calc(100% + 18px)}
+@media(max-width:760px){.art:has(.pair){max-width:520px}}
+@media(max-width:600px){.art:has(.pair){padding:12px 38px 12px 10px;max-width:none}.pair{gap:4px}.door2.mini{padding:12px 8px 10px 10px}.door2.mini .dhandle{display:none}.door2.mini .sticky{padding:16px 9px 10px;margin:12px 0}.door2.mini .sticky q{font-size:13px;line-height:1.25}.door2.mini .tagl{font-size:11px}.door2.mini .sticky .sig{font-size:9.5px}.door2.mini .dlogo{width:72px}.otop>span:first-child{display:none}.otop{justify-content:center}.door2.open.mini .odoor{right:-34px;width:26px}}
+
+/* Wide locker strip layout */
+.herv2 .herHead{margin-bottom:22px}
+.herv2 .art{position:static;max-width:none;padding:26px 60px 26px 26px;margin:0 0 36px}
+.herv2 .art:has(.pair){padding:26px 60px 26px 26px}
+.herv2 .art > div{max-width:940px;margin:0 auto}
+.herv2 .art:not(:has(.pair)) > div{max-width:480px}
+.herv2 .pair{gap:10px}
+.herv2 .door2.mini{border-width:12px;padding:22px 26px 20px 30px}
+.herv2 .door2.mini .dtop{flex-direction:row}
+.herv2 .door2.mini .dnum{font-size:clamp(56px,6vw,88px)}
+.herv2 .door2.mini .dsport{font-size:13px;padding:6px 12px;margin-top:8px}
+.herv2 .door2.mini .sticky{margin:22px 14px 20px 4px;padding:26px 20px 16px}
+.herv2 .door2.mini .sticky::before{width:86px;height:22px;margin-left:-43px;top:-11px}
+.herv2 .door2.mini .sticky q{font-size:clamp(17px,1.7vw,22px)}
+.herv2 .door2.mini .tagl{font-size:clamp(14px,1.4vw,18px)}
+.herv2 .door2.mini .sticky .sig{font-size:12.5px}
+.herv2 .door2.mini .dlogo{width:120px}
+.herv2 .door2.mini .dhandle{right:12px;width:11px;height:52px;display:block}
+.herv2 .door2.open.mini{padding:16px 16px 16px}
+.herv2 .otop{font-size:15px;margin-bottom:8px}
+.herv2 .otop .fcount{font-size:13px;padding:6px 10px}
+.herv2 .door2.open.mini .inside{margin:0 -16px}
+.herv2 .door2.open.mini .fshelf{padding:10px 12px 0;gap:8px}
+.herv2 .door2.open.mini .fslot svg{max-width:92px}
+.herv2 .door2.open.mini .fslot .flab{font-size:11.5px}
+.herv2 .door2.open.mini .fchk{width:24px;height:24px;font-size:13px}
+.herv2 .door2.open.mini .fleft{font-size:13px}
+.herv2 .door2.open.mini .odoor{right:-50px;width:38px;top:-12px;bottom:-12px;height:calc(100% + 24px)}
+.herCols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.herv2 .pager{margin-top:28px}
+@media(max-width:860px){.herCols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .herv2 .art,.herv2 .art:has(.pair){padding:14px 44px 14px 12px}
+ .herv2 .pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .herv2 .door2.mini .sticky q{font-size:17px}
+ .herv2 .door2.mini .tagl{font-size:14px}
+ .herv2 .door2.mini .sticky .sig{font-size:11.5px}
+ .herv2 .otop>span:first-child{display:inline}.herv2 .otop{justify-content:space-between}
+ .herv2 .door2.open.mini .odoor{right:-38px;width:28px}
+ .herv2 .door2.mini{padding:16px 18px 16px 20px}
+ .herv2 .door2.mini .dhandle{display:block}
+ .herv2 .door2.open.mini{padding:14px}
+ .herv2 .door2.open.mini .inside{margin:0 -14px}
+}
+
+/* Stacked lockers in the left column */
+.stackv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"art head" "art body" "pager pager";column-gap:clamp(20px,4vw,56px);align-items:start}
+.stackv .herHead{grid-area:head}
+.stackv .art,.stackv .art:has(.pair){grid-area:art;margin:0;padding:20px 54px 20px 18px}
+.stackv .art > div{max-width:none}
+.stackv .herCols{grid-area:body;grid-template-columns:minmax(0,1fr)}
+.stackv .pager{grid-area:pager}
+.stackv .pair{grid-template-columns:minmax(0,1fr);gap:16px}
+.stackv .door2.mini .sticky q{font-size:clamp(17px,1.8vw,22px)}
+@media(max-width:760px){.stackv{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "art" "body" "pager"}.stackv .art,.stackv .art:has(.pair){margin:0 0 28px}}
+@media(max-width:640px){.stackv .art,.stackv .art:has(.pair){padding:14px 44px 14px 12px}}
+
+/* Mobile: Buy it and I bought this sit side by side, same width and height, text centered */
+@media(max-width:600px){
+body .item .ibtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;width:100%}
+body .item .ibtns > .btn, body .item .ibtns > .ibought{width:100%;min-height:52px;height:52px;padding:0 10px;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:14px;line-height:1}
+body .item .ibtns > .got{grid-column:1 / -1;text-align:center}
+}
+@media(max-width:380px){body .item .ibtns > .btn, body .item .ibtns > .ibought{font-size:12.5px;padding:0 6px}}
+@media(max-width:340px){body .item .ibtns > .btn, body .item .ibtns > .ibought{font-size:11px;padding:0 4px;letter-spacing:0}}
+/* Mobile: tally lockers in two even rows, 5 on top and 6 below */
+@media(max-width:600px){
+.meetSec .cells{flex-wrap:wrap;justify-content:center;row-gap:3px}
+.meetSec .cells i:nth-child(n+6){order:2}
+.meetSec .cells::after{content:"";flex-basis:100%;height:0;order:1}
+}
+
+/* ===== Her sizes ===== */
+.szCard{border:3px solid #000;border-radius:12px;background:#fff;padding:18px 18px 8px;margin:0 0 26px;box-shadow:6px 6px 0 #ff2d6f}
+.szHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.szHead b{font:900 24px/1 Poppins,sans-serif;text-transform:uppercase;background:var(--l);padding:4px 8px}
+.szHead span{font-size:14px;color:#444}
+.szRow{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:2px dashed #cfc7b5}
+.szRow:first-of-type{border-top:0}
+.szVal{font:900 19px/1.15 Poppins,sans-serif;background:#000;color:var(--y);border-radius:8px;padding:10px 12px;text-align:center}
+.szFor{font-size:15px;line-height:1.35;color:#222}
+.szFor b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#777;margin-bottom:2px}
+/* Version C: locker tag tiles */
+.szTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.szTile{background:var(--y);border:2px solid #000;border-radius:10px;padding:14px 12px;text-align:center}
+.szTile .v{font:900 22px/1.1 Poppins,sans-serif;display:block;margin-bottom:6px}
+.szTile .f{font-size:13px;line-height:1.3;color:#333;display:block}
+.szTile.wide{grid-column:1 / -1;text-align:left}
+.szTile.wide .v{font-size:16px;text-transform:uppercase;margin-bottom:8px}
+.szSet{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.4}
+.szSet li{padding:4px 0;border-top:1px solid rgba(0,0,0,.12)}
+.szSet li:first-child{border-top:0}
+/* Version B: size bar on each item */
+body.szB .item .isize{display:none}
+.szBar{display:flex;align-items:center;gap:10px;margin:8px 0 4px;background:#000;color:var(--y);border-radius:8px;padding:9px 12px;font:900 17px/1.15 Poppins,sans-serif}
+.szBar small{font:800 11px/1 Poppins,sans-serif;letter-spacing:.08em;color:#fff;background:#ff2d6f;padding:5px 7px;border-radius:4px;flex:none}
+.szBarSet{margin:6px 0 2px;font-size:14px;line-height:1.4;color:#222}
+.szBarSet li{margin-left:18px}
+/* preview switcher */
+#szSwitch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;gap:6px;background:#000;padding:6px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#szSwitch button{white-space:nowrap;font:800 13px Poppins,sans-serif;border:0;border-radius:999px;padding:9px 14px;background:#333;color:#fff;cursor:pointer}
+#szSwitch button.on{background:var(--y);color:#000}
+@media(max-width:600px){.szRow{grid-template-columns:minmax(0,46%) minmax(0,1fr)}.szVal{font-size:17px}.szTile .v{font-size:19px}.szHead b{font-size:21px}}
+
+/* ===== Item specs: size and color ===== */
+.spD{margin:8px 0 2px;font-size:16px;line-height:1.5}
+.spD span{font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:#555;display:inline-block;min-width:58px}
+.spD b{font-weight:800;color:#000;background:var(--l);padding:1px 6px;border-radius:4px}
+.spE{display:grid;grid-template-columns:1fr 1fr;border:2px solid #000;border-radius:8px;overflow:hidden;margin:8px 0 4px;background:#fff}
+.spE div{padding:8px 10px}
+.spE div+div{border-left:2px solid #000}
+.spE span{display:block;font:800 11px/1 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777;margin-bottom:5px}
+.spE b{font:900 16px/1.2 Poppins,sans-serif;color:#000}
+.spE div:first-child{background:var(--y)}
+.spF{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.spF .c{border-radius:999px;padding:6px 14px;font:800 15px/1.2 Poppins,sans-serif;color:#000}
+.spF .c i{font-style:normal;font-weight:600}
+.spF .sz{background:var(--l)}
+.spF .cl{background:#fff;border:2px solid #000}
+.spSet{margin:6px 0 2px 18px;padding:0;font-size:14px;line-height:1.45;color:#222}
+.spStore{font-size:14px;color:#555;margin-top:4px}
+body .item .imeta{display:none}
+
+/* Desktop: locker art stays in view while scrolling her story and list */
+@media(min-width:761px){
+.stackv .art,.stackv .art:has(.pair){position:sticky;top:var(--artTop,96px);align-self:start}
+}
+
+/* ===== Progress tag on home locker cards ===== */
+.tg1{position:absolute;top:-10px;right:-8px;z-index:3;width:78px;height:78px;border-radius:50%;background:#ff2d6f;color:#fff;border:3px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font:900 13px/1.05 Poppins,sans-serif;text-transform:uppercase;transform:rotate(12deg);box-shadow:3px 3px 0 #000}
+.tg2{display:flex;flex-direction:column;gap:5px;margin:2px 0 4px}
+.tg2bar{height:12px;border:2px solid #000;border-radius:999px;background:#fff;overflow:hidden}
+.tg2bar i{display:block;height:100%;background:#ff2d6f}
+.tg2 span{font:800 13px/1.1 Poppins,sans-serif;text-transform:uppercase;color:#000}
+.tg2 b{color:#ff2d6f}
+.tg3{align-self:flex-start;white-space:nowrap;background:#000;color:var(--y);font:900 12px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-radius:999px;margin:2px 0 4px}
+@media(max-width:560px){.tg1{width:62px;height:62px;font-size:11px;top:-8px;right:-6px}.tg3{font-size:9.5px;padding:7px 8px;letter-spacing:0}.tg2 span{font-size:11px}}
+
+.tgS{position:absolute;z-index:3;pointer-events:none}
+.tgStar{top:-18px;right:-16px;width:96px;height:96px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpolygon%20points%3D%2250.0%2C2.0%2058.5%2C13.0%2070.8%2C6.8%2073.7%2C20.3%2087.5%2C20.1%2084.2%2C33.5%2096.8%2C39.3%2088.0%2C50.0%2096.8%2C60.7%2084.2%2C66.5%2087.5%2C79.9%2073.7%2C79.7%2070.8%2C93.2%2058.5%2C87.0%2050.0%2C98.0%2041.5%2C87.0%2029.2%2C93.2%2026.3%2C79.7%2012.5%2C79.9%2015.8%2C66.5%203.2%2C60.7%2012.0%2C50.0%203.2%2C39.3%2015.8%2C33.5%2012.5%2C20.1%2026.3%2C20.3%2029.2%2C6.8%2041.5%2C13.0%22%20fill%3D%22%23fff%22%20stroke%3D%22%23ff2d6f%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22miter%22/%3E%3C/svg%3E") center/contain no-repeat;display:flex;align-items:center;justify-content:center;transform:rotate(14deg)}
+.tgStar span{font:900 13px/1.05 Poppins,sans-serif;text-transform:uppercase;color:#000;text-align:center}
+.tgTape{top:10px;right:-10px;background:var(--l);color:#000;font:900 12px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;border:2px solid #000;transform:rotate(8deg);box-shadow:3px 3px 0 #000;white-space:nowrap}
+.tgSoClose{top:-14px;right:-12px;width:96px;height:96px;border-radius:50%;background:#000;color:#fff;border:3px solid var(--y);outline:3px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 11px/1.1 Poppins,sans-serif;text-transform:uppercase;transform:rotate(-10deg)}
+.tgSoClose b{display:block;color:var(--y);font:900 13px/1.05 Poppins,sans-serif;margin-bottom:2px}
+@media(max-width:560px){.tgStar{width:76px;height:76px;top:-14px;right:-12px}.tgStar span{font-size:10.5px}.tgTape{font-size:10px;padding:7px 9px;top:6px;right:-8px}.tgSoClose{width:80px;height:80px;font-size:8.5px}.tgSoClose b{font-size:10.5px}}
+
+.gcBar{grid-column:1 / -1;margin-top:12px;background:#fff7a1;border:3px solid #000;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:#000}
+.gcBar p{margin:0;font-size:14px;line-height:1.45}
+.gcTop{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:15px}
+.gcTrack{height:22px;background:#fff;border:3px solid #000;border-radius:999px;overflow:hidden}
+.gcTrack i{display:block;height:100%;background:#ff2d6f;border-right:3px solid #000;box-sizing:border-box}
+.gcGoal{display:block;margin-top:4px;font-size:12.5px;color:#444}
+.gcGo{align-self:flex-start;font:800 14px/1 Poppins,sans-serif;text-transform:uppercase;background:#ff2d6f;color:#fff;border:3px solid #000;border-radius:6px;min-height:46px;padding:0 18px;cursor:pointer}
+.gcGo:hover{background:#e0245f}.gcGo:focus-visible{outline:3px solid #000;outline-offset:2px}
+.gcBar.done{background:#ff2d6f;color:#fff}
+
+.r2Kick{display:inline-block;background:#ff2d6f;color:#000;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:5px 12px;border-radius:999px;border:2px solid #000;margin:0 0 10px}
+.secHead{list-style:none;display:flex;flex-direction:column;gap:2px;margin:18px 0 8px;padding:0;border:0;background:none}
+.secHead span{font:900 20px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.secHead small{font-size:13px;opacity:.75}
+.secHead.mvp{margin-top:0}.secHead.mvp span{color:#000}
+.mvpItem{background:#f3c5f6!important;color:#000!important;border:3px solid #000!important;border-radius:14px!important;box-shadow:6px 6px 0 #fff7a1;padding:14px!important;margin-bottom:6px}
+.mvpItem .inum{background:#000!important;color:#f3c5f6!important}
+.mvpItem{padding:14px 8px!important}.mvpItem .spF .c.sz{background:#fff}.mvpItem .ibtns>*{padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
+.grid{grid-auto-flow:row dense}
+.newTag{position:absolute;z-index:4;top:-14px;right:-14px;width:58px;height:58px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid #ff2d6f;box-shadow:2px 2px 0 #ff2d6f;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);font:900 13px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#000}
+.subHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 0 14px;color:#000}
+.subHead h3{margin:0;font:900 22px/1.1 Poppins,sans-serif;text-transform:uppercase}
+.subHead span{font-weight:700;font-size:14px;color:#444}
+.fullShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:6px}
+.miniL{display:block;background:#ddd8cb;border:3px solid #000;border-radius:8px;padding:10px 8px;text-decoration:none;color:#000;position:relative}
+.miniL b{display:block;font:900 20px/1 Poppins,sans-serif}.miniL span{display:block;font-weight:800;font-size:12px;margin-top:4px}
+.miniL i{display:inline-block;margin-top:6px;font-style:normal;background:#000;color:#fff7a1;font:900 10px/1 Poppins,sans-serif;padding:4px 6px;border-radius:999px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.chips2 button{font:800 14px/1 Poppins,sans-serif;padding:10px 14px;border:2.5px solid #000;border-radius:999px;background:#fff;color:#000;cursor:pointer}
+.chips2 button.on{background:#000;color:#fff7a1}
+.chips2 button b{background:#ff2d6f;color:#000;border-radius:999px;padding:2px 7px;margin-left:6px;font-size:12px}
+@media(max-width:1000px){.fullShelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.fullShelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sisPair{grid-column:span 2;background:#ff2d6f;border:3px solid #000;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.sisHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#000}
+.sisTag{display:inline-block;background:#000;color:#fff7a1;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:5px 10px;border-radius:999px}
+.sisSub{font-weight:800;font-size:13px}
+.sisRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.sisRow::after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #000;display:grid;place-items:center;font-size:15px;color:#ff2d6f;z-index:2}
+.sisCard{display:block;background:#fff;color:#000;border:3px solid #ff2d6f;border-radius:12px;padding:14px;margin:0 0 18px;text-decoration:none;box-shadow:4px 4px 0 #ff2d6f}
+.sisCard b{display:block;font-size:22px;font-weight:900;margin:8px 0 4px}
+.sisCard span:last-child{font-size:14px;font-weight:600}
+.spF .c.pr{background:#000;color:#fff7a1}.spF .c.pr i{color:#fff7a1}
+.priceNote{font-size:13px;color:#555;margin:-6px 0 14px}
+.openNow{display:inline-block;font:800 15px/1.2 Poppins,sans-serif;color:#000;background:#f3c5f6;border:2.5px solid #000;border-radius:999px;padding:8px 16px;text-decoration:none;box-shadow:3px 3px 0 #000;transition:transform .12s,box-shadow .12s}.openNow:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000}
+.cells i.stack{width:40px;box-shadow:4px -4px 0 -1px #ff2d6f,4px -4px 0 1px #000,8px -8px 0 -1px #ff2d6f,8px -8px 0 1px #000;margin:8px 14px 0 0}
+.cells i.stack::before,.cells i.stack::after{display:none!important}
+.cells i.stack span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 13px/1 Poppins,sans-serif;color:#fff}
+.qSec{background:#fbeffb!important;color:#000!important;padding:56px 0 64px;overflow:hidden}
+.qSec h2{text-align:center;color:#000!important;margin:4px 0 26px}
+.qKick{text-align:center;margin:0;font:800 13px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#000}
+.qViewport{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.qTrack{display:flex;align-items:flex-start;gap:22px;width:max-content;animation:qScroll 50s linear infinite;padding:10px 0 18px}
+.qViewport:hover .qTrack{animation-play-state:paused}
+@keyframes qScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.qCard{margin:0;width:320px;flex:none;background:#f3c5f6;border:0;padding:26px 22px 18px;box-shadow:4px 6px 0 rgba(0,0,0,.12);position:relative;font:italic 500 16px/1.45 Poppins,sans-serif;color:#000}
+.qCard:nth-child(3n+2){transform:rotate(1.6deg)}.qCard:nth-child(3n){transform:rotate(-1.4deg)}.qCard:nth-child(3n+1){transform:rotate(.6deg)}
+.qCard::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.65);transform:rotate(-2deg)}
+.qCard:nth-child(3n+1){background:#fff7a1}.qCard:nth-child(3n+2){background:#f3c5f6}.qCard:nth-child(3n){background:#fff;border:3px solid #ff2d6f}
+.qCard p{margin:0 0 14px}
+.qCard small{display:block;font:800 12px/1.3 Poppins,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.qTrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.chips2{gap:12px;margin-bottom:26px}
+.chips2 button{background:#fff;color:#000;border:2.5px solid #000;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s}
+.chips2 button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+.chips2 button.on{background:#f3c5f6;color:#000;transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.chips2 button b{background:#f3c5f6;color:#000;border:2px solid #000;padding:1px 7px;transition:background .12s}
+.chips2 button.on b{background:#fff}
+.sisPair{background:#fff!important;border:3px solid #ff2d6f!important}
+.sisTag{background:#fff7a1!important;color:#000!important;border:2px solid #000}
+.sisSub{color:#000}
+@media(max-width:600px){.sisPair{grid-column:1/-1}}
+
+.heroB{text-align:center}
+.heroB h1{margin:0}
+.hbT{margin:18px auto 0;max-width:820px;text-wrap:balance;font:italic 700 clamp(22px,3vw,36px)/1.3 Poppins,sans-serif}
+.hbT em{font-style:italic;font-weight:900;background:#ff2d6f;color:#fff;padding:0 .25em;border-radius:8px;white-space:nowrap}
+.hbIn{max-width:820px;margin:24px auto 0;font-size:19px;text-wrap:pretty}
+.hbRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px;text-align:left}
+.hbC{background:#fff;color:#000;border:3px solid #000;border-radius:16px;box-shadow:6px 6px 0 #000;padding:18px}
+.hbC b{display:block;font-size:20px;font-weight:900}
+.hbN{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#000;color:#fff7a1;font-weight:900;margin-bottom:8px}
+.hbTax{margin:22px auto 0;max-width:820px;color:#000;border-color:#000;text-align:left}.hbTax b{color:#000}
+.footTax{margin:6px 0 0;font-size:13px;color:var(--soft);max-width:60em}.footTax b{color:#fff}
+.nomSec{background:#000;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}.nomSec .wlc{margin:0 auto;max-width:1240px;border:3px solid #fff7a1}
+.herNom{margin:24px 0 0}
+@media(max-width:600px){.hbRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.hbC{padding:12px;border-width:2px;border-radius:12px;box-shadow:4px 4px 0 #000;font-size:13px;line-height:1.35}.hbC b{font-size:16px;margin-bottom:2px}.hbN{width:24px;height:24px;font-size:13px;margin-bottom:6px}.hbIn{font-size:16px}}
+.scene{aspect-ratio:4/1}@media(max-width:900px){.scene{aspect-ratio:auto;height:240px}}@media(max-width:600px){.scene{height:200px;margin-top:36px}}
+.why h2{text-align:center;font-size:clamp(36px,6vw,72px);margin-bottom:28px}.why h2::after{content:"";display:block;width:90px;height:8px;border-radius:4px;background:#ff2d6f;margin:14px auto 0}
+.why .whyGrid{max-width:980px;margin:0 auto;gap:20px}
+.why .stat{box-shadow:6px 6px 0 #000;padding:18px 22px}
+.why .stat b{font-size:clamp(46px,6.5vw,76px);margin-bottom:8px}
+.why .stat p{font-size:16px}
+.why .src{text-align:center}
+@media(max-width:600px){.why .stat{padding:14px 16px}.why .stat p{font-size:14px}}
+
+.meetSec .cellsBar,.meetSec .barFrac{display:none}
+@media(min-width:701px){
+.meetSec .tally{flex-direction:column}
+.meetSec .cells{display:none}
+.meetSec .cellsBar{display:flex;gap:10px;width:100%;align-self:stretch;margin-top:6px}
+.meetSec .cellsBar i{position:relative;flex:1;height:84px;border-radius:4px;background:#fff7a1;border:3px solid #000}
+.meetSec .cellsBar i::before{content:"";position:absolute;left:12%;right:12%;top:9px;height:7px;border-top:3px solid rgba(0,0,0,.35);border-bottom:3px solid rgba(0,0,0,.35)}
+.meetSec .cellsBar i.on{background:#ff2d6f}
+.meetSec .cellsBar i.on::before{display:none}
+.meetSec .cellsBar i.on::after{content:"✓";position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font:900 22px Poppins,sans-serif}
+.meetSec .barFrac{display:block;margin:4px 0 0;font:900 17px Poppins,sans-serif;text-align:center}
+.meetSec .tallyBox{padding:26px 28px}
+}
+/*g*/.grpHead{list-style:none;font-weight:800;font-size:14px;text-transform:none;margin:14px 0 4px;padding:4px 10px;border:2px solid currentColor;border-radius:999px;display:inline-block;width:auto;background:#fff59d;color:#111}
+.spIntro{list-style:none;font-size:14px;margin:6px 0 10px;font-weight:600}
+.spWrap{list-style:none}.spCols{display:block;margin:0}.spCol{margin:0 0 14px}
+.spList{list-style:none;margin:0;padding:0}.spCol{min-width:0}
+.spHead{font:900 18px/1.1 Poppins,sans-serif;text-transform:uppercase;margin:6px 0 4px;padding:10px 12px;border:3px solid #000;border-radius:12px;color:#000}
+.sp1 .spHead{background:#f3c5f6}.sp2 .spHead{background:#fff7a1}.sp3 .spHead{background:#fff}
+.spCol .item:last-child{border-bottom:0}
+.social .follow{color:#fff;font-weight:800;margin-right:4px}
+</style>
+</head>
+<body class="sec-lilac">
+
+<nav class="bar">
+  <a href="#" aria-label="DRAFTED"><img src="data:image/png;base64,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" alt="DRAFTED"></a>
+  <a class="home" href="#">Open Locker</a>
+</nav>
+
+<div id="homeView">
+  <header class="band hero">
+    <div class="wrap">
+      <div class="heroB">
+        <h1>Open Locker</h1>
+        <p class="hbT">For too many girls, the only thing between them and the game is <em>the price of gear.</em></p>
+        <p class="hbIn">Open Locker is a platform that connects girl athletes who need gear with a community that wants to help. Every girl gets her own locker, a wishlist built by her family and coaches with exactly what she needs to play, in her size, for&nbsp;her&nbsp;sport.</p>
+        <div class="hbRow">
+          <div class="hbC"><span class="hbN">1</span><b>Nominate</b>A family member or coach tells us about a girl who loves her sport and needs gear.</div>
+          <div class="hbC"><span class="hbN">2</span><b>Build</b>We create her locker with the exact items on her list.</div>
+          <div class="hbC"><span class="hbN">3</span><b>Fill</b>Supporters buy an item directly or send a gift card toward a bigger piece.</div>
+          <div class="hbC"><span class="hbN">4</span><b>Deliver</b>When her locker is full, we bring everything to her family, brand new.</div>
+        </div>
+        
+      </div>
+      <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A row of lockers with one door swung open and gear inside">
+        <defs>
+          <g id="lk">
+            <rect width="104" height="280" rx="6" fill="#000"/>
+            <rect x="6" y="6" width="92" height="274" rx="4" fill="#fffbd0"/>
+            <rect x="6" y="6" width="12" height="274" fill="#ebe08a"/>
+            <rect x="30" y="26" width="52" height="5" rx="2.5" fill="#000" opacity=".3"/>
+            <rect x="30" y="38" width="52" height="5" rx="2.5" fill="#000" opacity=".3"/>
+            <rect x="30" y="50" width="52" height="5" rx="2.5" fill="#000" opacity=".3"/>
+            <rect x="80" y="130" width="8" height="34" rx="4" fill="#000" opacity=".4"/>
+          </g>
+        </defs>
+        <rect x="0" y="286" width="1200" height="14" fill="#000"/>
+        <g id="row"></g>
+        <g transform="translate(548,6)">
+          <rect width="104" height="280" rx="6" fill="#000"/>
+          <rect x="8" y="8" width="88" height="272" fill="#1c1c1c"/>
+          <rect x="8" y="96" width="88" height="5" fill="#3a3a3a"/>
+          <path d="M30 104 h44 l8 18 -10 4 v58 h-40 v-58 l-10 -4 z" fill="#f3c5f6"/>
+          <text x="52" y="162" text-anchor="middle" font-family="Poppins,Arial" font-weight="900" font-size="26" fill="#000">11</text>
+          <circle cx="52" cy="248" r="22" fill="#fff"/>
+          <path d="M52 232 l10 7 -4 12 h-12 l-4 -12 z" fill="#000"/>
+          <rect class="door" x="6" y="6" width="92" height="274" rx="4" fill="#fffbd0"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="band why" aria-labelledby="whyTitle">
+      <div class="wrap">
+        <h2 id="whyTitle">Why it matters</h2>
+        <div class="whyGrid">
+          <div class="stat"><b>94%</b><p>Sports change lives. They build confidence, teammates and leaders: 94% of women in the C-suite played sports.</p></div>
+          <div class="stat"><b>1 in 4</b><p>1 in 4 lower income parents say cost is why their daughter never played, and <strong>it costs families 25% more for girls to play sports than boys.</strong></p></div>
+        </div>
+        <p class="src">Sources: EY and espnW research; Women's Sports Foundation, Sport Report 2026.</p>
+      </div>
+    </section>
+
+    <section class="band meetSec" aria-labelledby="lockers">
+      <div class="wrap">
+        <h2 id="lockers">Meet the girls</h2>
+        <p class="meetP">These girls were nominated by the people who know them best: their families, coaches and trainers. Inside each locker is a little part of her story and the gear she needs to keep playing.</p>
+        <p class="priv">We've kept identifying details off to protect her privacy.</p>
+        <div class="tallyBox"><div class="tally"><b id="tallyText"></b><div class="cells" id="cells" aria-hidden="true"></div><div class="cellsBar" id="cellsBar" aria-hidden="true"></div><p class="barFrac" id="barFrac"></p></div></div>
+        <div class="grid" id="grid"></div>
+        
+      </div>
+    </section>
+
+    
+
+    <section class="band nomSec">
+  <div class="wrap"><div class="wlc">
+    <div><h3>Know a girl who needs gear to keep playing?</h3><p>Nominate her to be considered for the next round.</p></div>
+    <a class="nb" id="nominateLink" href="https://docs.google.com/forms/d/e/1FAIpQLScJvqH7av6lg8SxQM-eW5uU-VTau4inUpWhOERqc0StcPle9g/viewform" target="_blank" rel="noopener">Nominate her &rarr;</a>
+  </div></div>
+</section>
+<section class="band qSec" aria-labelledby="qHead"><div class="wrap">
+  <p class="qKick">After the lockers filled</p>
+  <h2 id="qHead">Notes from the families</h2>
+</div>
+<div class="qViewport"><div class="qTrack" id="qTrack"></div></div>
+</section>
+  </main>
+</div>
+
+<main id="herView" class="hide">
+  <section class="band">
+    <div class="wrap herv2 stackv">
+      <div class="herHead">
+        <p class="herTop" id="herTop"></p>
+        <h1 class="herName" id="herName"></h1>
+        <p class="herMeta" id="herMeta"></p>
+        <p class="priv" style="margin-top:-16px">We've kept identifying details off to protect her privacy.</p>
+      </div>
+      <div class="art"><div id="herArt"></div></div>
+      <div class="herCols">
+        <div class="hc1">
+          <dl class="facts" id="herFacts"></dl>
+          <div id="herSis"></div><div id="herFull"></div>
+          <div id="herFavs"></div>
+          <div id="herHow"></div>
+        </div>
+        <div class="hc2">
+          <div id="herSizes"></div>
+          <p class="listTitle" id="herListTitle">On her list</p>
+          <p class="colorNote" id="colorNote"></p><p class="priceNote" id="priceNote"></p>
+          <ul class="chips" id="herItems" style="margin-bottom:28px"></ul>
+          <div id="herShip"></div>
+          <div class="actions" id="herActions"></div>
+          <div id="herGift"></div>
+          <div class="wlc herNom">
+    <div><h3>Know a girl who needs gear to keep playing?</h3><p>Nominate her to be considered for the next round.</p></div>
+    <a class="nb" href="https://docs.google.com/forms/d/e/1FAIpQLScJvqH7av6lg8SxQM-eW5uU-VTau4inUpWhOERqc0StcPle9g/viewform" target="_blank" rel="noopener">Nominate her &rarr;</a>
+  </div>
+          <p class="taxNote"><b>A quick note: DRAFTED is not a nonprofit,</b> so gifts to Open Locker are not tax deductible. Every item and gift card goes directly to the girl it was given for.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap herv2"><div class="pager" id="pager"></div></div>
+  </section>
+</main>
+
+<section class="band ybar" aria-labelledby="brandTitle">
+  <div class="wrap">
+    <h2 id="brandTitle">Brands and teams, partner with us</h2>
+    <p>Make cleats, bats, clubs or apparel on their lists? Partner with us to gift your product to the girls, or sponsor the Open Locker program. We handle the matching, sizing and delivery. Email <a href="mailto:hello@wearedrafted.co?subject=Open%20Locker%20partnership" style="font-weight:800">hello@wearedrafted.co</a> and let's build it together.</p>
+  </div>
+</section>
+
+<footer class="band">
+  
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="DRAFTED">
+    <span>All gear ships to DRAFTED and goes to each girl with her family.</span>
+    <nav class="social" aria-label="Open Locker on Instagram"><span class="follow">Follow the journey</span><a href="https://www.instagram.com/openlockercommunity/" target="_blank" rel="noopener">@openlockercommunity</a></nav>
+  </div>
+  <div class="wrap"><p class="footTax"><b>A quick note:</b> DRAFTED is not a nonprofit, so gifts to Open Locker are not tax deductible. Every item and gift card goes directly to the girl it was given for.</p></div>
+</footer>
+
+<script>
+{
+  const PAGE_URL = "https://claude.ai/artifact/RktVg8cNkCziVFZCSnuyK7";
+  const LOGO_BLACK = "data:image/png;base64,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";
+  const LOGO_WHITE = "data:image/png;base64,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";
+  /* EDIT HERE: one entry per girl. Set full:true when her list is done. */
+  const girls = [
+    {n:"01",name:"Amira V.",age:8,sport:"Soccer",position:"",since:"",goal:"",favs:[["Favorite brand", "Nike"]],live:true,cards:["dicks", "amazon"],by:"Family",lineBy:"Her family",line:"Her feet seem to outgrow her cleats every few months. Soccer is something she truly loves. She is going to be so excited!!!!",items:[{"t": "Nike firm ground soccer cleats", "size": "Youth 2 or 2.5", "store": "Nike", "url": "https://nike.sng.link/Astn5/6tbz/r_18aa5558d3", "claimed": true}, {"t": "Nike turf soccer cleats", "size": "Youth 2 or 2.5", "store": "Nike", "url": "https://nike.sng.link/Astn5/6tbz/r_8df94b8f7f", "claimed": true}, {"t": "Club soccer shorts", "size": "Youth M", "store": "SOCCER.COM", "url": "https://www.soccer.com/club/#/2004824374/north-_-gu10-_-white/25194172/required?brand=nike&gender=female&age=2015&position=field-player&drawer=p-quick-view-drawer", "claimed": true}, {"t": "Nike cold weather soccer pants", "size": "Youth M", "store": "Nike", "url": "https://nike.sng.link/Astn5/6tbz/r_08f9808c50", "claimed": true}, {"t": "Goalkeeper gloves", "size": "Size 5", "store": "West Coast Goalkeeping", "url": "https://www.westcoastgoalkeeping.com/products/phantom-solo", "claimed": true}],link:"#",full:true},
+    {n:"02",name:"Aria",age:15,sport:"Fencing",position:"Épée",since:"",goal:"Build the fencing club she started at her new high school",favs:[["Set sizes", "Épée: #5 blade, right handed, small Visconti grip, with body cord. Mask M. Glove right hand 7.5 (S). Jacket women's 38 (40 if 38 is out). Pants women's 32 or 34. Underarm protector S. Bag in purple."], ["Favorite colors", "Purple, hot pink and black"], ["Favorite brands", "Nike, Alo and Under Armour"]],live:true,cards:["absolute","amazon"],by:"Family",lineBy:"Her family",line:"She took the initiative to propose starting a fencing club.",items:[{"t": "Deluxe 10 piece electric épée set", "size": "Custom, sizes below", "store": "Absolute Fencing Gear", "url": "https://www.absolutefencinggear.com/deluxe-10-piece-electric-epee-set.html?startcustomization=1", "claimed": true, "price": 603.75, "raised": 720, "givers": 4, "gc": ["absolute"]}, {"t": "Women's plastic chest protector (required, not in the set)", "size": "10B (Leon Paul size)", "store": "Leon Paul USA", "url": "https://leonpaulusa.com/womens-chest-protector.html", "claimed": true}, {"t": "Fencing shoes (nice to have)", "size": "Women's 8", "store": "Absolute Fencing Gear", "url": "https://www.absolutefencinggear.com", "claimed": true}],link:"#",full:true},
+    {n:"03",name:"Rachell",age:12,sport:"Flag football",position:"",since:"",goal:"Join a team",favs:[["Also plays", "Soccer"], ["Favorite colors", "Purple, black and grey"], ["Favorite brands", "Nike and adidas"]],live:true,cards:["dicks","amazon"],by:"Family",lineBy:"Her family",line:"It will help her continue with the sport by allowing her to join a team.",items:[{"t": "Nike United Jr Phantom 6 High Academy cleats", "size": "Youth 5.5", "store": "Niky's Sports", "url": "https://www.nikys-sports.com/products/nike-united-jr-phantom-6-high-academy-big-kids-multi-ground-soccer-cleats-1?variant=51287841210615", "claimed": true}, {"t": "Nike Mercurial Lite shin guards", "size": "Medium", "store": "Niky's Sports", "url": "https://www.nikys-sports.com/products/nike-mercurial-lite?variant=43086033846519", "claimed": true}, {"t": "Nike Strike Dri FIT practice top", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/t/strike-womens-dri-fit-soccer-short-sleeve-top-vkAIJk10/IH0466-010", "claimed": true}, {"t": "Nike Strike Dri FIT practice shorts", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/t/strike-womens-dri-fit-soccer-knit-shorts-FjE4xNcY/IH0463-010", "claimed": true}, {"t": "Sports bras", "size": "Small", "store": "Any store, Nike or adidas preferred", "url": "", "claimed": true}],link:"#",full:true},
+    {n:"04",name:"Ivanka",age:14,sport:"Golf",position:"",since:"",goal:"Stay competitive",favs:[["Favorite colors", "Red and pink"], ["Favorite brands", "Callaway, Titleist and TaylorMade"]],live:true,cards:["dicks","walmart"],by:"Her coach",lineBy:"Her coach",tag:"So much potential. The right gear keeps her competitive and can change her future.",line:"She can remain competitive.",items:[{"t": "Callaway REVA 8 piece complete set with cart bag", "size": "Women's, right handed", "store": "Dick's Sporting Goods", "url": "https://www.dickssportinggoods.com/p/callaway-womens-reva-cart-bag-8-piece-complete-set-24cwywrvblck8pccrset/24cwywrvblck8pccrset", "claimed": true, "price": 1299.99, "raised": 175, "givers": 2, "gc": ["dicks", "golfgalaxy"]}, {"t": "PINKTEE women's leather golf glove", "size": "Women's M, for a right handed golfer", "store": "PINKTEE", "url": "https://www.pinkteegolf.com/products/pinktee-women-s-leather-golf-glove-with-removable-golf-ball-marker-full-finger-fit-size-s-m-l-xl?variant=40765264035882", "claimed": true}, {"t": "TaylorMade TP5 Stripe golf balls", "size": "One dozen", "store": "TaylorMade", "url": "https://www.taylormadegolf.com/TP5-Stripe-Golf-Balls/M1046001.html?lang=en_US", "claimed": true}, {"t": "Jordan Sport Dri FIT golf skirt", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/t/jordan-sport-womens-dri-fit-golf-skirt-4CmMTOYn", "claimed": true}, {"t": "Nike Victory Dri-FIT golf polo", "size": "Women's S", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/nike-womens-victory-dri-fit-golf-polo-24nikwssdfvctryplapt/24nikwssdfvctryplapt?color=Pink%20Foam", "claimed": true, "color": "Pink Foam"}],link:"#",full:true},
+    {n:"05",name:"Melisa M.",age:16,sport:"Golf",position:"Team captain",since:"",goal:"Practice with clubs of her own",favs:[["Favorite colors", "White, beige and brown"], ["Favorite brand", "Callaway"]],live:true,cards:["dicks","amazon"],by:"Her coach",lineBy:"Her coach",tag:"A natural leader.",line:"She is the captain of our high school girls golf team.",items:[{"t": "Callaway Strata women's 16 piece complete set", "size": "Women's, right handed", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/strata-womens-ultimate-16-piece-complete-set-19cwywstrtltmt191set/19cwywstrtltmt191set", "claimed": true, "price": 699.99, "raised": 100, "givers": 1, "gc": ["dicks", "golfgalaxy"]}, {"t": "Women's golf shoes, any brand", "size": "Women's 7.5", "store": "DICK'S", "url": "https://dickssportinggoods.com/f/womens-golf-shoes", "claimed": true, "color": "White or black"}, {"t": "Callaway Supersoft golf balls", "size": "One dozen", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/callaway-2025-supersoft-splatter-golf-balls-25cwyu2025sprsftsgbl/25cwyu2025sprsftsgbl", "claimed": true}, {"t": "Callaway 2026 Fairway 14 stand bag", "cost": "About $250", "size": "One size", "store": "Callaway", "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-stand.html", "claimed": true, "color": "White, beige or brown"}, {"t": "Golf hitting net, any brand", "size": "One size", "store": "Amazon", "url": "https://www.amazon.com/s?k=golf+hitting+net", "claimed": true}],link:"#",full:true},
+    {n:"06",name:"Nathalie",age:15,sport:"Soccer",position:"Legends FC, #16",since:"",goal:"Rep her club in official team gear",by:"Family",lineBy:"Her family",line:"She always goes above and beyond. Having her official team gear, she will be at her best.",live:true,cards:["visa","dicks","amazon"],items:[{"t": "adidas Predator League kids' firm ground cleats", "size": "Youth 3.5", "store": "adidas", "url": "https://www.adidas.com/us/predator-league-fold-over-tongue-firm-ground-soccer-cleats-kids-david-beckham/KJ4203.html?forceSelSize=3.5", "claimed": true}, {"t": "Legends FC official uniform kit", "size": "Youth S top and bottoms", "store": "her club's parent site, ordered by her family", "url": "", "claimed": true, "clubOrder": true, "color": "Club colors", "gc": ["visa"], "price": 420, "goal": 475, "includes": "home and away jerseys, a training jersey, 2 pairs of match shorts, 2 pairs of match socks, a warm training top, training pants and the team backpack", "raised": 505, "givers": 4}],link:"#",full:true},
+    {n:"07",name:"Anaid",age:13,sport:"Softball",position:"",since:"Two seasons",goal:"",favs:[["Favorite colors", "Black, light pink and light blue"], ["Jersey number", "#21"]],live:true,cards:["dicks"],by:"Family",lineBy:"Her family",pageLine:"Her face mask broke during the season but we just tied it together so she can continue playing.",line:"I love to see how much effort she puts into the games and always goes out trying her best, even if she started to play later than most girls on her team.",items:[{"t": "Easton Ghost Unlimited fastpitch bat", "size": "29\", drop 10", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/easton-ghost-unlimited-fastpitch-bat-2026-10-25easwsoftghstnlmtxfu/25easwsoftghstnlmtxfu", "claimed": true, "price": 499.99, "raised": 600, "givers": 5, "gc": ["dicks"]}, {"t": "Easton Voyager wheeled bag", "size": "One size", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/easton-voyager-wheeled-bag-24etsuvygrwhldbgxbbg/24etsuvygrwhldbgxbbg", "claimed": true}, {"t": "NEO youth softball fielder's mask", "size": "Youth", "color": "Black only", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=29313269", "claimed": true}, {"t": "Mizuno Jennie Finch batting gloves", "size": "Girls' Medium", "color": "Light blue only", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/mizuno-girls-jennie-finch-softball-batting-gloves-21mizgfnchgrls21wbas/21mizgfnchgrls21wbas", "claimed": true}, {"t": "Marucci Duravent batting helmet with facemask", "size": "Medium", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/marucci-girls-duravent-softball-batting-helmet-w-facemask-medium-23mccymdmdrvntfphbth/23mccymdmdrvntfphbth", "claimed": true}],link:"#",full:true},
+    {n:"08",name:"Giselle D.",nick:"Mosha",age:11,sport:"Soccer",position:"",since:"2021",goal:"",favs:[["Favorite brands", "Nike and SKLZ"], ["Favorite colors", "Black and blue"]],live:true,cards:["dicks", "walmart", "amazon"],by:"Family",lineBy:"Her family",line:"Mosha is tiny but mighty.",items:[{"t": "Soccer ball rebounder", "size": "One size", "store": "Amazon", "url": "https://a.co/d/0j7KtkIs", "claimed": true}, {"t": "Hurdles and agility training set", "size": "One size", "store": "Amazon", "url": "https://a.co/d/00uOZsZA", "claimed": true}, {"t": "Nike Jr Phantom 6 turf shoes", "size": "Youth 2", "store": "Niky's Sports", "url": "https://www.nikys-sports.com/products/nike-jr-phantom-6-high-club-big-kids-turf-soccer-shoes", "claimed": true}, {"t": "Nike soccer backpack", "size": "One size", "store": "Nike", "url": "https://nike.sng.link/Astn5/6tbz/r_69d4e41723", "claimed": true}, {"t": "Nike training track suit", "size": "Youth L", "store": "Nike", "url": "https://nike.sng.link/Astn5/6tbz/r_879c5fa5fc", "claimed": true}],link:"#",full:true},
+    {n:"09",name:"Tristen F.",age:9,sport:"Soccer",position:"",since:"This season",goal:"Keep playing past her first season",favs:[["Favorite colors", "Pink and purple"], ["Favorite brands", "Nike and adidas"], ["Favorite number", "#7"]],live:true,cards:["dicks","walmart","amazon"],by:"Family",lineBy:"Her family",line:"She may be the smallest player on the field, but she is one of the strongest fighters I know.",items:[{"t": "Nike soccer cleats, any style", "size": "Youth 1", "store": "Nike", "url": "https://www.nike.com/w/girls-pink-cleats-21f2mz6bnmbz8hciaza6d74", "claimed": true, "color": "Pink or purple if you can"}, {"t": "Nike Academy Team soccer backpack", "size": "One size", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/nike-academy-team-soccer-backpack-23nikucdmytmbkpk2sca/23nikucdmytmbkpk2sca", "claimed": true}, {"t": "Nike United Academy girls' Dri FIT practice top", "size": "Youth M", "store": "Nike", "url": "https://www.nike.com/t/united-academy-big-kids-girls-dri-fit-soccer-short-sleeve-top-28zfnsKw/IO5779-652", "claimed": true}, {"t": "Nike Academy soccer ball", "size": "Size 4", "store": "Nike", "url": "https://www.nike.com/t/academy-soccer-ball-TFXi2uDq/IQ0642-010", "claimed": true}, {"t": "Nike Charge kids' shin guards", "size": "Youth M (they run small)", "store": "Nike", "url": "https://www.nike.com/t/charge-kids-soccer-shin-guards-HhL7nH/FD1408-629", "claimed": true, "color": "Fierce pink"}],link:"#",full:true},
+    {n:"10",name:"Aileen M.",age:14,sport:"Soccer",position:"",since:"",goal:"Move up to a higher level",favs:[["Also runs", "Track"], ["Favorite brand", "Nike"]],live:true,cards:["dicks","amazon"],by:"Family",lineBy:"Her family",line:"She's been working so hard, going from school practice straight to club practice and always giving it her all.",items:[{"t": "Nike Phantom 6 Low Pro turf shoes", "cost": "About $160", "size": "Size 6.5", "store": "Nike", "url": "https://www.nike.com/t/phantom-6-low-pro-turf-soccer-shoes-I7PQOlH6/HJ4123-102", "claimed": true}, {"t": "Nike Phantom 6 Elite FG cleats", "size": "Size 6.5", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/nike-phantom-6-elite-erling-haaland-fg-soccer-cleats-26nikasoccuxlfik3fkny/26nikasoccuxlfik3fkny", "claimed": true, "price": 270, "raised": 0, "givers": 0, "gc": ["dicks"]}, {"t": "Nike Tempo running shorts", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/t/tempo-womens-brief-lined-running-shorts-FRBq5w", "claimed": true, "color": "White or black"}, {"t": "adidas 5 Star Team Grip crew socks, pair 1 of 3", "size": "Size M", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-5-star-team-grip-crew-socks-26adiufitn5strtmgrlew/26adiufitn5strtmgrlew", "claimed": true, "color": "White only"}, {"t": "adidas 5 Star Team Grip crew socks, pair 2 of 3", "size": "Size M", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-5-star-team-grip-crew-socks-26adiufitn5strtmgrlew/26adiufitn5strtmgrlew", "claimed": true, "color": "White only"}, {"t": "adidas 5 Star Team Grip crew socks, pair 3 of 3", "size": "Size M", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-5-star-team-grip-crew-socks-26adiufitn5strtmgrlew/26adiufitn5strtmgrlew", "claimed": true, "color": "White only"}],link:"#",full:true},
+    {n:"11",name:"Luna M.",age:13,sport:"Soccer",position:"",since:"",goal:"",favs:[["Favorite colors","Navy, black and white"],["Favorite brands","Nike and adidas"]],by:"Her trainer",lineBy:"Her family",line:"She would be very appreciative and it means a lot to us.",tag:"All heart and willing to put in the work.",live:true,cards:["dicks","walmart","amazon"],items:[
+      {t:"Nike Phantom 6 Low Elite FG cleats",size:"Women's 6.5",store:"Nike",url:"https://www.nike.com/t/phantom-6-low-elite-erling-haaland-firm-ground-soccer-cleats-XmHqLlVc/HQ2332-401",claimed:true},
+      {t:"Forza pop up soccer goal",size:"13' x 6'6\"",store:"Forza",url:"https://www.forza.com/us/13-6-6ft-proflex-pop-up-soccer-goal",claimed:true},
+      {t:"adidas Champions League soccer ball",size:"Size 5",store:"Azteca Soccer",url:"https://aztecasoccer.com/products/adidas-uefa-champions-league-2026-27-league-ball-white-multi-color?variant=54022161334588",claimed:true},
+      {t:"Angel City FC Nike Anthem jacket",size:"Women's M (S was sold out)",store:"Angel City FC",url:"https://shop.angelcity.com/products/angel-city-fc-nike-womens-black-anthem-jacket?variant=45692329656481",claimed:true},
+      {t:"Nike Sportswear track pants",size:"Women's XS",store:"Nike",url:"https://www.nike.com/t/sportswear-womens-loose-high-rise-track-pants-m1QHybRv/IM8487-010",claimed:true}
+    ],full:true}
+      ,{"n": "12", "round": 2, "noNew": true, "sister": "13", "name": "Faith L.", "age": 13, "sport": "Soccer", "position": "FC Premier", "since": "", "goal": "", "favs": [["Favorite colors", "Green, purple and black"], ["Favorite brand", "adidas"], ["Favorite team", "Real Madrid"], ["Jersey number", "#22"]], "live": true, "cards": ["dicks", "amazon"], "by": "Family", "lineBy": "Her family", "tag": "A student athlete through and through.", "line": "On top of soccer, she is on top of her school work.", "pageLine": "She puts in all the hard work and effort: four weekdays practicing and training, games on weekends. If there's no games with her team, she helps other teams that are short on players. She loves playing. On top of soccer, she is on top of her school work.", "items": [{"t": "adidas Predator Elite FT kids' firm ground cleats", "cost": "About $140", "size": "Youth 5.5", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-predator-elite-ft-kids-fg-soccer-cleats-26adiysocc4wfpa0hlklu/26adiysocc4wfpa0hlklu?color=Indigo%2FWhite", "claimed": true, "mvp": true, "price": 140, "raised": 100, "givers": 1, "gc": ["dicks"]}, {"t": "adidas Squadra 25 girls' soccer shorts", "cost": "About $25", "size": "Youth L", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-girls-squadra-25-shorts-24adigsqdr25shrtxapb/24adigsqdr25shrtxapb", "claimed": false, "color": "Black"}, {"t": "adidas Champions League soccer ball", "cost": "About $45", "size": "Size 5", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/p/adidas-uefa-champions-league-league-soccer-ball-26adiusoccbwoh2u3okxqa/26adiusoccbwoh2u3okxqa?color=Violet%2FWhite", "claimed": true}, {"t": "Grip socks", "cost": "$10 to $20", "size": "One size", "store": "Amazon", "url": "https://a.co/d/0a4dECRp", "claimed": true, "color": "Black or white"}, {"t": "adidas training jersey", "cost": "$20 to $30", "size": "Youth XL", "store": "Amazon", "url": "https://a.co/d/05emPcuD", "claimed": true, "color": "Black"}, {"t": "Owala stainless steel cup", "cost": "$30 to $45", "size": "One size", "store": "Amazon", "url": "https://a.co/d/08MktyvY", "claimed": true, "color": "Foggy Tide"}], "full": false}
+    ,{"n": "13", "round": 2, "sister": "12", "full": true, "name": "Genesis I.", "age": 11, "sport": "Soccer", "position": "FC Premier", "since": "", "goal": "", "favs": [["Favorite color", "Blue"], ["Favorite brands", "adidas and Nike"], ["Jersey number", "#5"]], "live": true, "cards": ["dicks", "amazon"], "by": "Family", "lineBy": "Her family", "line": "She tried gymnastics, but a few months later she wanted soccer again. She doesn't like missing practice or being late.", "pageLine": "She tried gymnastics, but a few months later she wanted soccer again and came back with all the effort. She doesn't like missing practice or being late. She's grown so much in a year.", "items": [{"t": "Nike Jr. Mercurial Vapor 17 Academy cleats", "cost": "About $70", "size": "Youth 5", "store": "Nike", "url": "https://www.nike.com/t/united-jr-mercurial-vapor-17-academy-big-kids-multi-ground-low-top-soccer-cleats-MfC41QQf/IQ7642-900", "claimed": true, "mvp": true}, {"t": "Soccer shorts", "cost": "$15 to $25", "size": "Youth XL", "store": "Amazon", "url": "https://a.co/d/0b9LbNrQ", "claimed": true, "color": "Black"}, {"t": "Grip socks with sleeves", "cost": "$15 to $25", "size": "One size", "store": "Amazon", "url": "https://a.co/d/019TKx6V", "claimed": true, "color": "Black or royal blue"}, {"t": "Soccer ball", "cost": "$15 to $30", "size": "Size 4", "store": "Amazon", "url": "https://a.co/d/05Z0xGxG", "claimed": true, "color": "White, multicolor and light blue"}, {"t": "Practice shirts", "cost": "$15 to $25", "size": "Youth XL", "store": "Amazon", "url": "https://a.co/d/0feugthq", "claimed": true, "color": "Black"}, {"t": "Drawstring bag", "cost": "$10 to $20", "size": "One size", "store": "Amazon", "url": "https://a.co/d/069fMhvS", "claimed": true, "color": "Black"}]}
+    ,{"n": "14", "round": 2, "noNew": true, "name": "Leilani", "age": 14, "sport": "Volleyball", "position": "Nineone", "since": "", "goal": "", "favs": [["Favorite colors", "Baby pink, green and yellow"]], "live": true, "cards": ["dicks", "walmart", "amazon"], "by": "Family", "lineBy": "Her family", "line": "It would give her more tools to continue growing in her sport.", "items": [{"t": "Apex Sports volleyball training station", "cost": "About $340", "size": "One size", "store": "Apex Sports", "url": "https://apexsports.co/products/apex-sports-adjustable-volleyball-training-station", "claimed": false, "mvp": true, "price": 339.95, "raised": 100, "givers": 1, "gc": ["visa", "amazon"]}, {"t": "TIY hair ties starter pack", "cost": "About $32", "size": "One size", "store": "TIY", "url": "https://www.tiyproducts.com/products/tiy-two-refills-bundle", "claimed": false}, {"t": "Exercise jump box", "cost": "$60 to $100", "size": "One size", "store": "Amazon", "url": "https://link.amazon/B07YoFeSV", "claimed": false}, {"t": "Vertical jump trainer", "cost": "$25 to $45", "size": "One size", "store": "Amazon", "url": "https://link.amazon/B08NkQ6Fs", "claimed": false}, {"t": "Volleyball practice top and shorts", "cost": "$30 to $50", "size": "Top M, shorts L", "store": "Amazon", "url": "https://www.amazon.com/s?k=girls+volleyball+practice+shorts+top", "claimed": false, "color": "Plain black or white"}, {"t": "Mizuno LR6 volleyball knee pads", "cost": "$30 to $40", "size": "Size to confirm", "store": "Amazon", "url": "https://link.amazon/B0bdVtmRL", "claimed": false, "color": "White"}], "full": false}
+    ,{"n": "15", "round": 2, "noNew": true, "name": "Emily B.", "age": 8, "sport": "Soccer", "position": "Soccer and basketball", "since": "", "goal": "", "favs": [["Also plays", "Basketball"], ["Favorite colors", "Blue, turquoise, black, red and purple"], ["Favorite brands", "Nike and adidas"]], "live": true, "cards": ["dicks", "walmart", "amazon"], "by": "Family", "lineBy": "Her family", "line": "She's very shy, but just so full of life. Just a girl that loves sports.", "items": [{"t": "Nike Sabrina 4 little kids' basketball shoes", "cost": "About $97", "size": "Youth 1", "store": "Nike", "url": "https://www.nike.com/t/sabrina-4-light-work-little-kids-basketball-shoes-w6hcut9C", "claimed": false, "color": "Glacier Blue", "mvp": true, "price": 97, "raised": 50, "givers": 1, "gc": ["dicks"]}, {"t": "Kids' goalkeeper gloves", "cost": "$15 to $30", "size": "Size 4", "store": "Amazon", "url": "https://www.amazon.com/s?k=kids+goalkeeper+gloves+size+4", "claimed": true, "color": "Blue or turquoise"}, {"t": "Soccer practice clothes", "cost": "$20 to $35", "size": "Youth M", "store": "Amazon", "url": "https://www.amazon.com/s?k=girls+soccer+practice+shirt+shorts", "claimed": true}, {"t": "Nike Varsity Elite backpack", "cost": "About $90", "size": "One size (32L, fits a ball and shoes)", "store": "Nike", "url": "https://www.nike.com/t/varsity-elite-backpack-32l-ktBkrm/HM9965-480", "claimed": false, "color": "Game Royal (blue)"}, {"t": "Nike Sabrina girls' Dri-FIT basketball shorts", "cost": "About $40", "size": "Big kids S", "store": "Nike", "url": "https://nike.com/t/sabrina-big-kids-girls-dri-fit-basketball-shorts-jLgm0v", "claimed": false, "color": "Any color"}, {"t": "Nike Jr. Mercurial Vapor 16 Academy cleats", "cost": "About $65", "size": "Youth 1.5 (these run small)", "store": "Nike", "url": "https://www.nike.com/t/jr-mercurial-vapor-16-academy-little-big-kids-multi-ground-low-top-soccer-cleats-ESzPHmAx/FQ8392-400", "claimed": false, "color": "Glacier Blue"}], "full": false}
+    ,{"n": "16", "round": 2, "name": "Hannah G.", "age": 11, "sport": "Softball", "area": "Orange County", "position": "", "since": "", "goal": "", "live": true, "cards": ["dicks", "amazon", "academy"], "by": "Family", "lineBy": "Her family", "line": "Hannah is the kindest, hardworking young lady. She is a great teammate and friend. She is obsessed with softball. It's her favorite thing.", "items": [{"t": "Louisville Slugger 2026 Kryo (-10) fastpitch softball bat", "cost": "About $450", "size": "Size to confirm", "store": "DICK'S Sporting Goods", "url": "https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-10-25louwsoftkryfp102tbk/25louwsoftkryfp102tbk", "claimed": true, "mvp": true, "price": 449.95, "raised": 470, "givers": 1, "gc": ["dicks", "amazon", "academy"]}, {"t": "Softball cleats", "cost": "$50 to $70", "size": "Youth 6 or 6.5", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=girls+softball+cleats", "claimed": true}, {"t": "Fastpitch softball outfielder glove", "cost": "$60 to $120", "size": "12.5 inch, for a right handed thrower", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=12.5+fastpitch+outfield+glove", "claimed": true}, {"t": "DSG Premium all sport socks (4 pairs)", "cost": "About $48", "size": "M", "store": "DICK'S", "url": "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=dsg+premium+all+sport+socks", "claimed": true, "color": "Navy and black"}], "full": true}
+    ,{"n": "17", "round": 2, "name": "Lizette A.", "age": 17, "sport": "Volleyball", "area": "Long Beach", "position": "Beach volleyball", "since": "", "goal": "", "favs": [["Favorite colors", "Black and blue"], ["Favorite brands", "Nike and Jordan"]], "live": true, "cards": ["dicks", "amazon"], "by": "Her coach", "lineBy": "Her coach", "line": "Having lines and antennas to set up a court would allow her to play beyond the free high school practices.", "items": [{"t": "Beach volleyball net and court lines (Park & Sun Spectrum Classic)", "cost": "About $340", "size": "One size (full court, boundary lines included)", "store": "DICK'S Sporting Goods", "url": "https://www.dickssportinggoods.com/p/park-sun-spectrum-classic-volleyball-net-system-16pssuspctrmclsscstg/16pssuspctrmclsscstg", "claimed": false, "mvp": true, "icon": "net", "iconLabel": "Net set"}, {"t": "adidas Hilo long sleeve volleyball jersey", "cost": "About $27", "size": "Women's S", "store": "Amazon", "url": "https://www.amazon.com/dp/B0DQFF5SXM?th=1&psc=1", "claimed": false, "color": "Black", "icon": "longsleeve", "iconLabel": "Long sleeve"}, {"t": "adidas Quickset sleeveless volleyball jersey", "cost": "About $31", "size": "Women's S", "store": "Amazon", "url": "https://www.amazon.com/dp/B0DQFCXC1X?th=1&psc=1", "claimed": false, "color": "Black", "icon": "tank", "iconLabel": "Sleeveless"}, {"t": "Practice leggings", "cost": "$35 to $60", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/w?q=womens%20training%20leggings", "claimed": false, "color": "Black", "icon": "pants", "iconLabel": "Leggings"}, {"t": "Warm up hoodie", "cost": "$55 to $65", "size": "Women's S", "store": "Nike", "url": "https://www.nike.com/w?q=womens%20club%20fleece%20hoodie", "claimed": false, "color": "Black and blue", "icon": "hoodie", "iconLabel": "Hoodie"}, {"t": "Gear backpack (fits shoes and a ball)", "cost": "$40 to $75", "size": "One size", "store": "Nike", "url": "https://www.nike.com/w?q=jordan%20backpack", "claimed": false, "color": "Black and blue", "icon": "backpack", "iconLabel": "Backpack"}], "full": false}
+  ];
+
+  /* Gift card stores. Change a girl's stores by adding cards:["dicks","amazon"] to her entry. */
+  const STORES = {
+    dicks:{name:"DICK'S Sporting Goods",url:"https://www.dickssportinggoods.com/s/gift-cards"},
+    golfgalaxy:{name:"Golf Galaxy",url:"https://www.golfgalaxy.com/s/gift-cards"},
+    prosoccer:{name:"Pro Soccer",url:"https://www.prosoccer.com/products/pro-soccer-gift-card"},
+    absolute:{name:"Absolute Fencing Gear",url:"https://www.absolutefencinggear.com"},
+    amazon:{name:"Amazon",url:"https://www.amazon.com/gift-cards/b?node=2238192011"},
+    academy:{name:"Academy Sports",url:"https://www.academy.com/c/shops/gift-card-shop"},
+    walmart:{name:"Walmart",url:"https://www.walmart.com/cp/96894"},
+    visa:{name:"Visa",url:"https://www.vanillagift.com/visa-gift-cards"}
+  };
+  const CARDS_BY_SPORT = {"Soccer":["dicks","prosoccer","amazon"],"Golf":["golfgalaxy","dicks","amazon"],"Fencing":["absolute","amazon"],"Softball":["dicks","amazon"],"Flag football":["dicks","amazon"]};
+  const GIFT_EMAIL = "hello@wearedrafted.co";
+  /* Chip-in bars: any item with a "price" gets one. Goal = price + LA County sales tax.
+     Update "raised" (gift card dollars toward it) and "givers" (how many people) as cards come in. */
+  const TAX = 0.10;
+  const money = v => "$" + Math.round(v).toLocaleString("en-US");
+  const storeList = keys => { const n = (keys||[]).map(k => STORES[k] && STORES[k].name).filter(Boolean); return n.length > 1 ? n.slice(0,-1).join(", ") + " or " + n[n.length-1] : (n[0] || "gift"); };
+  function chipIn(it){
+    if (it.clubOrder && !it.claimed) { const cg = it.goal || (it.price ? Math.round(it.price*(1+TAX)) : 0), cr = it.raised||0; if (cg && cr >= cg) return `<div class="gcBar done"><p><b>Funded by gift cards!</b> Her family is ordering her kit now.</p></div>`; return `<div class="gcBar${cg && cr ? "" : " zero"}">${cg && cr ? `<div class="gcTop"><span><b>${money(cr)}</b> in Visa gift cards</span><span><b>${money(cg-cr)}</b> to go</span></div><div class="gcTrack" role="img" aria-label="${money(cr)} of ${money(cg)} raised"><i style="width:${Math.max(4,Math.min(100,cr/cg*100)).toFixed(1)}%"></i></div>` : ""}${it.includes ? `<p><b>Her full club kit:</b> ${esc(it.includes)}.</p>` : ""}<p><b>Give with a Visa gift card.</b> Her club uniform can only be ordered on a special club site that just parents can log into. Send a Visa e-gift card in any amount to <b>${GIFT_EMAIL}</b> and we'll pass it to her family so they can order her kit. In the message, write <b>Open Locker ${esc(CUR?CUR.n:"")}, ${esc(CUR?CUR.name:"")}, uniform</b>.${cg ? ` <span class="gcGoal">Goal ${money(cg)}, covers tax and shipping.</span>` : ""}</p><a class="gcGo" href="${esc(STORES.visa.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Get a Visa e-gift card</a></div>`; }
+    if (!it.price || it.claimed) return "";
+    const goal = Math.round(it.price * (1 + TAX)), raised = it.raised || 0, stores = storeList(it.gc), a = /^[AEIOU]/i.test(stores) ? "an" : "a";
+    const note = `If someone buys it outright, your card goes to the rest of her list.`;
+    const btn = `<button class="gcGo" type="button">Send a gift card</button>`;
+    if (raised >= goal) return `<div class="gcBar done"><p><b>Funded by gift cards!</b> We're buying it for her now.</p></div>`;
+    if (!raised) return `<div class="gcBar zero"><p><b>Chip in toward this.</b> Send ${a} ${esc(stores)} gift card in any amount. ${note}</p>${btn}</div>`;
+    const pct = Math.max(4, Math.min(100, raised / goal * 100));
+    const who = "";
+    return `<div class="gcBar"><div class="gcTop"><span><b>${money(raised)}</b> in gift cards${who}</span><span><b>${money(goal - raised)}</b> to go</span></div><div class="gcTrack" role="img" aria-label="${money(raised)} of ${money(goal)} raised"><i style="width:${pct.toFixed(1)}%"></i></div><p>Can't cover it all? Chip in with ${a} ${esc(stores)} gift card in any amount. ${note} <span class="gcGoal">Goal ${money(goal)}, tax included.</span></p>${btn}</div>`;
+  }
+  /* Ship-to address: DRAFTED UPS Store mailbox. Box number stays on line 1 so it never gets dropped. */
+  const SHIP = [["Full name","DRAFTED Open Locker"],["Address line 1","1107 Fair Oaks Ave #825"],["Address line 2",""],["City","South Pasadena"],["State","CA"],["ZIP","91030"]];
+  const shipLine1 = () => SHIP[2][1] ? `${SHIP[1][1]}, ${SHIP[2][1]}` : SHIP[1][1];
+
+  /* ===== Her sizes ===== */
+  let SIZE_VER = "F";
+  function specBlock(it){
+    const custom=/custom/i.test(it.size||"");
+    const SZW={XS:"Extra Small",S:"Small",M:"Medium",L:"Large",XL:"Extra Large",XXL:"2XL"};
+    const size=custom?"Choose the sizes below":(it.size||"").replace(/\b(XXL|XL|XS|S|M|L)\b(?!['’])/g,(m)=>SZW[m]||m);
+    const color=colorFor(it);
+    const set=custom&&CUR?setSizes(CUR):[];
+    const setList=set.length?`<ul class="spSet">${set.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+    const store=it.store?`<div class="spStore">From ${esc(it.store)}</div>`:"";
+    if(SIZE_VER==="E") return `<div class="spE"><div><span>Size</span><b>${esc(size)}</b></div><div><span>Color</span><b>${esc(color)}</b></div></div>${setList}${store}`;
+    if(SIZE_VER==="F") return `<div class="spF">${(it.cost || it.price) ? `<span class="c pr"><i>Price:</i> ${esc(it.cost || ("About " + money(it.price)))}</span>` : ""}<span class="c sz"><i>Size:</i> ${esc(size.replace(/^size\s+/i,""))}</span><span class="c cl"><i>Color:</i> ${esc(color)}</span></div>${setList}${store}`;
+    return `<div class="spD"><div><span>Size:</span> <b>${esc(size)}</b></div><div><span>Color:</span> <b>${esc(color)}</b></div></div>${setList}${store}`;
+  }
+
+  const shortName = t => t.replace(/\s*\([^)]*\)/g,"").trim();
+  function setSizes(g){const f=(g.favs||[]).find(x=>/set sizes/i.test(x[0]));return f?f[1].split(/\.\s+/).map(x=>x.replace(/\.$/,"").trim()).filter(Boolean):[];}
+  function sizeGroups(g){const m=new Map();(g.items||[]).forEach(it=>{if(!it||typeof it!=="object"||!it.size||it.claimed)return;if(/custom/i.test(it.size))return;const k=it.size.trim();if(!m.has(k))m.set(k,[]);m.get(k).push(shortName(it.t));});return [...m.entries()];}
+  function customItems(g){return (g.items||[]).filter(it=>it&&typeof it==="object"&&!it.claimed&&/custom/i.test(it.size||""));}
+  function renderSizes(g, rich){
+    const box=$("herSizes"); if(!box) return;
+    
+    box.innerHTML="";return;
+    const groups=sizeGroups(g), set=setSizes(g), cust=customItems(g);
+    if(!groups.length&&!set.length){box.innerHTML="";return;}
+    const head=`<div class="szHead"><b>Her sizes</b><span>Please order in these sizes.</span></div>`;
+    if(SIZE_VER==="A"){
+      const rows=groups.map(([v,f])=>`<div class="szRow"><div class="szVal">${esc(v)}</div><div class="szFor"><b>For</b>${f.map(esc).join("<br>")}</div></div>`).join("");
+      const setRow=set.length?`<div class="szRow"><div class="szVal">${esc(cust.length?shortName(cust[0].t):"Her set")}</div><div class="szFor"><b>Choose these sizes</b><ul class="szSet">${set.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:"";
+      box.innerHTML=`<div class="szCard">${head}${rows}${setRow}</div>`;
+    } else {
+      const tiles=groups.map(([v,f])=>`<div class="szTile"><span class="v">${esc(v)}</span><span class="f">${f.map(esc).join(", ")}</span></div>`).join("");
+      const setTile=set.length?`<div class="szTile wide"><span class="v">${esc(cust.length?shortName(cust[0].t):"Her set")} sizes</span><ul class="szSet">${set.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+      box.innerHTML=`<div class="szCard" style="background:#fff">${head}<div class="szTiles">${tiles}${setTile}</div></div>`;
+    }
+  }
+  function favColors(g){const f=(g.favs||[]).find(x=>/colou?r/i.test(x[0]));return f?f[1].toLowerCase():"";}
+  let CUR=null;
+  function colorFor(it){if(it.color)return it.color;const c=CUR?favColors(CUR):"";return "Any color";}
+  const BOUGHT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScH2cGiusp48i8hjTb6guYi3v-3YjtNzptbol9RpNHBVCG6TQ/viewform";
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+
+  /* ===== Progress tag on home locker cards ===== */
+  let TAG_VER = "3";
+  const leftOf = g => (g.items||[]).filter(it=>it&&typeof it==="object"&&!it.claimed).length;
+  const totalOf = g => (g.items||[]).filter(it=>it&&typeof it==="object").length;
+  function cardTag(g){
+    const tot=totalOf(g), left=leftOf(g), got=tot-left;
+    if(g.full||!tot) return "";
+    if(TAG_VER==="2") return `<div class="tg2"><div class="tg2bar"><i style="width:${Math.round(got/tot*100)}%"></i></div><span>${left===1?"<b>1 item to go!</b>":`${got} of ${tot} gifted`}</span></div>`;
+    if(left!==1) return "";
+    if(TAG_VER==="3") return `<span class="tgS tgStar"><span>1 item<br>left!</span></span>`;
+    if(TAG_VER==="4") return `<span class="tgS tgTape">1 item left!</span>`;
+    if(TAG_VER==="5") return `<span class="tgS tgSoClose"><b>So close!</b>1 item left</span>`;
+    return `<span class="tg1">1 item<br>left!</span>`;
+  }
+  const card = g => `
+
+    <a class="locker${g.full ? " full" : ""}" href="#locker-${esc(g.n)}" aria-label="Locker ${esc(g.n)}, ${esc(g.name)}">
+      <div class="vents" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="handle" aria-hidden="true"></span>
+      ${g.round===2 && !g.noNew && !g.full && leftOf(g)!==1 ? `<span class="newTag">New</span>` : ""}<div class="num">${esc(g.n)}</div>
+      <div class="who">${esc(g.name)}, ${esc(g.age)}</div>
+      <div class="sport" style="font-weight:800;font-size:16px;text-transform:uppercase">${esc(g.sport)}</div>
+      <div class="qwrap"><div class="qnote">${g.tag ? `<p class="qby" style="margin:0 0 6px">${esc(g.tag)}</p>` : ""}<p class="quote">“${esc(g.line)}”</p><p class="qby">${esc(g.lineBy)}</p></div></div>
+      ${cardTag(g)}${g.full ? `<span class="stamp">LOCKER FULL</span><span class="meet">See her locker</span>` : `<span class="meet${g.live ? " shop" : ""}">${g.live ? "Shop her list" : "Meet her"}</span>`}
+    </a>`;
+  const gridHtml = list => { const done=new Set(); return list.map(g => {
+    if (done.has(g.n)) return "";
+    const sib = g.sister && list.find(x => x.n === g.sister);
+    if (!sib) return card(g);
+    done.add(sib.n);
+    const a=g.name.split(" ")[0], b=sib.name.split(" ")[0];
+    return `<div class="sisPair"><div class="sisHead"><span class="sisTag">Meet the sisters</span><span class="sisSub">${esc(a)} and ${esc(b)} are sisters who train side by side, four days a week.</span></div><div class="sisRow">${card(g)}${card(sib)}</div></div>`;
+  }).join(""); };
+  const R1 = girls.filter(g => !g.round || g.round === 1), R2 = girls.filter(g => g.round === 2);
+  let FILTER="need";
+  const renderGrid = () => { const sets={all:[...girls.filter(g=>!g.full),...girls.filter(g=>g.full)],need:girls.filter(g=>!g.full),nw:girls.filter(g=>g.round===2&&!g.noNew&&!g.full),full:girls.filter(g=>g.full)};
+    const lab={need:"Still need gear",nw:"New",full:"Full",all:"All"};
+    let ch=$("chips2"); if(!ch){ch=document.createElement("div");ch.id="chips2";ch.className="chips2";$("grid").before(ch);}
+    ch.innerHTML=Object.keys(lab).map(k=>`<button type="button" data-f="${k}" class="${k===FILTER?"on":""}">${lab[k]}<b>${sets[k].length}</b></button>`).join("");
+    ch.querySelectorAll("button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderGrid();});
+    $("grid").innerHTML = gridHtml(sets[FILTER]); };
+  renderGrid();
+
+  const fullCount = girls.filter(g => g.full).length;
+  $("tallyText").innerHTML = `<span class="hl">${fullCount}</span> lockers filled`;
+  { const TY=[["It is incredibly humbling to know that a community of individuals, many of whom have never met her, has chosen to invest in her passion and athletic journey.", "Her family · Locker 01, soccer"], ["Thank you, thank you!! She will be so happy you have made my Christmas!", "Her family · Locker 07, softball"], ["Thank you so much for opening up your platform for our girls. Rachell is an amazing amazing girl and we are so excited for her.", "Her family · Locker 03, flag football"], ["With this help, Luna will be blessed to go into the new year feeling more confident than ever.", "Her coach · Locker 11, soccer"], ["As a mother, there is something truly special about seeing others believe in your child and support her dreams.", "Her family · Locker 01, soccer"], ["I hope that one day Amira will be in a position to extend that same generosity to another young athlete.", "Her family · Locker 01, soccer"]]; const Q=TY.map(([t,c])=>`<figure class="qCard"><p>“${esc(t)}”</p><small>${esc(c)}</small></figure>`).join(""); const qt=document.getElementById("qTrack"); if(qt) qt.innerHTML=Q+Q; }
+  { const openN = girls.length - fullCount; let op=$("openNow"); if(!op){ op=document.createElement("a"); op.id="openNow"; op.className="openNow"; op.href="#lockers"; $("tallyText").after(op); op.addEventListener("click",e=>{e.preventDefault(); FILTER="need"; renderGrid(); $("lockers").scrollIntoView({behavior:"smooth"});}); }
+    op.innerHTML = openN>0 ? `${openN} open right now →` : "All lockers full right now"; }
+  $("cells").innerHTML = (fullCount ? `<i class="on stack"><span>+${fullCount}</span></i>` : "") + girls.filter(g=>!g.full).map(g => `<i></i>`).join("");
+  $("cellsBar").innerHTML = girls.filter(g=>g.full).map(()=>`<i class="on"></i>`).join("") + girls.filter(g=>!g.full).map(()=>`<i></i>`).join("");
+  $("barFrac").textContent = `${fullCount} of ${girls.length} lockers full`;
+
+  const xs = [];
+  for (let x = 12; x < 1200; x += 108) xs.push(x);
+  $("row").innerHTML = xs.filter(x => Math.abs(x - 548) > 60).map(x => `<use href="#lk" x="${x}" y="6"/>`).join("");
+
+  const closedDoor = (g, extra) => `
+    <div class="door2${g.full ? " full" : ""}${extra || ""}" role="img" aria-label="Locker ${esc(g.n)} with a note about ${esc(g.name)}">
+      <div class="dv" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="dtop"><div class="dnum">${esc(g.n)}</div><div class="dsport">${esc(g.sport)}</div></div>
+      <div class="sticky">${g.tag ? `<p class="tagl">${esc(g.tag)}</p>` : ""}<q>${esc(g.pageLine || g.line)}</q><span class="sig">${esc(g.lineBy)}, about ${esc(g.name)}</span></div>
+      <img class="dlogo" src="${g.full ? LOGO_WHITE : LOGO_BLACK}" alt="DRAFTED">
+      <span class="dhandle" aria-hidden="true"></span>
+      ${g.full ? `<span class="stamp">LOCKER FULL</span>` : ""}
+    </div>`;
+  const doorArt = g => {
+    const rich = g.items && g.items.length && typeof g.items[0] === "object";
+    if (!rich) return closedDoor(g);
+    const its = g.items, n = its.length, got = its.filter(it => it.claimed).length, full = got === n;
+    let pal = huesIn(favColors(g)); if (!pal.length) pal = ["#ff2d6f","#f3c5f6","#8fd3ff","#fff7a1"];
+    const cols = n <= 3 ? n : n === 4 ? 2 : 3, rows = [];
+    for (let i = 0; i < n; i += cols) rows.push(its.slice(i, i + cols).map((it, j) => [it, i + j]));
+    const slot = ([it, k]) => {
+      const kind = (it.icon && ICONS[it.icon]) ? it.icon : kindOf(it.t); const own = /any/i.test(it.color || "") ? [] : huesIn(it.color);
+      const m = own[0] || pal[k % pal.length]; const a = (m === "#fff7a1" || m === "#ffffff" || m === "#e8d6b0") ? "#ff2d6f" : "#fff7a1";
+      return `<div class="fslot${it.claimed ? " in" : ""}" style="--m:${m};--a:${a};--i:${k}"><span class="fchk" aria-hidden="true">✓</span><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[kind]}</svg><span class="flab">${esc((it.iconLabel || labelOf(kind, it.t)))}</span></div>`;
+    };
+    return `<div class="pair">
+      ${closedDoor(g, " mini")}
+      <div class="door2 open mini${full ? " isfull" : ""}" role="img" aria-label="Locker ${esc(g.n)} opened: ${got} of ${n} items gifted for ${esc(g.name)}">
+        <div class="otop"><span>Inside</span><span class="fcount">${got} of ${n} in</span></div>
+        <div class="inside">
+          ${rows.map(r => `<div class="fshelf" style="grid-template-columns:repeat(${r.length},calc((100% - ${(cols-1)*8}px) / ${cols}));justify-content:center">${r.map(slot).join("")}</div>`).join("")}
+        </div>
+        <div class="ifoot"><div class="fbar"><b style="width:${Math.round(got / n * 100)}%"></b></div><span class="fleft">${full ? "Locker full!" : `${n - got} to go`}</span></div>
+        <svg class="odoor" viewBox="0 0 34 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,0 32,7 32,93 2,100" fill="#fffbd0" stroke="#000" stroke-width="4" vector-effect="non-scaling-stroke"/><polygon points="8,14 26,18 26,24 8,21" fill="rgba(0,0,0,.18)"/><polygon points="8,26 26,29 26,35 8,33" fill="rgba(0,0,0,.18)"/><rect x="14" y="46" width="7" height="12" rx="3" fill="rgba(0,0,0,.35)"/></svg>
+      </div>
+    </div>`;
+  };
+
+
+  /* Fill her locker: grey outline until gifted, then her colors */
+  const ICONS = {
+    hoodie:`<path class="m" d="M30 22L16 28L8 80L20 83L26 46V90H74V46L80 83L92 80L84 28L70 22Z"/><path class="m" d="M32 27Q29 5 50 5Q71 5 68 27Q60 33 50 33Q40 33 32 27Z"/><path class="a" d="M36 62H64L68 80H32ZM8 80L20 83L19 89L7 86ZM92 80L80 83L81 89L93 86Z"/><path class="d" d="M38 25Q40 12 50 12Q60 12 62 25M45 33V47M55 33V47"/>`,
+    longsleeve:`<path class="m" d="M34 12L18 18L8 78L20 82L27 40V90H73V40L80 82L92 78L82 18L66 12Q58 22 50 22Q42 22 34 12Z"/><rect class="a" x="27" y="50" width="46" height="8"/><path class="a" d="M8 78L20 82L19 88L7 84ZM92 78L80 82L81 88L93 84Z"/><path class="d" d="M34 12Q42 22 50 22Q58 22 66 12"/>`,
+    tank:`<path class="m" d="M36 8H44Q46 28 50 28Q54 28 56 8H64Q63 30 75 37V90H25V37Q37 30 36 8Z"/><rect class="a" x="25" y="54" width="50" height="9"/><path class="d" d="M44 8Q46 28 50 28Q54 28 56 8"/>`,
+    bottle:`<rect class="m" x="32" y="24" width="36" height="66" rx="10"/><rect class="a" x="36" y="10" width="28" height="16" rx="5"/><path class="d" d="M64 16Q80 16 80 30V40"/><rect class="a" x="32" y="50" width="36" height="12"/>`,
+    hairtie:`<path class="m" fill-rule="evenodd" d="M14 38a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM23 38a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/><path class="a" fill-rule="evenodd" d="M50 38a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM59 38a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/><path class="m" fill-rule="evenodd" d="M32 66a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM41 66a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>`,
+    plyobox:`<path class="a" d="M12 36L32 20H88L68 36Z"/><path class="m" d="M12 36H68V88H12Z"/><path class="m" d="M68 36L88 20V72L68 88Z"/><path class="d" d="M24 52H56M24 64H56"/>`,
+    jumptrainer:`<rect class="a" x="24" y="12" width="52" height="14" rx="7"/><path class="d" d="M34 26L26 74M66 26L74 74"/><rect class="m" x="12" y="72" width="28" height="14" rx="6"/><rect class="m" x="60" y="72" width="28" height="14" rx="6"/>`,
+    station:`<path class="d" d="M32 86V12H72V30"/><path class="d" d="M32 48H54"/><circle class="a" cx="72" cy="42" r="13"/><rect class="m" x="16" y="82" width="68" height="10" rx="4"/><rect class="m" x="26" y="10" width="12" height="76" rx="4"/>`,
+    kneepad:`<path class="m" d="M30 12H70Q80 12 80 22V78Q80 90 68 90H32Q20 90 20 78V22Q20 12 30 12Z"/><ellipse class="a" cx="50" cy="52" rx="22" ry="18"/><path class="d" d="M20 26H80M20 78H80"/>`,
+    volleyball:`<circle class="m" cx="50" cy="50" r="36"/><path class="a" d="M50 14Q30 34 34 62Q20 56 15 44Q20 22 50 14Z"/><path class="d" d="M50 14Q40 44 62 84M16 40Q48 42 78 24M22 72Q50 58 86 58"/>`,
+    basketball:`<circle class="m" cx="50" cy="50" r="36"/><path class="d" d="M14 50H86M50 14V86M25 24Q44 50 25 76M75 24Q56 50 75 76"/>`,
+    kit:`<path class="m" d="M36 8L24 13L13 28L24 34L28 30V58H72V30L76 34L87 28L76 13L64 8Q57 16 50 16Q43 16 36 8Z"/><path class="a" d="M30 62H70L74 92H55L50 76L45 92H26Z"/>`,
+    clothes:`<rect class="m" x="14" y="62" width="72" height="20" rx="5"/><rect class="a" x="18" y="42" width="64" height="20" rx="5"/><rect class="m" x="22" y="22" width="56" height="20" rx="5"/><path class="d" d="M50 22V32M38 42V52M62 62V72"/>`,
+    gift:`<rect class="m" x="16" y="40" width="68" height="48" rx="4"/><rect class="a" x="12" y="28" width="76" height="14" rx="3"/><rect class="a" x="44" y="28" width="12" height="60"/><path class="d" d="M50 28Q34 6 26 16Q22 26 50 28Q78 26 74 16Q66 6 50 28"/>`,
+    shoe:`<path class="m" d="M10 62C10 50 18 44 28 44H44C50 44 54 36 60 34L66 31C70 40 78 46 90 50C95 52 95 62 90 66H14C11 66 10 64 10 62Z"/><rect class="a" x="9" y="65" width="84" height="8" rx="3"/><rect class="a" x="18" y="73" width="7" height="7" rx="1"/><rect class="a" x="36" y="73" width="7" height="7" rx="1"/><rect class="a" x="62" y="73" width="7" height="7" rx="1"/><rect class="a" x="80" y="73" width="7" height="7" rx="1"/><path class="d" d="M52 40L60 46M57 36L65 42M24 57Q50 63 78 51"/>`,
+    ball:`<circle class="m" cx="50" cy="50" r="36"/><path class="a" d="M50 37L62 46L57 60H43L38 46Z"/><path class="d" d="M50 37V15M62 46L83 40M57 60L70 78M43 60L30 78M38 46L17 40"/>`,
+    golfballs:`<circle class="m" cx="32" cy="64" r="18"/><circle class="m" cx="68" cy="64" r="18"/><circle class="a" cx="50" cy="34" r="18"/><path class="d" d="M26 60h.1M34 66h.1M38 58h.1M62 60h.1M70 66h.1M74 58h.1M44 30h.1M52 36h.1M56 28h.1"/>`,
+    shin:`<path class="m" d="M30 12H70Q77 12 77 20V58Q77 82 50 90Q23 82 23 58V20Q23 12 30 12Z"/><rect class="a" x="23" y="30" width="54" height="9"/><rect class="a" x="23" y="62" width="54" height="9"/><path class="d" d="M50 44V58"/>`,
+    glove:`<path class="m" d="M28 80V52L21 35Q19 28 25 27Q31 26 33 33L36 42V18Q36 12 42 12Q47 12 47 18V40V14Q47 9 52 9Q57 9 57 14V40V18Q57 13 62 13Q67 13 67 18V42V26Q67 21 72 21Q77 21 77 26V62Q77 74 68 80Z"/><rect class="a" x="26" y="78" width="44" height="14" rx="3"/><path class="d" d="M47 40V50M57 40V50"/>`,
+    shirt:`<path class="m" d="M34 14L20 20L8 38L22 46L26 40V88H74V40L78 46L92 38L80 20L66 14Q58 25 50 25Q42 25 34 14Z"/><rect class="a" x="26" y="52" width="48" height="9"/><path class="d" d="M34 14Q42 25 50 25Q58 25 66 14"/>`,
+    polo:`<path class="m" d="M34 14L20 20L8 38L22 46L26 40V88H74V40L78 46L92 38L80 20L66 14L58 20H42Z"/><path class="a" d="M42 20H58L54 40H46Z"/><path class="d" d="M50 26V38"/>`,
+    bra:`<path class="m" d="M14 42Q26 30 38 44Q44 52 50 52Q56 52 62 44Q74 30 86 42V64H14Z"/><rect class="a" x="14" y="62" width="72" height="12" rx="2"/><path class="d" d="M22 38L30 14M78 38L70 14"/>`,
+    shorts:`<path class="m" d="M22 24H78L85 82H58L50 48L42 82H15Z"/><rect class="a" x="21" y="16" width="58" height="10" rx="2"/><path class="d" d="M20 70H40M60 70H80"/>`,
+    skirt:`<path class="m" d="M30 26H70L88 82H12Z"/><rect class="a" x="29" y="16" width="42" height="11" rx="2"/><path class="d" d="M40 30L32 80M50 30V80M60 30L68 80"/>`,
+    pants:`<path class="m" d="M28 16H72L78 92H56L50 42L44 92H22Z"/><rect class="a" x="27" y="8" width="46" height="9" rx="2"/><path class="d" d="M31 22L26 90M69 22L74 90"/>`,
+    jacket:`<path class="m" d="M34 12L16 20L8 80L20 83L26 44V90H74V44L80 83L92 80L84 20L66 12L50 22Z"/><path class="a" d="M8 80L20 83L21 74L10 71ZM92 80L80 83L79 74L90 71ZM26 82H74V90H26Z"/><path class="d" d="M50 22V90M34 12L50 22L66 12"/>`,
+    backpack:`<path class="m" d="M24 32Q24 14 50 14Q76 14 76 32V86Q76 92 70 92H30Q24 92 24 86Z"/><rect class="a" x="33" y="56" width="34" height="26" rx="6"/><path class="d" d="M42 14Q50 4 58 14M33 64H67"/>`,
+    bag:`<rect class="m" x="10" y="34" width="80" height="42" rx="10"/><rect class="a" x="10" y="34" width="18" height="42" rx="6"/><circle class="a" cx="26" cy="84" r="7"/><circle class="a" cx="74" cy="84" r="7"/><path class="d" d="M38 34Q50 16 62 34M34 54H82"/>`,
+    golfbag:`<path class="d" d="M42 36L34 10M50 36V8M58 36L66 12"/><path class="a" d="M28 6H38L36 14H28ZM44 4H56V10H44ZM62 8H72L70 16H62Z"/><path class="m" d="M34 34H66L62 92H38Z"/><rect class="a" x="36" y="52" width="28" height="10"/><path class="d" d="M66 40Q80 56 62 80"/>`,
+    bat:`<path class="m" d="M22 84L28 90L84 28Q92 18 86 12Q80 6 72 14Z"/><circle class="a" cx="21" cy="88" r="7"/><path class="d" d="M30 76L36 82M36 70L42 76"/>`,
+    helmet:`<path class="m" d="M16 60Q16 18 52 18Q86 18 86 56V64H60L52 76H26Q16 76 16 60Z"/><path class="a" d="M26 50Q34 40 44 50V64H26Z"/><path class="d" d="M60 64H92M64 64L72 86M86 64L82 88M60 86H88"/>`,
+    mask:`<path class="m" d="M24 18H76Q84 18 84 28V60Q84 88 50 90Q16 88 16 60V28Q16 18 24 18Z"/><rect class="a" x="22" y="22" width="56" height="12" rx="4"/><path class="d" d="M18 48H82M20 64H80M28 78H72M38 34V88M62 34V88"/>`,
+    epee:`<path class="d" d="M30 70L86 12"/><circle class="a" cx="30" cy="70" r="13"/><path class="m" d="M24 72L12 86L18 92L30 80Z"/>`,
+    chest:`<path class="m" d="M22 18Q36 28 50 22Q64 28 78 18L86 38Q86 70 50 86Q14 70 14 38Z"/><path class="a" d="M14 38H86Q86 46 85 50H15Q14 46 14 38Z"/><path class="d" d="M50 22V86"/>`,
+    rebounder:`<rect class="m" x="18" y="14" width="64" height="52" rx="4"/><path class="d" d="M18 27H82M18 40H82M18 53H82M34 14V66M50 14V66M66 14V66M26 66L14 90M74 66L86 90"/><circle class="a" cx="50" cy="82" r="9"/>`,
+    hurdles:`<rect class="m" x="12" y="30" width="76" height="12" rx="3"/><path class="d" d="M20 42V80M80 42V80M12 80H28M72 80H88"/><path class="a" d="M42 86L50 56L58 86Z"/>`,
+    net:`<path class="m" d="M14 86V22H86V86"/><path class="d" d="M14 40H86M14 58H86M14 76H86M32 22V86M50 22V86M68 22V86"/><circle class="a" cx="50" cy="50" r="7"/>`,
+    socks:`<path class="m" d="M32 10H58V56L78 70Q88 78 80 88Q74 94 64 88L36 72Q30 68 32 60Z"/><rect class="a" x="32" y="10" width="26" height="12"/><path class="d" d="M32 30H58"/>`,
+    star:`<path class="m" d="M50 10L61 38L90 38L67 56L76 86L50 68L24 86L33 56L10 38L39 38Z"/>`
+  };
+  const kindOf = t => {
+    t = t.toLowerCase();
+    const R = [[/chest protector/,"chest"],[/[ée]p[ée]e/,"epee"],[/hair tie/,"hairtie"],[/\bcup\b|bottle|tumbler/,"bottle"],[/jump box|plyo/,"plyobox"],[/jump trainer|resistance band/,"jumptrainer"],[/training station|pitching machine/,"station"],[/knee pad/,"kneepad"],[/uniform|\bkit\b/,"kit"],[/basketball (shoe|sneaker)/,"shoe"],[/basketball shorts/,"shorts"],[/clothes|outfit|top and shorts/,"clothes"],[/volleyball/,"volleyball"],[/basketball/,"basketball"],[/cleat|turf|shoe/,"shoe"],[/shin/,"shin"],[/golf ball/,"golfballs"],[/rebounder/,"rebounder"],[/glove/,"glove"],[/helmet/,"helmet"],[/mask/,"mask"],[/\bbat\b/,"bat"],[/ball/,"ball"],[/backpack/,"backpack"],[/stand bag|complete set|clubs/,"golfbag"],[/bag/,"bag"],[/hurdle|agility/,"hurdles"],[/net|goal/,"net"],[/\bbras?\b/,"bra"],[/skirt/,"skirt"],[/shorts/,"shorts"],[/sock/,"socks"],[/pants/,"pants"],[/jacket|track ?suit/,"jacket"],[/polo/,"polo"],[/top|jersey|shirt/,"shirt"]];
+    const r = R.find(([re]) => re.test(t)); return r ? r[1] : "gift";
+  };
+  const labelOf = (k, t) => {
+    t = t.toLowerCase();
+    if (k === "shoe") return /basketball/.test(t) ? "Hoop shoes" : /turf/.test(t) ? "Turf shoes" : /golf/.test(t) ? "Golf shoes" : /fencing/.test(t) ? "Shoes" : "Cleats";
+    if (k === "golfbag") return /set|clubs/.test(t) ? "Clubs" : "Golf bag";
+    if (k === "glove") return /goalkeeper/.test(t) ? "GK gloves" : /batting/.test(t) ? "Batting gloves" : "Glove";
+    if (k === "net") return /goal/.test(t) ? "Goal" : "Net";
+    return {hairtie:"Hair ties",bottle:"Cup",plyobox:"Jump box",jumptrainer:"Jump trainer",station:"Trainer",kneepad:"Knee pads",volleyball:"Ball",basketball:"Ball",kit:"Uniform",clothes:"Clothes",gift:"Gear",ball:"Ball",golfballs:"Balls",shin:"Shin guards",shirt:"Top",polo:"Polo",bra:"Sports bras",shorts:"Shorts",skirt:"Skirt",pants:"Pants",jacket:/track ?suit/.test(t)?"Track suit":"Jacket",backpack:"Backpack",bag:"Bag",bat:"Bat",helmet:"Helmet",mask:"Mask",epee:"Épée set",chest:"Chest guard",rebounder:"Rebounder",hurdles:"Agility set",socks:"Socks",star:"Gear"}[k];
+  };
+  const HUES = [["light blue","#8fd3ff"],["light pink","#ffc2dc"],["hot pink","#ff2d6f"],["fierce pink","#ff2d6f"],["pink","#ff5fa2"],["red","#ff3b3b"],["purple","#a66bff"],["blue","#3d7dff"],["black","#2b2b2b"],["white","#ffffff"],["beige","#e8d6b0"],["brown","#9a6234"],["grey","#a3a3ad"],["gray","#a3a3ad"]];
+  const huesIn = txt => { txt = (txt || "").toLowerCase(); const hits = []; for (const [w,h] of HUES) { const at = txt.indexOf(w); if (at >= 0) { if (!hits.some(x => x[1] === h)) hits.push([at,h]); txt = txt.split(w).join(" ".repeat(w.length)); } } return hits.sort((a,b) => a[0]-b[0]).map(x => x[1]); };
+  const fillArt = g => {
+    const its = g.items, n = its.length, got = its.filter(it => it.claimed).length;
+    let pal = huesIn(favColors(g)); if (!pal.length) pal = ["#ff2d6f","#f3c5f6","#8fd3ff","#fff7a1"];
+    const cols = Math.min(n, 5), rows = [];
+    for (let i = 0; i < n; i += cols) rows.push(its.slice(i, i + cols).map((it, j) => [it, i + j]));
+    const slot = ([it, k]) => {
+      const kind = (it.icon && ICONS[it.icon]) ? it.icon : kindOf(it.t); const own = /any/i.test(it.color || "") ? [] : huesIn(it.color);
+      const m = own[0] || pal[k % pal.length]; const a = (m === "#fff7a1" || m === "#ffffff" || m === "#e8d6b0") ? "#ff2d6f" : "#fff7a1";
+      return `<div class="fslot${it.claimed ? " in" : ""}" style="--m:${m};--a:${a};--i:${k}"><span class="fchk" aria-hidden="true">✓</span><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[kind]}</svg><span class="flab">${esc((it.iconLabel || labelOf(kind, it.t)))}</span></div>`;
+    };
+    const full = got === n;
+    return `<div class="fillWrap">
+      <div class="fillHead"><p class="listTitle">Fill her locker</p><span class="fcount">${got} of ${n} in</span></div>
+      <p class="fillSub">${full ? `Her locker is full. Thank you!` : `Every gift lights up in her colors. Help us fill it.`}</p>
+      <div class="flocker${full ? " isfull" : ""}" role="img" aria-label="${got} of ${n} items gifted for ${esc(g.name)}">
+        <div class="ftop"><span>Locker ${esc(g.n)}</span><span class="fvents"><i></i><i></i><i></i></span></div>
+        ${rows.map(r => `<div class="fshelf" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${r.map(slot).join("")}</div>`).join("")}
+        <div class="ffoot"><div class="fbar"><b style="width:${Math.round(got / n * 100)}%"></b></div><span>${full ? "Locker full" : `${n - got} to go`}</span></div>
+      </div>
+    </div>`;
+  };
+  const showHer = i => {
+    const g = girls[i];
+    $("herArt").innerHTML = doorArt(g);
+    $("herTop").textContent = `Locker ${g.n}`;
+    $("herName").textContent = g.name;
+    $("herMeta").textContent = `${g.age}, ${g.sport}, ${g.area || "LA County"}`;
+        $("herFacts").innerHTML = [["Plays",g.position?`${g.sport}, ${g.position}`:g.sport],["Goes by",g.nick],["Playing since",g.since],["This season",g.goal],["Nominated by",g.by]].filter(([k,v]) => v)
+      .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    { const sb = g.sister && girls.find(x => x.n === g.sister); $("herSis").innerHTML = sb ? `<a class="sisCard" href="#locker-${esc(sb.n)}"><span class="sisTag">Her sister</span><b>${esc(sb.name)}, ${esc(sb.age)}</b><span>Locker ${esc(sb.n)} · ${esc(sb.sport)}. The sisters' lockers get packed and delivered together. Shop her list too →</span></a>` : ""; }
+    $("herFull").innerHTML = g.full ? `<p class="fullMsg">Her locker is full. Thank you to everyone who showed up for her. There are still girls waiting, so open another locker below.</p>` : "";
+    const rich = g.items.length && typeof g.items[0] === "object";
+    const open = rich ? g.items.filter(it => !it.claimed).length : 0;
+    $("herItems").className = rich ? "list" : "chips";
+    { const pn=$("priceNote"); if(pn) pn.innerHTML = rich && g.items.some(it=>it.cost||it.price) ? "Prices are estimates and can change at checkout." : ""; }
+    $("herListTitle").innerHTML = rich ? `<span class="lt">Her list</span> <span class="need">${open} still needed</span>` : "On her list";
+    { const fc = favColors(g); const cn = $("colorNote"); if (cn) cn.innerHTML = rich ? (fc ? `<b>Any color works</b> unless an item says otherwise. If you can, she loves <b>${esc(fc)}</b>.` : `<b>Any color works</b> unless an item says otherwise.`) : ""; }
+    $("herFavs").innerHTML = g.favs && g.favs.length ? `<p class="listTitle">Her favorites</p><div class="favs">${g.favs.filter(f=>!/set sizes/i.test(f[0])).map(([k,v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : "";
+    $("herHow").innerHTML = rich && !g.full ? `<div class="howBox"><p class="howT">How it works · 3 steps</p><ol class="steps3"><li><b>1. Buy it</b>Tap Buy it, pick her size and check out.</li><li><b>2. Ship it to us</b>Use the Open Locker address below so her home stays private.</li><li><b>3. Tell us</b>Tap I bought this so nobody buys it twice.</li></ol></div>` : "";
+    CUR = g; renderSizes(g, rich); $("herItems").innerHTML = rich ? g.items.map((it,k) => `
+      <li class="item${it.claimed ? " claimed" : ""}${it.mvp ? " mvpItem" : ""}">
+        <span class="inum">${k+1}</span>
+        <div><div class="iname">${esc(it.t)}</div>${specBlock(it)}</div>
+        <div class="ibtns">${it.claimed ? `<span class="got">Gifted!</span>` : (it.clubOrder || (it.price && (it.raised||0) >= Math.round(it.price*(1+TAX)))) ? "" : `${/^https:\/\//.test(it.url) ? `<a class="btn main" href="${esc(it.url)}" target="_blank" rel="noopener">Buy it</a>` : ""}<a class="ibought" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a>`}</div>${chipIn(it)}
+      </li>`).join("") : g.items.map(t => `<li>${esc(t)}</li>`).join("");
+    if (rich && g.items[0] && g.items[0].mvp) { const ul=$("herItems"); const lis=[...ul.children]; const h=(t,c)=>{const li=document.createElement("li"); li.className="secHead "+c; li.innerHTML=t; return li;}; ul.insertBefore(h("<span>&#9733; Her MVP pick</span><small>The one big item that changes her season</small>","mvp"), lis[0]); ul.insertBefore(h("<span>Her 5 essentials</span><small>The everyday gear she needs to play</small>","ess"), lis[1]); const n0=lis[0].querySelector(".inum"); if(n0) n0.innerHTML="&#9733;"; lis.slice(1).forEach((li,k)=>{const n=li.querySelector(".inum"); if(n) n.textContent=k+1;}); } if (rich && g.items.some(it=>it.grp)) { const ul=$("herItems"); ul.querySelectorAll(".secHead").forEach(x=>x.remove()); const lis=[...ul.children]; const order=[]; const by={}; g.items.forEach((it,k)=>{const gp=it.grp||"More gear"; if(!by[gp]){by[gp]=[];order.push(gp);} by[gp].push(lis[k]);}); const ico={"Volleyball gear":"&#127952;","Bowling gear":"&#127923;"}; const mk=(gp,cls)=>{const d=document.createElement("div"); d.className="spCol "+cls; d.innerHTML=`<p class="spHead">${esc(gp)}</p>`; const u=document.createElement("ul"); u.className="spList"; by[gp].forEach(li=>u.appendChild(li)); d.appendChild(u); return d;}; const intro=document.createElement("li"); intro.className="spIntro"; intro.textContent=`${g.name.split(" ")[0]} plays two sports, so her list is split by sport. The starred item is her MVP pick.`; const wrap=document.createElement("li"); wrap.className="spWrap"; const cols=document.createElement("div"); cols.className="spCols"; order.slice(0,2).forEach((gp,i)=>cols.appendChild(mk(gp,"sp"+(i+1)))); wrap.appendChild(cols); order.slice(2).forEach(gp=>wrap.appendChild(mk(gp,"sp3"))); ul.innerHTML=""; ul.appendChild(intro); ul.appendChild(wrap); let n=0; ul.querySelectorAll(".item").forEach(li=>{const x=li.querySelector(".inum"); if(!x) return; if(li.classList.contains("mvpItem")) x.innerHTML="&#9733;"; else x.textContent=++n;}); }
+    $("herShip").innerHTML = rich && !g.full ? `
+      <div class="ship">
+        <h3>Ship it to Open Locker</h3>
+        <p class="boxNote">Include <b>#825</b> on the address so your gift reaches her.</p>
+        <div class="addr"><address>${esc(SHIP[0][1])}<br>${esc(shipLine1())}<br>${esc(SHIP[3][1])}, ${esc(SHIP[4][1])} ${esc(SHIP[5][1])}</address><button class="btn main" type="button" id="copyAll">Copy address</button></div>
+        <p class="gmsg">Gift message: <b>Open Locker ${esc(g.n)}, ${esc(g.name)}</b></p>
+      </div>` : "";
+    const ca = $("copyAll");
+    if (ca) ca.addEventListener("click", async () => {
+      const v = SHIP.map(x => x[1]);
+      const full = `${v[0]}\n${shipLine1()}\n${v[3]}, ${v[4]} ${v[5]}`;
+      try { await navigator.clipboard.writeText(full); ca.textContent = "Address copied"; setTimeout(() => ca.textContent = "Copy address", 1800); }
+      catch { ca.textContent = "Select the address"; }
+    });
+    document.querySelectorAll("#herShip .cp").forEach(b => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }
+      catch { b.textContent = "Select it"; }
+    }));
+    const cardKeys = [...new Set([...(g.cards || CARDS_BY_SPORT[g.sport] || ["dicks","amazon"]), ...(g.items||[]).flatMap(it => it && it.price && !it.claimed ? (it.gc||[]) : [])])];
+    const cards = cardKeys.map(k => STORES[k]).filter(Boolean);
+    document.querySelectorAll("#herItems .gcGo").forEach(b => b.addEventListener("click", () => { const t = $("herGift"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }));
+    $("herGift").innerHTML = g.full ? "" : `
+      <div class="gift">
+        <h3>Every amount helps</h3>
+        <p>${esc(g.sport)} can be an expensive sport, and some of her gear costs more than one person can cover. Send ${esc(g.name)} a gift card for any amount and we'll pool them to get her what she needs.</p>
+        <div class="stores">${cards.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)} gift card</a>`).join("")}</div>
+        <ol class="steps2">
+          <li>Choose an e-gift card in any amount.</li>
+          <li>Send it to <span class="mail">${GIFT_EMAIL}</span></li>
+          <li>In the message, write <b>Open Locker ${esc(g.n)}, ${esc(g.name)}</b></li>
+        </ol>
+        <button class="btn ghost" type="button" id="copyMail">Copy our email</button>
+      </div>`;
+    const cm = $("copyMail");
+    if (cm) cm.addEventListener("click", async e => {
+      try { await navigator.clipboard.writeText(GIFT_EMAIL); e.target.textContent = "Email copied"; }
+      catch { e.target.textContent = GIFT_EMAIL; }
+    });
+    $("herActions").innerHTML = (g.full ? "" : g.live ? "" : (g.link && g.link !== "#") ? `<a class="btn main" href="${esc(g.link)}" target="_blank" rel="noopener">Shop her list</a>` : `<span class="btn soon">List coming soon</span>`) + `<button class="btn ghost" type="button" id="copyBtn">Copy her link</button>`;
+    $("copyBtn").addEventListener("click", async e => {
+      try { await navigator.clipboard.writeText(`${PAGE_URL}#locker-${g.n}`); e.target.textContent = "Link copied"; }
+      catch { e.target.textContent = `${PAGE_URL}#locker-${g.n}`; }
+    });
+    const prev = girls[(i + girls.length - 1) % girls.length], next = girls[(i + 1) % girls.length];
+    $("pager").innerHTML = `<a class="pcard" href="#locker-${esc(prev.n)}"><span class="pdir">← Previous</span><span class="pname">${esc(prev.name)}, ${esc(prev.age)}</span><span class="psub">Locker ${esc(prev.n)} · ${esc(prev.sport)}</span></a><a class="pcard next" href="#locker-${esc(next.n)}"><span class="pdir">Next girl →</span><span class="pname">${esc(next.name)}, ${esc(next.age)}</span><span class="psub">Locker ${esc(next.n)} · ${esc(next.sport)}</span></a><a class="pall" href="#">See all ${girls.length} lockers</a>`;
+  };
+
+
+  /* Desktop: shrink the locker art so the whole thing fits on screen while it stays in view */
+  function fitArt(){
+    const a=document.querySelector("#herView .art"); if(!a) return; const inner=a.firstElementChild; if(!inner) return;
+    inner.style.zoom="";
+    if(window.innerWidth<=760||$("herView").classList.contains("hide")) return;
+    const top=76, room=window.innerHeight-top-16, h=a.getBoundingClientRect().height;
+    document.documentElement.style.setProperty("--artTop",top+"px");
+    const cs=getComputedStyle(a), pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+    if(h>room){const k=Math.max(.5,(room-pad)/(h-pad));inner.style.zoom=k.toFixed(3);}
+  }
+  window.addEventListener("resize",()=>requestAnimationFrame(fitArt));
+  const route = () => {
+    const m = location.hash.match(/^#locker-(\d{2})$/);
+    const i = m ? girls.findIndex(g => g.n === m[1]) : -1;
+    $("homeView").classList.toggle("hide", i >= 0);
+    $("herView").classList.toggle("hide", i < 0); document.body.classList.toggle("herpage", i >= 0);
+    if (i >= 0) { showHer(i); requestAnimationFrame(fitArt); setTimeout(fitArt,400); }
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", route);
+  
+  document.body.classList.add("v3");
+route();
+}
+</script>
+</body>
+</html>
