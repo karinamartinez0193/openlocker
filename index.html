@@ -634,6 +634,29 @@ body .item .imeta{display:none}
 .sp1 .spHead{background:#f3c5f6}.sp2 .spHead{background:#fff7a1}.sp3 .spHead{background:#fff}
 .spCol .item:last-child{border-bottom:0}
 .social .follow{color:#fff;font-weight:800;margin-right:4px}
+
+/* Ship reminder: slides up when someone taps Buy it */
+#shipSheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;background:#fbf8f1;color:#111;border-top:3px solid #000;border-radius:24px 24px 0 0;font-family:Poppins,system-ui,sans-serif;overflow:auto}
+#shipSheet::backdrop{background:rgba(0,0,0,.6)}
+#shipSheet[open]{animation:olUp .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes olUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#shipSheet[open]{animation:none}}
+@media (min-width:761px){#shipSheet{margin:auto;border:3px solid #000;border-radius:16px}}
+.ssIn{padding:12px 22px 26px}
+.ssTop{display:flex;justify-content:space-between;align-items:center}
+.ssKick{font-size:12px;font-weight:800;letter-spacing:1px;color:#c2185b;text-transform:uppercase}
+.ssX{width:44px;height:44px;margin-right:-10px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.ssX:focus-visible,.ssGo:focus-visible,.ssDone:focus-visible{outline:3px solid #000;outline-offset:2px}
+.ssH{font:900 27px/1.1 Poppins,sans-serif;margin:2px 0 8px;color:#000}
+.ssP{margin:0 0 14px;font-size:15px;line-height:1.5;color:#333}
+.ssAddr{background:#fff7a1;border:3px solid #000;border-radius:12px;padding:14px;font-style:normal;font-weight:800;font-size:17px;line-height:1.4;color:#000}
+.ssMsg{margin:8px 0 0;font-size:14px;color:#333}.ssMsg b{color:#000}
+.ssGo{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:16px;min-height:54px;padding:10px 16px;background:#000;color:#fff7a1;border-radius:10px;font-weight:800;font-size:15px;text-transform:uppercase;text-decoration:none}
+.ssGo.ok{background:#1f7a46;color:#fff}
+.ssSub{margin:10px 0 0;text-align:center;font-size:13px;color:#444}
+.ssDone{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:48px;border:2px solid #000;border-radius:10px;background:#fff;color:#000;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none}
+.ssDone:hover{background:#fff7a1}
+.ssDone[hidden]{display:none}
 </style>
 </head>
 <body class="sec-lilac">
@@ -779,6 +802,19 @@ body .item .imeta{display:none}
   </div>
   <div class="wrap"><p class="footTax"><b>A quick note:</b> DRAFTED is not a nonprofit, so gifts to Open Locker are not tax deductible. Every item and gift card goes directly to the girl it was given for.</p></div>
 </footer>
+
+<dialog id="shipSheet" aria-labelledby="ssH">
+  <div class="ssIn">
+    <div class="ssTop"><span class="ssKick">One thing before you go</span><button class="ssX" type="button" id="ssClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 class="ssH" id="ssH">Ship it to Open Locker, not your house</h2>
+    <p class="ssP" id="ssP"></p>
+    <address class="ssAddr" id="ssAddr"></address>
+    <p class="ssMsg" id="ssMsg"></p>
+    <a class="ssGo" id="ssGo" href="#" target="_blank" rel="noopener"></a>
+    <p class="ssSub" id="ssSub"></p>
+    <a class="ssDone" id="ssDone" href="#" target="_blank" rel="noopener" hidden>I bought it, tell Open Locker</a>
+  </div>
+</dialog>
 
 <script>
 {
@@ -1083,7 +1119,7 @@ body .item .imeta{display:none}
       <li class="item${it.claimed ? " claimed" : ""}${it.mvp ? " mvpItem" : ""}">
         <span class="inum">${k+1}</span>
         <div><div class="iname">${esc(it.t)}</div>${specBlock(it)}</div>
-        <div class="ibtns">${it.claimed ? `<span class="got">Gifted!</span>` : (it.clubOrder || (it.price && (it.raised||0) >= Math.round(it.price*(1+TAX)))) ? "" : `${/^https:\/\//.test(it.url) ? `<a class="btn main" href="${esc(it.url)}" target="_blank" rel="noopener">Buy it</a>` : ""}<a class="ibought" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a>`}</div>${chipIn(it)}
+        <div class="ibtns">${it.claimed ? `<span class="got">Gifted!</span>` : (it.clubOrder || (it.price && (it.raised||0) >= Math.round(it.price*(1+TAX)))) ? "" : `${/^https:\/\//.test(it.url) ? `<a class="btn main buyIt" data-i="${k}" href="${esc(it.url)}" target="_blank" rel="noopener">Buy it</a>` : ""}<a class="ibought" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a>`}</div>${chipIn(it)}
       </li>`).join("") : g.items.map(t => `<li>${esc(t)}</li>`).join("");
     if (rich && g.items[0] && g.items[0].mvp) { const ul=$("herItems"); const lis=[...ul.children]; const h=(t,c)=>{const li=document.createElement("li"); li.className="secHead "+c; li.innerHTML=t; return li;}; ul.insertBefore(h("<span>&#9733; Her MVP pick</span><small>The one big item that changes her season</small>","mvp"), lis[0]); ul.insertBefore(h("<span>Her 5 essentials</span><small>The everyday gear she needs to play</small>","ess"), lis[1]); const n0=lis[0].querySelector(".inum"); if(n0) n0.innerHTML="&#9733;"; lis.slice(1).forEach((li,k)=>{const n=li.querySelector(".inum"); if(n) n.textContent=k+1;}); } if (rich && g.items.some(it=>it.grp)) { const ul=$("herItems"); ul.querySelectorAll(".secHead").forEach(x=>x.remove()); const lis=[...ul.children]; const order=[]; const by={}; g.items.forEach((it,k)=>{const gp=it.grp||"More gear"; if(!by[gp]){by[gp]=[];order.push(gp);} by[gp].push(lis[k]);}); const ico={"Volleyball gear":"&#127952;","Bowling gear":"&#127923;"}; const mk=(gp,cls)=>{const d=document.createElement("div"); d.className="spCol "+cls; d.innerHTML=`<p class="spHead">${esc(gp)}</p>`; const u=document.createElement("ul"); u.className="spList"; by[gp].forEach(li=>u.appendChild(li)); d.appendChild(u); return d;}; const intro=document.createElement("li"); intro.className="spIntro"; intro.textContent=`${g.name.split(" ")[0]} plays two sports, so her list is split by sport. The starred item is her MVP pick.`; const wrap=document.createElement("li"); wrap.className="spWrap"; const cols=document.createElement("div"); cols.className="spCols"; order.slice(0,2).forEach((gp,i)=>cols.appendChild(mk(gp,"sp"+(i+1)))); wrap.appendChild(cols); order.slice(2).forEach(gp=>wrap.appendChild(mk(gp,"sp3"))); ul.innerHTML=""; ul.appendChild(intro); ul.appendChild(wrap); let n=0; ul.querySelectorAll(".item").forEach(li=>{const x=li.querySelector(".inum"); if(!x) return; if(li.classList.contains("mvpItem")) x.innerHTML="&#9733;"; else x.textContent=++n;}); }
     $("herShip").innerHTML = rich && !g.full ? `
@@ -1104,6 +1140,36 @@ body .item .imeta{display:none}
       try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }
       catch { b.textContent = "Select it"; }
     }));
+
+    /* Ship reminder sheet on Buy it */
+    const sh = $("shipSheet");
+    if (sh && typeof sh.showModal === "function") {
+      const addrTxt = () => { const v = SHIP.map(x => x[1]); return `${v[0]}\n${shipLine1()}\n${v[3]}, ${v[4]} ${v[5]}`; };
+      document.querySelectorAll("#herItems a.buyIt").forEach(a => a.addEventListener("click", e => {
+        const it = g.items[+a.dataset.i]; if (!it) return;
+        e.preventDefault();
+        const store = it.store && it.store.length <= 22 ? it.store : "the store";
+        $("ssP").innerHTML = `You picked <b>${esc(it.t)}</b>. At checkout, use this as the shipping address so your gift reaches ${esc(g.name.split(" ")[0])}.`;
+        $("ssAddr").innerHTML = `${esc(SHIP[0][1])}<br>${esc(shipLine1())}<br>${esc(SHIP[3][1])}, ${esc(SHIP[4][1])} ${esc(SHIP[5][1])}`;
+        $("ssMsg").innerHTML = `Gift message: <b>Open Locker ${esc(g.n)}, ${esc(g.name)}</b>`;
+        const go = $("ssGo"); go.href = it.url; go.classList.remove("ok"); go.textContent = `Copy address and go to ${store}`;
+        $("ssSub").textContent = "We copy it for you, then open her item.";
+        const done = $("ssDone"); done.href = BOUGHT_FORM; done.hidden = true;
+        sh.showModal(); go.focus();
+      }));
+      if (!sh.dataset.wired) {
+        sh.dataset.wired = "1";
+        $("ssGo").addEventListener("click", () => {
+          const go = $("ssGo");
+          try { if (navigator.clipboard) navigator.clipboard.writeText(addrTxt()).catch(() => {}); } catch (_) {}
+          go.classList.add("ok"); go.textContent = "Address copied. Opening the store";
+          $("ssSub").innerHTML = "At checkout, tap <b>add a new address</b> and paste. Back here after?";
+          $("ssDone").hidden = false;
+        });
+        $("ssClose").addEventListener("click", () => sh.close());
+        sh.addEventListener("click", e => { if (e.target === sh) sh.close(); });
+      }
+    }
     const cardKeys = [...new Set([...(g.cards || CARDS_BY_SPORT[g.sport] || ["dicks","amazon"]), ...(g.items||[]).flatMap(it => it && it.price && !it.claimed ? (it.gc||[]) : [])])];
     const cards = cardKeys.map(k => STORES[k]).filter(Boolean);
     document.querySelectorAll("#herItems .gcGo").forEach(b => b.addEventListener("click", () => { const t = $("herGift"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }));
