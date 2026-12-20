@@ -1178,6 +1178,8 @@ body .item .imeta{display:none}
     const openItems = (g.items||[]).filter(it => it && !it.claimed);
     let cardKeys = [...new Set(openItems.flatMap(it => [storeKey(it.store), ...(it.price ? (it.gc||[]) : [])]).filter(k => k && k !== "academy"))];
     if (!cardKeys.length) cardKeys = g.cards || ["visa"];
+    /* DICK'S carries nearly everything, so it is always offered. */
+    if (!cardKeys.includes("dicks")) cardKeys.push("dicks");
     const cards = cardKeys.map(k => STORES[k]).filter(Boolean);
     document.querySelectorAll("#herItems .gcGo").forEach(b => b.addEventListener("click", () => { const t = $("herGift"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }));
     $("herGift").innerHTML = g.full ? "" : `
