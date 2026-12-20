@@ -859,6 +859,8 @@ body .item .imeta{display:none}
     amazon:{name:"Amazon",url:"https://www.amazon.com/gift-cards/b?node=2238192011"},
     academy:{name:"Academy Sports",url:"https://www.academy.com/c/shops/gift-card-shop"},
     walmart:{name:"Walmart",url:"https://www.walmart.com/cp/96894"},
+    nike:{name:"Nike",url:"https://www.nike.com/gift-cards"},
+    tiy:{name:"TIY",url:"https://www.tiyproducts.com/products/gift-card"},
     stockx:{name:"StockX",url:"https://stockx.com/stockx-gift-card"},
     visa:{name:"Visa",url:"https://www.vanillagift.com/visa-gift-cards"}
   };
@@ -1171,7 +1173,11 @@ body .item .imeta{display:none}
         sh.addEventListener("click", e => { if (e.target === sh) sh.close(); });
       }
     }
-    const cardKeys = [...new Set([...(g.cards || CARDS_BY_SPORT[g.sport] || ["dicks","amazon"]), ...(g.items||[]).flatMap(it => it && it.price && !it.claimed ? (it.gc||[]) : [])])];
+    /* Gift cards follow her list: only stores her still-open items come from (plus any item's own gc), so nobody sends a card we can't use. */
+    const storeKey = nm => Object.keys(STORES).find(k => STORES[k].name.toLowerCase() === String(nm||"").toLowerCase());
+    const openItems = (g.items||[]).filter(it => it && !it.claimed);
+    let cardKeys = [...new Set(openItems.flatMap(it => [storeKey(it.store), ...(it.price ? (it.gc||[]) : [])]).filter(k => k && k !== "academy"))];
+    if (!cardKeys.length) cardKeys = g.cards || ["visa"];
     const cards = cardKeys.map(k => STORES[k]).filter(Boolean);
     document.querySelectorAll("#herItems .gcGo").forEach(b => b.addEventListener("click", () => { const t = $("herGift"); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }));
     $("herGift").innerHTML = g.full ? "" : `
