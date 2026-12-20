@@ -601,7 +601,7 @@ body .item .imeta{display:none}
 .hbN{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#000;color:#fff7a1;font-weight:900;margin-bottom:8px}
 .hbTax{margin:22px auto 0;max-width:820px;color:#000;border-color:#000;text-align:left}.hbTax b{color:#000}
 .footTax{margin:6px 0 0;font-size:13px;color:var(--soft);max-width:60em}.footTax b{color:#fff}
-.nomSec{background:#000;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}.nomSec .wlc{margin:0 auto;max-width:1240px;border:3px solid #fff7a1}
+.suSec{background:var(--l);padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}.suBox{max-width:1240px;margin:0 auto;background:var(--y);color:#000;border:3px solid #000;border-radius:18px;box-shadow:8px 8px 0 #ff2d6f;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}.suBox h3{font-size:clamp(26px,4vw,40px);line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 8px}.suBox p{margin:0;font-size:15px;line-height:1.45}.suForm{display:flex;flex-wrap:wrap;gap:10px}.suForm input[type=email],.suForm input[type=text]{flex:1 1 180px;min-width:0;min-height:48px;border:3px solid #000;border-radius:999px;padding:0 18px;font:600 15px Poppins,system-ui,sans-serif;background:#fff;color:#000}.suForm button{min-height:48px;padding:0 24px;border:3px solid #000;border-radius:999px;background:#ff2d6f;color:#fff;font:900 14px Poppins,system-ui,sans-serif;text-transform:uppercase;cursor:pointer}.suForm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.suMsg{flex-basis:100%;font-size:14px;font-weight:700;min-height:1em}@media(max-width:760px){.suBox{grid-template-columns:1fr}}.suPop{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px}.suPop.on{display:flex}.suCard{position:relative;max-width:420px;width:100%;background:#fff;color:#000;border:3px solid #000;border-radius:18px;box-shadow:8px 8px 0 var(--y);padding:26px 22px 22px}.suCard .suTag{display:inline-block;background:var(--l);border:2px solid #000;border-radius:999px;font-size:12px;font-weight:800;padding:3px 12px;margin-bottom:10px}.suCard h3{font-size:30px;line-height:1;font-weight:900;text-transform:uppercase;margin:0 0 8px}.suCard p{margin:0 0 14px;font-size:15px;line-height:1.45}.suX{position:absolute;top:10px;right:12px;width:36px;height:36px;border:2px solid #000;border-radius:999px;background:#fff;font-size:18px;font-weight:900;cursor:pointer;color:#000}.nomSec{background:#000;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}.nomSec .wlc{margin:0 auto;max-width:1240px;border:3px solid #fff7a1}
 .herNom{margin:24px 0 0}
 @media(max-width:600px){.hbRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.hbC{padding:12px;border-width:2px;border-radius:12px;box-shadow:4px 4px 0 #000;font-size:13px;line-height:1.35}.hbC b{font-size:16px;margin-bottom:2px}.hbN{width:24px;height:24px;font-size:13px;margin-bottom:6px}.hbIn{font-size:16px}}
 .scene{aspect-ratio:4/1}@media(max-width:900px){.scene{aspect-ratio:auto;height:240px}}@media(max-width:600px){.scene{height:200px;margin-top:36px}}
@@ -738,6 +738,17 @@ body .item .imeta{display:none}
   <div class="wrap"><div class="wlc">
     <div><h3>Know a girl who needs gear to keep playing?</h3><p>Nominate her to be considered for the next round.</p></div>
     <a class="nb" id="nominateLink" href="https://docs.google.com/forms/d/e/1FAIpQLScJvqH7av6lg8SxQM-eW5uU-VTau4inUpWhOERqc0StcPle9g/viewform" target="_blank" rel="noopener">Nominate her &rarr;</a>
+  </div></div>
+</section>
+<section class="band suSec" aria-labelledby="suTitle">
+  <div class="wrap"><div class="suBox">
+    <div><h3 id="suTitle">Follow the journey</h3><p>Get updates when lockers fill, see the girls' gear in action, and be first to know when new girls join.</p></div>
+    <form class="suForm" data-src="home band" novalidate>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
+      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Count me in</button>
+      <p class="suMsg" role="status" aria-live="polite"></p>
+    </form>
   </div></div>
 </section>
 <section class="band qSec" aria-labelledby="qHead"><div class="wrap">
@@ -1233,6 +1244,46 @@ body .item .imeta{display:none}
   document.body.classList.add("v3");
 route();
 }
+</script>
+<div class="suPop" id="suPop" role="dialog" aria-modal="true" aria-labelledby="suPopT">
+  <div class="suCard">
+    <button class="suX" type="button" aria-label="Close">&times;</button>
+    <span class="suTag">&#128140; Don't miss a locker</span>
+    <h3 id="suPopT">Stay in the game</h3>
+    <p>Join the Open Locker list for locker updates and new girls to support.</p>
+    <form class="suForm" data-src="pop up" novalidate>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
+      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Join</button>
+      <p class="suMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var EXEC="https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec";
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  document.querySelectorAll('.suForm').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var em=f.email.value.trim(),msg=f.querySelector('.suMsg'),b=f.querySelector('button');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Please add a valid email.';return;}
+      b.disabled=true;msg.textContent='Adding you...';
+      var body=new URLSearchParams({a:'signup',email:em,hp:f.hp.value,src:f.dataset.src,page:location.href.slice(0,200)});
+      fetch(EXEC,{method:'POST',mode:'no-cors',body:body}).then(function(){done()}).catch(function(){done()});
+      function done(){store.set('olSignedUp','1');f.reset();b.disabled=false;msg.textContent="You're in! We'll keep you posted. \uD83D\uDC9C";
+        if(f.closest('#suPop'))setTimeout(closePop,1800);}
+    });
+  });
+  var pop=document.getElementById('suPop'),shown=false;
+  function openPop(){if(shown||store.get('olPopSeen')||store.get('olSignedUp'))return;shown=true;store.set('olPopSeen','1');pop.classList.add('on');var i=pop.querySelector('input[type=email]');setTimeout(function(){i&&i.focus()},50);}
+  function closePop(){pop.classList.remove('on');}
+  pop.querySelector('.suX').addEventListener('click',closePop);
+  pop.addEventListener('click',function(e){if(e.target===pop)closePop();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
+  setTimeout(openPop,20000);
+  window.addEventListener('scroll',function(){var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.5&&performance.now()>4000)openPop();},{passive:true});
+})();
 </script>
 </body>
 </html>
