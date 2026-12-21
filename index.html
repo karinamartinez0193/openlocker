@@ -801,7 +801,7 @@ body .item .imeta{display:none}
       <input type="text" name="first" placeholder="First name" aria-label="First name" autocomplete="given-name">
       <input type="text" name="last" placeholder="Last name" aria-label="Last name" autocomplete="family-name">
       <input type="email" name="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
-      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <button type="submit">I'm in</button>
       <p class="suMsg" role="status" aria-live="polite"></p>
     </form></div>
@@ -1271,7 +1271,7 @@ route();
       <input type="text" name="first" placeholder="First name" aria-label="First name" autocomplete="given-name">
       <input type="text" name="last" placeholder="Last name" aria-label="Last name" autocomplete="family-name">
       <input type="email" name="email" placeholder="Your email" aria-label="Your email" required autocomplete="email">
-      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <button type="submit">Join</button>
       <p class="suMsg" role="status" aria-live="polite"></p>
     </form>
@@ -1279,22 +1279,25 @@ route();
 </div>
 <script>
 (function(){
+  var T0=Date.now();
   var EXEC="https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec";
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   document.querySelectorAll('.suForm').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var em=f.email.value.trim(),msg=f.querySelector('.suMsg'),b=f.querySelector('button');
+      var tooFast=(Date.now()-(f._seen||T0))<3000,bot=f.website.value||tooFast;
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Please add a valid email.';return;}
       b.disabled=true;msg.textContent='Adding you...';
-      var body=new URLSearchParams({a:'signup',email:em,first:(f.first?f.first.value.trim():''),last:(f.last?f.last.value.trim():''),hp:f.hp.value,src:f.dataset.src,page:location.href.slice(0,200)});
+      var body=new URLSearchParams({a:'signup',email:em,first:(f.first?f.first.value.trim():''),last:(f.last?f.last.value.trim():''),hp:f.website.value,src:f.dataset.src,page:location.href.slice(0,200)});
+      if(bot){setTimeout(done,600);return;}
       fetch(EXEC,{method:'POST',mode:'no-cors',body:body}).then(function(){done()}).catch(function(){done()});
       function done(){store.set('olSignedUp','1');f.reset();b.disabled=false;msg.textContent="You're in! We'll keep you posted. \uD83D\uDC9C";
         if(f.closest('#suPop'))setTimeout(closePop,1800);}
     });
   });
   var pop=document.getElementById('suPop'),shown=false;
-  function openPop(){if(shown||store.get('olPopSeen')||store.get('olSignedUp'))return;shown=true;store.set('olPopSeen','1');pop.classList.add('on');var i=pop.querySelector('input[type=email]');setTimeout(function(){i&&i.focus()},50);}
+  function openPop(){if(shown||store.get('olPopSeen')||store.get('olSignedUp'))return;shown=true;var pf=pop.querySelector('.suForm');if(pf)pf._seen=Date.now();store.set('olPopSeen','1');pop.classList.add('on');var i=pop.querySelector('input[type=email]');setTimeout(function(){i&&i.focus()},50);}
   function closePop(){pop.classList.remove('on');}
   pop.querySelector('.suX').addEventListener('click',closePop);
   pop.addEventListener('click',function(e){if(e.target===pop)closePop();});
