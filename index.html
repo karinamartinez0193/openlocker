@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:ital,wght@0,400;0,500;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: DRAFTED editorial, sport meets fashion and culture, confident and warm
    IDEA a sports magazine feature where every girl gets her own locker and her own spread
@@ -659,6 +659,24 @@ body .item .imeta{display:none}
 .ssDone{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:48px;border:2px solid #000;border-radius:10px;background:#fff;color:#000;font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none}
 .ssDone:hover{background:#fff7a1}
 .ssDone[hidden]{display:none}
+.bar a.navAbout{font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;color:#111;background:#fff7a1;border:2px solid #111;border-radius:999px;padding:5px 14px}
+.bar a.navAbout:hover{background:#ff2d6f;color:#fff}
+.abSec{background:#f3c5f6;border-top:3px solid #111;border-bottom:3px solid #111;padding:64px 24px;scroll-margin-top:60px}
+.abKick{text-align:center;margin:0 0 36px}
+.abKick span{display:inline-block;color:#111;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,46px);line-height:1;background:#fff7a1;border:3px solid #111;border-radius:10px;padding:6px 16px;box-shadow:5px 5px 0 #111}
+.abPaper{max-width:1000px;margin:0 auto;border:3px solid #111;border-radius:8px;box-shadow:8px 8px 0 #111;position:relative;background-color:#fff;background-image:repeating-linear-gradient(#fff 0 31px,#d9e7f7 31px 32px);background-position:0 20px;padding:48px 56px 48px 96px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start;color:#111;text-align:left}
+.abMargin{position:absolute;left:62px;top:0;bottom:0;width:2px;background:#ff2d6f}
+.abHoles{position:absolute;left:20px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around}
+.abHoles i{width:18px;height:18px;border-radius:50%;background:#f3c5f6;border:2px solid #111;display:block}
+.abPol{transform:rotate(-4deg);background:#fff;border:3px solid #111;padding:10px 10px 44px;position:relative;margin-top:8px;box-shadow:6px 6px 0 rgba(0,0,0,.15)}
+.abPol img{display:block;width:100%;height:auto}
+.abTape{position:absolute;top:-14px;left:36%;width:90px;height:24px;background:#fff7a1;border:2px solid #111;transform:rotate(4deg)}
+.abCap{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:24px}
+.abText p{font-size:16.5px;line-height:32px;margin:0 0 32px}
+.abText .abHi{font-weight:900;font-size:22px}
+.abText .abSig{font-family:Caveat,cursive;font-size:56px;line-height:1;margin:0 0 14px}
+.abMail{display:inline-block;background:#ff2d6f;color:#fff;border:3px solid #111;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #111}
+@media(max-width:760px){.abSec{padding:40px 14px}.abPaper{grid-template-columns:1fr;gap:28px;padding:30px 20px 30px 44px}.abMargin{left:28px}.abHoles{display:none}.abPol{width:72%;margin:8px auto 0;padding-bottom:36px}.abCap{font-size:19px;white-space:nowrap;bottom:6px}.abText p{font-size:15.5px}}
 </style>
 </head>
 <body class="sec-lilac">
@@ -666,6 +684,7 @@ body .item .imeta{display:none}
 <nav class="bar">
   
   <a class="home" href="#">Open Locker</a>
+  <a class="navAbout" href="#about">About</a>
 </nav>
 
 <div id="homeView">
@@ -747,6 +766,23 @@ body .item .imeta{display:none}
   <h2 id="qHead">Notes from the families</h2>
 </div>
 <div class="qViewport"><div class="qTrack" id="qTrack"></div></div>
+</section>
+<section class="abSec" id="about" aria-labelledby="abTitle">
+  <h2 class="abKick" id="abTitle"><span>A note from the founder</span></h2>
+  <div class="abPaper">
+    <div class="abMargin" aria-hidden="true"></div><div class="abHoles" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="abPol"><div class="abTape" aria-hidden="true"></div><img src="karina.jpg" width="696" height="900" loading="lazy" alt="Karina, founder of Open Locker, smiling in front of a stack of boxes full of gear for the girls"><div class="abCap">every box, a girl's gear</div></div>
+    <div class="abText">
+      <p class="abHi">Hi, I'm Karina.</p>
+      <p>When I was a girl, sports were where I felt most like myself. It's where I learned I was strong, where I found my people, and where someone first saw a leader in me. I built Open Locker so more girls get to feel that.</p>
+      <p>But I'm not the reason you're here. She is. When I first saw the numbers, my heart sank. It costs families 25% more for a girl to play than a boy, and 1 in 4 lower income parents say cost is why their daughter never played. Meanwhile, 94% of women in the C-suite played sports. Think of every future captain, coach and CEO who never got to step on the field.</p>
+      <p>That's why every locker is filled with brand new gear, in her size, chosen by the people who love her most. So many girls grow up playing in something that was someone else's first. This time, it's hers. Watch a girl lace up cleats that finally fit and she stands a little taller.</p>
+      <p>I know how many ways there are to give, and I'm so grateful you're considering this one. If you ever want to share an idea, ask a question or just say hi, I'd love to hear from you.</p>
+      <p style="margin:0">With gratitude,</p>
+      <p class="abSig">Karina</p>
+      <a class="abMail" href="mailto:karina@wearedrafted.co">karina@wearedrafted.co</a>
+    </div>
+  </div>
 </section>
   </main>
 </div>
@@ -1254,6 +1290,7 @@ body .item .imeta{display:none}
     $("homeView").classList.toggle("hide", i >= 0);
     $("herView").classList.toggle("hide", i < 0); document.body.classList.toggle("herpage", i >= 0);
     if (i >= 0) { showHer(i); requestAnimationFrame(fitArt); setTimeout(fitArt,400); }
+    if (location.hash === "#about") { const a = $("about"); if (a) { requestAnimationFrame(() => a.scrollIntoView()); return; } }
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);
