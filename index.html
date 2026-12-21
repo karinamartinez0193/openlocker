@@ -899,7 +899,7 @@ body .item .imeta{display:none}
     return `<div class="gcBar"><div class="gcTop"><span><b>${money(raised)}</b> in gift cards${who}</span><span><b>${money(goal - raised)}</b> to go</span></div><div class="gcTrack" role="img" aria-label="${money(raised)} of ${money(goal)} raised"><i style="width:${pct.toFixed(1)}%"></i></div><p>Can't cover it all? Chip in with ${a} ${esc(stores)} gift card in any amount. ${note} <span class="gcGoal">Goal ${money(goal)}, tax included.</span></p>${btn}</div>`;
   }
   /* Ship-to address: DRAFTED UPS Store mailbox. Box number stays on line 1 so it never gets dropped. */
-  const SHIP = [["Full name","DRAFTED Open Locker"],["Address line 1","1107 Fair Oaks Ave #825"],["Address line 2",""],["City","South Pasadena"],["State","CA"],["ZIP","91030"]];
+  const SHIP = [["Full name","DRAFTED OPEN LOCKER #825"],["Address line 1","1107 Fair Oaks Ave #825"],["Address line 2",""],["City","South Pasadena"],["State","CA"],["ZIP","91030"]];
   const shipLine1 = () => SHIP[2][1] ? `${SHIP[1][1]}, ${SHIP[2][1]}` : SHIP[1][1];
 
   /* ===== Her sizes ===== */
