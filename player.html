@@ -362,8 +362,7 @@ function setGirl(name,n,sp){$('nm').textContent=name||'you';$('lk').textContent=
 function fail(msg){$('bad').textContent=msg;$('bad').hidden=false;$('vPlayer').hidden=true;$('vNote').hidden=true;$('steps').hidden=true}
 async function load(){
   renderTabs();draw();renderPick();
-  if(Q.get('t')){$('steps').hidden=false;$('toNote').hidden=false}
-  view(location.hash==='#note'&&Q.get('t')?'note':'player');
+  view('player'); /* family notes now live at /note.html */
   if(DEMO){setGirl(Q.get('name')||'Angela',L||'26',Q.get('sport')||'Soccer');draw();return}
   const dead="This link isn't working. Email hello@wearedrafted.co and we'll send you a new one.";
   if(!L||!C)return fail(dead);
