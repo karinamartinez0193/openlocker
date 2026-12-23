@@ -67,6 +67,7 @@ textarea{width:100%;min-height:120px;border:3px solid #000;border-radius:14px;pa
 .done .again{min-height:50px;border:3px solid #000;border-radius:999px;background:#fff;font-weight:800}
 .bad{display:none;background:#fff;border:3px solid #000;border-radius:16px;padding:16px;font-weight:600}
 .lang{background:none;border:2px solid var(--y);color:var(--y);border-radius:999px;font-weight:800;font-size:12px;padding:4px 10px}
+.rule{margin:0 0 12px;background:#fff7a1;border:2px solid #000;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4}
 .err{color:#c0003c;font-weight:700;font-size:13px;margin-top:8px;display:none}
 </style>
 </head>
@@ -84,6 +85,7 @@ textarea{width:100%;min-height:120px;border:3px solid #000;border-radius:14px;pa
   <section class="card" id="picCard">
     <h2><span class="step">1</span><span data-t="s1">Add a picture</span></h2>
     <p class="hint" data-t="s1h">Optional. You can also just send words.</p>
+    <p class="rule" data-t="rule"><b>Rule of thumb:</b> only share what you'd feel comfortable posting on social media. Please skip anything private, like her last name, her school, your address or anything that shows where you live.</p>
     <div class="seg" id="kind">
       <button data-kind="photo" aria-pressed="true" data-t="k1">Photo</button>
       <button data-kind="art" aria-pressed="false" data-t="k2">Her art</button>
@@ -160,7 +162,7 @@ const EXEC='https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVW
 const Q=new URLSearchParams(location.search),L=Q.get('l')||'',C=Q.get('code')||Q.get('c')||'';
 const $=id=>document.getElementById(id);
 let name='Her',num='',photo='',kind='photo',sign='family',cls='name',lang='en';
-const T={es:{h1:' ¡Su locker ya fue entregado!',s1:'Agrega una foto',s1h:'Opcional. También pueden mandar solo palabras.',k1:'Foto',k2:'Su arte',k3:'Solo palabras',up1:'Subir una foto',tip1:'¡No hace falta mostrar caras! Su equipo en el pasto, sus tenis nuevos o ella de espaldas funcionan.',rm:'Quitar',s2:'Escriban lo que quieran',s2h:'Un gracias, cómo reaccionó, su primer partido con el equipo nuevo.',s3:'Firmar como',g1:'Su familia',g3:'Sin nombre',s4:'¿Unirse a la Clase de 2026?',s4h:'Una página para cada niña cuyo locker se llenó este año. Solo su avatar, nunca fotos.',c1:'Sí, con su primer nombre y deporte',c2:'Sí, solo con su número de locker',c3:'No, gracias',pv:'Así lo verán sus fans',pvp:'Su foto',send:'Enviar nuestra nota',fine:'Leemos cada nota antes de enviarla. Solo las personas que llenaron su locker pueden abrirla. Su dirección, apellido y contacto nunca se comparten.',bad:'Este enlace no funciona. Respondan al correo que les enviamos y lo arreglamos.',d1:'¡Listo! Gracias 💌',d2:'La leeremos y luego la compartiremos con todos los que llenaron su locker.',d3:'Guarden este enlace',d4:'¿Primer partido? ¿Nuevo equipo? ¿Ya no le quedan los tenis? Regresen cuando quieran. ¿Quieren quitar algo? Respondan a nuestro correo y lo quitamos.',d5:'Enviar otra nota'}};
+const T={es:{h1:' ¡Su locker ya fue entregado!',s1:'Agrega una foto',s1h:'Opcional. También pueden mandar solo palabras.',k1:'Foto',k2:'Su arte',k3:'Solo palabras',up1:'Subir una foto',tip1:'¡No hace falta mostrar caras! Su equipo en el pasto, sus tenis nuevos o ella de espaldas funcionan.',rm:'Quitar',s2:'Escriban lo que quieran',s2h:'Un gracias, cómo reaccionó, su primer partido con el equipo nuevo.',s3:'Firmar como',g1:'Su familia',g3:'Sin nombre',s4:'¿Unirse a la Clase de 2026?',s4h:'Una página para cada niña cuyo locker se llenó este año. Solo su avatar, nunca fotos.',c1:'Sí, con su primer nombre y deporte',c2:'Sí, solo con su número de locker',c3:'No, gracias',pv:'Así lo verán sus fans',pvp:'Su foto',send:'Enviar nuestra nota',fine:'Leemos cada nota antes de enviarla. Solo las personas que llenaron su locker pueden abrirla. Su dirección, apellido y contacto nunca se comparten.',bad:'Este enlace no funciona. Respondan al correo que les enviamos y lo arreglamos.',d1:'¡Listo! Gracias 💌',d2:'La leeremos y luego la compartiremos con todos los que llenaron su locker.',d3:'Guarden este enlace',d4:'¿Primer partido? ¿Nuevo equipo? ¿Ya no le quedan los tenis? Regresen cuando quieran. ¿Quieren quitar algo? Respondan a nuestro correo y lo quitamos.',d5:'Enviar otra nota',rule:'<b>Regla general:</b> compartan solo lo que se sentirían cómodos publicando en redes sociales. Por favor eviten cualquier cosa privada, como su apellido, su escuela, su dirección o algo que muestre dónde viven.'}};
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
 const ST={en:['She loved it!','Thank you for seeing her.','She wore it to practice the next day.','She hasn\'t taken it off.'],es:['¡Le encantó!','Gracias por verla.','Lo usó en el entrenamiento al día siguiente.','No se lo ha quitado.']};
 function applyLang(){
