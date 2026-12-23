@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker · You've got a note</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff7a1;--l:#f3c5f6;--pk:#ff2d6f;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--y);color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.top{background:#000;color:var(--y);padding:14px 18px;font-weight:900;font-size:17px}
+.wrap{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+.scr{display:none;flex-direction:column;gap:18px}.scr.on{display:flex}
+small.k{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0;font-weight:900;font-size:clamp(36px,10.5vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+h1 em{font-style:normal;background:var(--pk);color:#fff;border:3px solid #000;border-radius:10px;padding:0 .14em;display:inline-block;transform:rotate(-1.5deg)}
+p{margin:0}
+.locker{position:relative;width:min(240px,64vw);aspect-ratio:3/4.2;margin:4px auto 8px;perspective:900px}
+.locker .inside{position:absolute;inset:0;background:#2a2a2a;border:4px solid #000;border-radius:10px;display:grid;place-items:center;font-size:56px}
+.door{position:absolute;inset:0;background:var(--l);border:4px solid #000;border-radius:10px;box-shadow:6px 6px 0 #000;transform-origin:left center;transition:transform .9s cubic-bezier(.3,1.3,.5,1);display:flex;flex-direction:column;align-items:center;padding:18px 14px}
+.door .vents{display:grid;gap:7px;width:70%}.door .vents i{height:7px;border-radius:4px;background:rgba(0,0,0,.3)}
+.door .num{margin-top:auto;font-weight:900;font-size:44px;line-height:1}
+.door .lock{margin:12px 0 4px;width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid #000;display:grid;place-items:center;font-size:24px}
+.door .handle{position:absolute;right:12px;top:46%;width:9px;height:44px;border-radius:5px;background:#000}
+.open .door{transform:rotateY(-70deg)}
+#lk3{width:min(190px,50vw);margin-left:auto;margin-right:22%}
+.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:16px;display:flex;flex-direction:column;gap:10px}
+label.lb{font-weight:900;font-size:15px;text-transform:uppercase}
+input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;padding:0 14px;font-size:17px;background:#fff}
+.btn{min-height:58px;border:3px solid #000;border-radius:999px;background:var(--pk);color:#fff;font-weight:900;font-size:17px;text-transform:uppercase;box-shadow:4px 4px 0 #000;width:100%}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}.btn[disabled]{opacity:.55}
+.link{background:none;border:0;text-decoration:underline;font-weight:700;font-size:14px;padding:6px;align-self:center}
+.fine{font-size:12.5px;color:#444;text-align:center}
+.msg{display:none;background:#ffe3ec;border:3px solid var(--pk);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.msg.on{display:block}
+.digits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.digits input{min-height:62px;text-align:center;font-size:28px;font-weight:900;border:3px solid #000;border-radius:12px;background:#fff;padding:0}
+.digits input:focus{background:var(--y)}
+.unl{background:var(--l)}
+.pol{background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000;padding:12px 12px 18px;transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both .5s}
+@keyframes drop{from{transform:translateY(-40px) rotate(6deg);opacity:0}}
+.pol img,.pol .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid #000}
+.pol q{display:block;quotes:none;font-style:italic;font-weight:500;font-size:19px;line-height:1.35;white-space:pre-wrap}
+.pol .sig{font-weight:900;font-size:13px;text-transform:uppercase}
+.keep{background:#fff;border:3px solid #000;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.reacts{display:flex;flex-wrap:wrap;gap:8px}
+.reacts button{min-height:48px;border:3px solid #000;border-radius:999px;background:var(--y);font-weight:800;font-size:14px;padding:0 16px}
+.reacts button[aria-pressed=true]{background:#2fae60;color:#fff;box-shadow:3px 3px 0 #000}
+.cls{background:#fff;border:3px solid #000;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cls h2,.card h2{margin:0;font-weight:900;font-size:20px;text-transform:uppercase;line-height:1.1}
+.cls a{display:flex;align-items:center;justify-content:center;min-height:52px;border:3px solid #000;border-radius:999px;background:#000;color:var(--y);font-weight:900;text-decoration:none;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.door,.pol{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="top">OPEN LOCKER</div>
+<main class="wrap">
+
+ <section class="scr on" id="s1">
+  <small class="k" id="k1">Locker</small>
+  <h1>You've got a note from <em id="n1">her</em></h1>
+  <div class="locker"><div class="inside">💌</div><div class="door"><div class="vents"><i></i><i></i><i></i></div><div class="lock">🔒</div><div class="num" id="d1">01</div><span class="handle"></span></div></div>
+  <div class="card">
+    <label class="lb" for="em">Your email</label>
+    <p style="font-size:14px">Use the email you used when you gave to her locker. We'll send you a code to open it.</p>
+    <input class="in" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
+    <div class="msg" id="nope">That email isn't on her list. Try the email you used when you bought her gift.</div>
+    <button class="btn" id="go">Send my code</button>
+  </div>
+  <p class="fine">Her family's notes are only for the people who filled her locker. That's why we check.</p>
+ </section>
+
+ <section class="scr" id="s2">
+  <small class="k" id="k2">Locker</small>
+  <h1>Check your email</h1>
+  <p>We sent a 6 digit code to <b id="sentTo">your email</b>. Type it below to open her locker.</p>
+  <div class="card">
+    <div class="digits" id="digits"></div>
+    <div class="msg" id="wrong">That code doesn't match. Check the newest email from Open Locker and try again.</div>
+    <button class="btn" id="open">Open her locker</button>
+  </div>
+  <button class="link" id="resend">Didn't get it? Send a new code</button>
+  <button class="link" id="back">Use a different email</button>
+ </section>
+
+ <section class="scr" id="s3">
+  <small class="k" id="k3">Locker</small>
+  <h1>A note from <em id="n3">her</em> family</h1>
+  <div class="locker open" id="lk3"><div class="inside">💌</div><div class="door"><div class="vents"><i></i><i></i><i></i></div><div class="lock">🔓</div><div class="num" id="d3">01</div><span class="handle"></span></div></div>
+  <div class="pol" id="pol">
+    <div class="ph" id="ph"></div>
+    <q id="q"></q>
+    <span class="sig" id="sig"></span>
+  </div>
+  <div id="more" style="display:flex;flex-direction:column;gap:18px"></div>
+  <div class="keep"><span aria-hidden="true">🤫</span><span>Her family shared this just with the people who filled her locker. Please keep it between us and don't post it.</span></div>
+  <div class="card">
+    <h2>Send some love back</h2>
+    <p style="font-size:14px">Tap one and we'll pass it along to her family.</p>
+    <div class="reacts" id="reacts">
+      <button aria-pressed="false">Go get it! ⚽</button>
+      <button aria-pressed="false">So proud of her 💛</button>
+      <button aria-pressed="false">This made my day 🥹</button>
+    </div>
+  </div>
+  <div class="cls" id="clsBox">
+    <h2>She's in the Class of 2026</h2>
+    <p style="font-size:14px">See her with every girl whose locker was filled this year.</p>
+    <a href="https://theopenlocker.com" id="clsLink">See the class</a>
+  </div>
+ </section>
+
+</main>
+<script>
+(function(){
+const EXEC='https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec';
+const Q=new URLSearchParams(location.search),L=Q.get('l')||'',demo=!!Q.get('demo');
+const $=id=>document.getElementById(id);
+let name=Q.get('name')||'her',email='';
+const show=n=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s'+n));window.scrollTo(0,0)};
+['k1','k2','k3'].forEach(k=>$(k).textContent='Locker '+(L||'01'));['d1','d3'].forEach(k=>$(k).textContent=L||'01');
+$('n1').textContent=name;$('n3').textContent=name==='her'?'her':name+"'s";
+$('digits').innerHTML=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" ${i===0?'autocomplete="one-time-code"':''}>`).join('');
+const D=[...$('digits').querySelectorAll('input')];
+D.forEach((d,i)=>{d.addEventListener('input',()=>{const v=d.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>D[i+j].value=c);D[Math.min(5,i+v.length-1)].focus();return}d.value=v;if(v&&i<5)D[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&i>0)D[i-1].focus()})});
+const mask=e=>{const [u,dm]=e.split('@');return (u.slice(0,1)+'•••')+'@'+(dm||'')};
+$('go').onclick=async()=>{
+  email=$('em').value.trim().toLowerCase();$('nope').classList.remove('on');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('em').focus();return}
+  const b=$('go');b.disabled=true;b.textContent='Checking…';let ok=false;
+  if(demo)ok=!/^not/.test(email);else try{const r=await fetch(EXEC+'?a=notecode&l='+encodeURIComponent(L)+'&e='+encodeURIComponent(email)).then(x=>x.json());ok=!!r.ok}catch(e){}
+  b.disabled=false;b.textContent='Send my code';
+  if(!ok){$('nope').classList.add('on');return}
+  $('sentTo').textContent=mask(email);show(2);D[0].focus();
+};
+$('back').onclick=()=>show(1);
+$('resend').onclick=()=>$('go').click();
+$('open').onclick=async()=>{
+  const code=D.map(d=>d.value).join('');$('wrong').classList.remove('on');if(code.length<6){D[code.length].focus();return}
+  const b=$('open');b.disabled=true;b.textContent='Opening…';let note=null;
+  if(demo)note={name,n:L||'01',notes:[{msg:'She loved it! She wore her new cleats to practice the next day and scored. Thank you for seeing her.',sig:'Her family',photo:'',date:'Dec 23'}],inClass:true};
+  else try{const r=await fetch(EXEC+'?a=noteopen&l='+encodeURIComponent(L)+'&e='+encodeURIComponent(email)+'&pin='+code).then(x=>x.json());if(r.ok)note=r}catch(e){}
+  b.disabled=false;b.textContent='Open her locker';
+  if(!note){$('wrong').classList.add('on');return}
+  if(note.name){name=note.name;$('n1').textContent=name;$('n3').textContent=name+"'s"}
+  const ns=note.notes||[],first=ns[0]||{msg:'Her family hasn\'t shared a note yet. Check back soon.',sig:'Open Locker'};
+  $('q').textContent=first.msg||'';$('sig').textContent=(first.sig||'Her family')+' · Locker '+(note.n||L)+(first.date?' · '+first.date:'');
+  $('ph').outerHTML=first.photo?`<img id="ph" src="${first.photo}" alt="Photo from her family">`:'<div class="ph" id="ph"></div>';
+  if(!first.photo)$('ph').remove();
+  const more=$('more');more.innerHTML='';
+  ns.slice(1).forEach(x=>{const d=document.createElement('div');d.className='pol';d.style.transform='rotate(1.5deg)';
+    if(x.photo){const im=document.createElement('img');im.src=x.photo;im.alt='Photo from her family';d.appendChild(im)}
+    const q=document.createElement('q');q.textContent=x.msg||'';d.appendChild(q);
+    const sg=document.createElement('span');sg.className='sig';sg.textContent=(x.sig||'Her family')+(x.date?' · '+x.date:'');d.appendChild(sg);more.appendChild(d)});
+  $('clsBox').style.display=note.inClass?'':'none';
+  $('lk3').classList.remove('open');show(3);requestAnimationFrame(()=>setTimeout(()=>$('lk3').classList.add('open'),250));
+};
+$('reacts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');b.textContent='Sent ✓ '+b.textContent;
+  if(!demo)fetch(EXEC+'?a=react',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({l:L,e:email,r:b.textContent})}).catch(()=>{})});
+if(demo&&Q.get('step')){const st=Q.get('step');if(st==='2'){$('sentTo').textContent='m•••@gmail.com';show(2)}if(st==='nope'){$('em').value='maria.work@company.com';$('nope').classList.add('on')}if(st==='3'){for(let i=0;i<6;i++)D[i].value='482913'[i];$('open').click()}}
+})();
+</script>
+</body>
+</html>
