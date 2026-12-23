@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker · Send a note</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff7a1;--l:#f3c5f6;--pk:#ff2d6f;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--l);color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.top{background:#000;color:var(--y);display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.top b{font-weight:900;font-size:17px}
+.top span{background:var(--y);color:#000;font-weight:800;font-size:12px;border-radius:999px;padding:4px 12px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 48px;display:flex;flex-direction:column;gap:22px}
+.hi small{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hi h1{margin:4px 0 0;font-weight:900;font-size:clamp(34px,10vw,50px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+.hi h1 em{font-style:normal;background:#fff;border:3px solid #000;border-radius:10px;padding:0 .15em;display:inline-block;transform:rotate(-1.5deg)}
+.hi p{margin:12px 0 0;font-size:15.5px}
+.promise{list-style:none;margin:14px 0 0;padding:12px 14px;background:#fff;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 var(--pk);display:grid;gap:8px}
+.promise li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-weight:800;font-size:14.5px;line-height:1.35}
+.promise li::before{content:'\2713';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2fae60;color:#fff;font-size:13px;font-weight:900;border:2px solid #000;box-sizing:border-box}
+.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:16px}
+.card h2{margin:0 0 4px;font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:-.01em}
+.card .hint{margin:0 0 12px;font-size:13px;color:#555}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pk);color:#fff;font-weight:900;font-size:14px;margin-right:6px;border:2px solid #000;vertical-align:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.seg button,.pills button,.rows button{border:3px solid #000;border-radius:14px;background:#fff;font-weight:800;font-size:14px;min-height:50px;padding:6px 8px}
+.seg button[aria-pressed=true],.pills button[aria-pressed=true],.rows button[aria-pressed=true]{background:var(--y);box-shadow:3px 3px 0 #000}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:3px dashed #000;border-radius:16px;background:#fbf0fc;padding:20px 14px;text-align:center;cursor:pointer}
+.drop b{font-weight:900}.drop span{font-size:13px}
+.drop svg{width:40px;height:40px}
+.thumb{display:none;position:relative}
+.thumb img{display:block;width:100%;max-height:300px;object-fit:cover;border:3px solid #000;border-radius:14px}
+.thumb button{position:absolute;top:8px;right:8px;min-height:38px;border:2px solid #000;border-radius:999px;background:#fff;font-weight:800;font-size:12px;padding:0 12px}
+.has-photo .thumb{display:block}.has-photo .drop{display:none}
+textarea{width:100%;min-height:120px;border:3px solid #000;border-radius:14px;padding:12px;font-size:16px;line-height:1.4;resize:vertical;background:#fff}
+.count{text-align:right;font-size:12px;color:#555;margin-top:4px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.starters button{border:2px solid #000;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;min-height:36px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{border-radius:999px;padding:0 16px}
+.rows{display:grid;gap:8px}.rows button{text-align:left;font-weight:700;padding:10px 14px;line-height:1.3}
+.rows button small{display:block;font-weight:600;font-size:12px;color:#555}
+.prev{background:var(--y);border:3px solid #000;border-radius:18px;padding:18px 16px 22px}
+.prev>small{display:block;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.pol{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:12px 12px 16px;transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px}
+.pol .ph{border:2px solid #000;background:repeating-linear-gradient(45deg,#f3c5f6 0 10px,#fbe3fc 10px 20px);aspect-ratio:4/3;display:grid;place-items:center;font-weight:800;font-size:13px;overflow:hidden}
+.pol .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pol q{display:block;font-style:italic;font-weight:500;font-size:18px;line-height:1.35;quotes:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.pol q:empty::before{content:"Your words show up here.";color:#999}
+.pol .sig{font-weight:900;font-size:13px;text-transform:uppercase}
+.nopic .pol .ph{display:none}
+.send{min-height:62px;border:3px solid #000;border-radius:999px;background:var(--pk);color:#fff;font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:.02em;box-shadow:5px 5px 0 #000;width:100%}
+.send:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.send[disabled]{opacity:.55}
+.fine{margin:10px 0 0;font-size:12.5px;text-align:center;color:#333}
+.done{display:none;flex-direction:column;gap:18px}
+.form{display:contents}body.sent .form{display:none}body.sent .done{display:flex}
+.done h1{margin:0;font-weight:900;font-size:clamp(36px,10vw,50px);line-height:.95;text-transform:uppercase}
+.done .card{background:var(--y)}
+.done .again{min-height:50px;border:3px solid #000;border-radius:999px;background:#fff;font-weight:800}
+.bad{display:none;background:#fff;border:3px solid #000;border-radius:16px;padding:16px;font-weight:600}
+.lang{background:none;border:2px solid var(--y);color:var(--y);border-radius:999px;font-weight:800;font-size:12px;padding:4px 10px}
+.err{color:#c0003c;font-weight:700;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="top"><b>OPEN LOCKER</b><button class="lang" id="lang" aria-label="Cambiar a español">ESPAÑOL</button></div>
+<main class="wrap">
+ <div class="form">
+  <div class="hi">
+    <small id="lk">Locker</small>
+    <h1 id="h1"></h1>
+    <p id="intro"></p>
+    <ul class="promise" id="promise" aria-label="Good to know"></ul>
+  </div>
+
+  <section class="card" id="picCard">
+    <h2><span class="step">1</span><span data-t="s1">Add a picture</span></h2>
+    <p class="hint" data-t="s1h">Optional. You can also just send words.</p>
+    <div class="seg" id="kind">
+      <button data-kind="photo" aria-pressed="true" data-t="k1">Photo</button>
+      <button data-kind="art" aria-pressed="false" data-t="k2">Her art</button>
+      <button data-kind="words" aria-pressed="false" data-t="k3">Just words</button>
+    </div>
+    <div id="picWrap">
+      <label class="drop" for="file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+        <b id="upLabel" data-t="up1">Upload a photo</b>
+        <span id="upTip" data-t="tip1">No faces needed! Her gear on the grass, her new cleats, or her from behind all work.</span>
+      </label>
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="thumb"><img id="thumbImg" alt="Your picture"><button id="rm" data-t="rm">Remove</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span><span data-t="s2">Say anything you like</span></h2>
+    <p class="hint" data-t="s2h">A thank you, how she reacted, her first game in the new gear.</p>
+    <textarea id="msg" maxlength="600" aria-label="Your note"></textarea>
+    <div class="count"><span id="cnt">0</span>/600</div>
+    <div class="starters" id="starters"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span><span data-t="s3">Sign it from</span></h2>
+    <div class="pills" id="sign">
+      <button data-sign="family" aria-pressed="true" data-t="g1">Her family</button>
+      <button data-sign="her" aria-pressed="false" id="gHer">Her first name</button>
+      <button data-sign="none" aria-pressed="false" data-t="g3">No name</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">4</span><span data-t="s4">Join the Class of 2026?</span></h2>
+    <p class="hint" data-t="s4h">A page for every girl whose locker was filled this year. Her avatar only, never photos.</p>
+    <div class="rows" id="cls">
+      <button data-cls="name" aria-pressed="true"><span data-t="c1">Yes, with her first name and sport</span></button>
+      <button data-cls="number" aria-pressed="false"><span data-t="c2">Yes, with her locker number only</span></button>
+      <button data-cls="no" aria-pressed="false"><span data-t="c3">No thanks, keep her off the page</span></button>
+    </div>
+  </section>
+
+  <section class="prev" id="prev">
+    <small data-t="pv">Here's what her fans will see</small>
+    <div class="pol">
+      <div class="ph" id="pvPh"><span data-t="pvp">Your picture</span></div>
+      <q id="pvMsg"></q>
+      <span class="sig" id="pvSig">Her family</span>
+    </div>
+  </section>
+
+  <div>
+    <button class="send" id="send" data-t="send">Send our note</button>
+    <div class="err" id="err"></div>
+    <p class="fine" data-t="fine">We read every note before it goes out. Only the people who filled her locker can open it. Your address, last name and contact info are never shared.</p>
+  </div>
+  <div class="bad" id="bad" data-t="bad">This link isn't working. Reply to the email we sent you and we'll fix it.</div>
+ </div>
+
+ <section class="done">
+  <h1 data-t="d1">Got it. Thank you! 💌</h1>
+  <p data-t="d2">We'll read it over, then share it with everyone who filled her locker.</p>
+  <div class="card">
+    <h2 data-t="d3">Keep this link</h2>
+    <p style="margin:0" data-t="d4">First game? New team? Outgrew her cleats? Come back anytime and tell us. Want something taken down? Reply to our email and we'll remove it.</p>
+  </div>
+  <button class="again" id="again" data-t="d5">Send another note</button>
+ </section>
+</main>
+<script>
+(function(){
+const EXEC='https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec';
+const Q=new URLSearchParams(location.search),L=Q.get('l')||'',C=Q.get('code')||Q.get('c')||'';
+const $=id=>document.getElementById(id);
+let name='Her',num='',photo='',kind='photo',sign='family',cls='name',lang='en';
+const T={es:{h1:' ¡Su locker ya fue entregado!',s1:'Agrega una foto',s1h:'Opcional. También pueden mandar solo palabras.',k1:'Foto',k2:'Su arte',k3:'Solo palabras',up1:'Subir una foto',tip1:'¡No hace falta mostrar caras! Su equipo en el pasto, sus tenis nuevos o ella de espaldas funcionan.',rm:'Quitar',s2:'Escriban lo que quieran',s2h:'Un gracias, cómo reaccionó, su primer partido con el equipo nuevo.',s3:'Firmar como',g1:'Su familia',g3:'Sin nombre',s4:'¿Unirse a la Clase de 2026?',s4h:'Una página para cada niña cuyo locker se llenó este año. Solo su avatar, nunca fotos.',c1:'Sí, con su primer nombre y deporte',c2:'Sí, solo con su número de locker',c3:'No, gracias',pv:'Así lo verán sus fans',pvp:'Su foto',send:'Enviar nuestra nota',fine:'Leemos cada nota antes de enviarla. Solo las personas que llenaron su locker pueden abrirla. Su dirección, apellido y contacto nunca se comparten.',bad:'Este enlace no funciona. Respondan al correo que les enviamos y lo arreglamos.',d1:'¡Listo! Gracias 💌',d2:'La leeremos y luego la compartiremos con todos los que llenaron su locker.',d3:'Guarden este enlace',d4:'¿Primer partido? ¿Nuevo equipo? ¿Ya no le quedan los tenis? Regresen cuando quieran. ¿Quieren quitar algo? Respondan a nuestro correo y lo quitamos.',d5:'Enviar otra nota'}};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+const ST={en:['She loved it!','Thank you for seeing her.','She wore it to practice the next day.','She hasn\'t taken it off.'],es:['¡Le encantó!','Gracias por verla.','Lo usó en el entrenamiento al día siguiente.','No se lo ha quitado.']};
+function applyLang(){
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=lang==='es'&&T.es[k]?T.es[k]:EN[k]});
+  const en=document.createElement('em');en.textContent=name;
+  $('h1').innerHTML=lang==='es'?'Compartan el camino de '+en.outerHTML:'Share '+en.outerHTML+"'s journey";
+  $('intro').textContent=lang==='es'?`Ahora que ${name} tiene todo lo de su locker, las personas que lo llenaron quieren seguir apoyándola. Compartan una foto, un logro o un simple gracias cuando quieran.`:`Now that ${name} has everything from her locker, the people who filled it would love to keep cheering her on. Share a photo, a win or a quick thank you, whenever you'd like.`;
+  $('promise').innerHTML=(lang==='es'?['Es completamente opcional y nunca se espera.','Solo las personas que dieron a su locker lo verán.']:['Completely optional, never expected.','Only the people who gave to her locker will see it.']).map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('');
+  $('lang').textContent=lang==='es'?'ENGLISH':'ESPAÑOL';$('lang').setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');document.documentElement.lang=lang;
+  $('starters').innerHTML=ST[lang].map(s=>`<button type="button">${s}</button>`).join('');
+  setKind(kind);setSign(sign);
+}
+function sigText(){const f=lang==='es'?'Su familia':'Her family';return (sign==='family'?f:sign==='her'?name:(lang==='es'?'Con cariño':'With love'))+(num?' · Locker '+num:'')}
+function setKind(k){kind=k;document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));
+  $('picWrap').style.display=k==='words'?'none':'';$('prev').classList.toggle('nopic',k==='words');
+  const es=lang==='es';$('upLabel').textContent=k==='art'?(es?'Subir su dibujo':'Upload her drawing'):(es?'Subir una foto':'Upload a photo');
+  $('upTip').textContent=k==='art'?(es?'Un dibujo, una nota escrita a mano. Tómenle una foto.':'A drawing, a sticker, a handwritten thank you. Snap a picture of it.'):(es?T.es.tip1:EN.tip1)}
+function setSign(s){sign=s;document.querySelectorAll('[data-sign]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sign===s));$('gHer').textContent=name;$('pvSig').textContent=sigText()}
+document.addEventListener('click',e=>{
+  const k=e.target.closest('[data-kind]');if(k){setKind(k.dataset.kind);return}
+  const s=e.target.closest('[data-sign]');if(s){setSign(s.dataset.sign);return}
+  const c=e.target.closest('[data-cls]');if(c){cls=c.dataset.cls;document.querySelectorAll('[data-cls]').forEach(b=>b.setAttribute('aria-pressed',b===c));return}
+  const st=e.target.closest('#starters button');if(st){const m=$('msg');m.value=(m.value?m.value.trim()+' ':'')+st.textContent;m.dispatchEvent(new Event('input'));return}
+});
+$('msg').addEventListener('input',()=>{$('pvMsg').textContent=$('msg').value;$('cnt').textContent=$('msg').value.length});
+$('lang').onclick=()=>{lang=lang==='en'?'es':'en';applyLang()};
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const max=1400,s=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);photo=cv.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);
+    $('thumbImg').src=photo;$('picCard').classList.add('has-photo');$('pvPh').innerHTML=`<img src="${photo}" alt="">`};img.src=url});
+$('rm').onclick=()=>{photo='';$('file').value='';$('picCard').classList.remove('has-photo');$('pvPh').innerHTML=`<span>${lang==='es'?'Su foto':'Your picture'}</span>`};
+$('send').onclick=async()=>{
+  const msg=$('msg').value.trim(),err=$('err');err.style.display='none';
+  if(!msg&&!photo){err.textContent=lang==='es'?'Agreguen una foto o unas palabras primero.':'Add a picture or a few words first.';err.style.display='block';return}
+  const b=$('send');b.disabled=true;b.textContent=lang==='es'?'Enviando…':'Sending…';
+  let ok=false;
+  try{const r=await fetch(EXEC+'?a=note',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({l:L,code:C,msg,kind,sign,cls,lang,photo:kind==='words'?'':photo})}).then(x=>x.json());ok=!!r.ok}catch(e){}
+  b.disabled=false;b.textContent=lang==='es'?T.es.send:EN.send;
+  if(!ok){err.textContent=lang==='es'?'No se pudo enviar. Revisen su conexión e intenten otra vez.':"That didn't send. Check your connection and try again.";err.style.display='block';return}
+  document.body.classList.add('sent');window.scrollTo({top:0,behavior:'smooth'});
+};
+$('again').onclick=()=>{$('msg').value='';$('msg').dispatchEvent(new Event('input'));$('rm').click();document.body.classList.remove('sent')};
+function setGirl(n,l){name=n;num=l;$('lk').textContent=l?'Locker '+l:'Open Locker';applyLang()}
+async function load(){
+  applyLang();
+  if(Q.get('demo')){setGirl(Q.get('name')||'Amira',Q.get('l')||'01');if(Q.get('lang')==='es'){lang='es';applyLang()}return}
+  if(!L||!C){$('bad').style.display='block';$('send').disabled=true;return}
+  try{const r=await fetch(EXEC+'?a=avinfo&l='+encodeURIComponent(L)+'&code='+encodeURIComponent(C)).then(x=>x.json());if(!r.ok)throw 0;setGirl(String(r.name).split(' ')[0],r.n)}
+  catch(e){$('bad').style.display='block';$('send').disabled=true}
+}
+load();
+})();
+</script>
+</body>
+</html>
