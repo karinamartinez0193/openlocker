@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker · You helped fill a locker</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Make a graphic to share and invite someone else to fill a locker.">
+<meta property="og:title" content="You helped fill a locker">
+<meta property="og:description" content="Make a graphic to share and invite someone else to fill one too.">
+<meta property="og:image" content="https://theopenlocker.com/og.png">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff7a1;--l:#f3c5f6;--btn:#d6134f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--l);color:#000;font:16px/1.45 Poppins,system-ui,sans-serif}
+button,input,select{font:inherit;color:#000}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.top{background:#000;padding:16px 20px}
+.top a{color:var(--y);font-weight:900;font-size:18px;text-decoration:none}
+main{max-width:1060px;margin:0 auto;padding:26px 18px 56px}
+h1{margin:0;font-weight:900;font-size:clamp(38px,9vw,76px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+.sub{margin:14px 0 26px;max-width:46ch;font-weight:500}
+.grid{display:grid;gap:26px}
+@media(min-width:820px){.grid{grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}.pv{position:sticky;top:20px}}
+.pv{display:grid;place-items:center;background:var(--y);border:3px solid #000;border-radius:20px;padding:18px}
+.pv img{display:block;max-width:100%;max-height:58vh;box-shadow:0 0 0 3px #000}
+.ctl{display:grid;gap:22px}
+.lab{display:block;font-weight:900;font-size:16px;text-transform:uppercase;margin:0 0 8px}
+fieldset{border:0;margin:0;padding:0}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row button,input,select{width:100%;min-height:50px;border:3px solid #000;border-radius:12px;background:#fff;font-weight:700}
+.row button{font-size:14px;font-weight:800;padding:4px}
+.row button[aria-pressed=true]{background:var(--y);box-shadow:3px 3px 0 #000}
+input,select{padding:0 14px;font-size:16px}
+.go{width:100%;min-height:60px;border:3px solid #000;border-radius:999px;background:var(--btn);color:#fff;font-weight:900;font-size:19px;text-transform:uppercase;box-shadow:5px 5px 0 #000}
+.alt{width:100%;min-height:50px;margin-top:14px;border:3px solid #000;border-radius:999px;background:#fff;font-weight:800}
+.msg{margin:10px 0 0;font-weight:700;text-align:center}.msg:empty{display:none}
+.cap{margin-top:44px}
+.cap h2{margin:0 0 14px;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.caps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.caps div{background:#fff;border:3px solid #000;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.caps p{margin:0;white-space:pre-line}
+.caps button{align-self:start;min-height:44px;border:3px solid #000;border-radius:999px;background:var(--y);font-weight:800;padding:0 18px}
+.kit{margin-top:44px;background:#000;color:#fff;border-radius:20px;padding:24px 22px}
+.kit h2{margin:0 0 10px;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--y)}
+.kit p{margin:0 0 10px;max-width:60ch}
+.kit a{color:var(--y);font-weight:800}
+</style>
+</head>
+<body>
+<header class="top"><a href="/">OPEN LOCKER</a></header>
+<main>
+  <h1>You helped<br>fill a locker!</h1>
+  <p class="sub">Thank you. Make a graphic, post it, and invite someone else to fill one too.</p>
+  <div class="grid">
+    <div class="pv"><img id="pv" alt="Preview of your graphic"></div>
+    <div class="ctl">
+      <fieldset><legend class="lab">Pick a look</legend><div class="row" id="look"></div></fieldset>
+      <fieldset><legend class="lab">Where are you posting?</legend><div class="row two" id="size"></div></fieldset>
+      <div><label class="lab" for="girl">Whose locker?</label><select id="girl"><option value="">Keep it general</option></select></div>
+      <div><label class="lab" for="from">Your name (optional)</label><input id="from" maxlength="26" autocomplete="name" placeholder="Leave blank to stay anonymous"></div>
+      <div>
+        <button type="button" class="go" id="share">Share it</button>
+        <button type="button" class="alt" id="save">Save the image</button>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <section class="cap"><h2>Need a caption?</h2><div class="caps" id="caps"></div></section>
+  <section class="kit">
+    <h2>About Open Locker</h2>
+    <p>Open Locker is a platform where you buy sports gear for girls who need it. Her family makes the list. You pick something on it and she gets it brand new.</p>
+    <p>Link: <a href="https://theopenlocker.com">theopenlocker.com</a><br>Tag us: <a href="https://www.instagram.com/openlockercommunity/">@openlockercommunity</a></p>
+  </section>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
+const Y='#fff7a1',L='#f3c5f6',K='#000',W='#fff',PK='#d6134f';
+let look='locker',size='story',girl=null,girls=[],blob=null,seq=0;
+const LOOKS=[['locker','The locker'],['bold','Big words'],['note','The note']],SIZES=[['story','Story'],['post','Feed post']];
+const F=(w,s)=>`${w} ${s}px Poppins, sans-serif`;
+function first(){return girl?girl.name.replace(/\s*\(.*\)/,'').split(' ')[0]:''}
+/* shrink text until it fits the width */
+function fit(c,t,w,s,max){c.font=F(w,s);while(c.measureText(t).width>max&&s>18){s-=2;c.font=F(w,s)}return s}
+function lines(c,arr,x,y,w,s,max,lh){const n=Math.min(...arr.map(t=>fit(c,t,w,s,max)));c.font=F(w,n);arr.forEach((t,i)=>c.fillText(t,x,y+i*n*lh));return y+(arr.length-1)*n*lh}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function foot(c,w,h,col){c.textAlign='center';c.fillStyle=col;c.font=F(900,46);c.fillText('theopenlocker.com',w/2,h-(size==='story'?250:92));c.font=F(700,32);c.fillText('@openlockercommunity',w/2,h-(size==='story'?200:44))}
+function locker(c,x,y,w,h,num){
+  c.fillStyle=Y;rr(c,x,y,w,h,16);c.fill();c.lineWidth=8;c.strokeStyle=K;c.stroke();
+  c.fillStyle='rgba(0,0,0,.3)';for(let i=0;i<3;i++){rr(c,x+w*.12,y+h*.07+i*28,w*.76,14,7);c.fill()}
+  rr(c,x+w-w*.13,y+h*.45,20,h*.16,10);c.fill();
+  if(num){c.fillStyle=K;c.textAlign='left';c.font=F(900,w*.3);c.fillText(num,x+w*.09,y+h-h*.06)}
+}
+function draw(){
+  const st=size==='story',w=1080,h=st?1920:1350,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d'),n=first().toUpperCase(),from=$('from').value.trim(),top=st?300:110;
+  const bg={locker:L,bold:K,note:Y}[look];c.fillStyle=bg;c.fillRect(0,0,w,h);
+  c.textAlign='center';c.fillStyle=look==='bold'?Y:K;c.font=F(900,44);c.fillText('OPEN LOCKER',w/2,top);
+  if(look==='locker'){
+    c.fillStyle=K;const T=n?['I HELPED FILL',n+"'S LOCKER"]:['I HELPED FILL','A LOCKER'];
+    const e=lines(c,T,w/2,top+(st?170:140),900,130,950,.98);
+    const lh=st?680:520,lw=lh*.68,ly=e+(st?90:60);locker(c,(w-lw)/2,ly,lw,lh,girl?girl.n:'');
+    if(from){c.textAlign='center';c.save();c.translate(w/2,ly+lh*.5);c.rotate(-.06);const s=fit(c,'With love, '+from,800,44,620);const tw=c.measureText('With love, '+from).width+72;c.fillStyle=W;c.fillRect(-tw/2,-54,tw,108);c.lineWidth=6;c.strokeStyle=K;c.strokeRect(-tw/2,-54,tw,108);c.fillStyle=K;c.fillText('With love, '+from,0,s*.34);c.restore()}
+    foot(c,w,h,K);
+  }
+  if(look==='bold'){
+    c.textAlign='left';c.fillStyle=W;const y0=top+(st?270:200),s=st?196:168;
+    c.font=F(900,s);c.fillText('SHE',70,y0);c.fillText('PLAYS.',70,y0+s*.95);
+    c.fillStyle=Y;c.fillText('WE',70,y0+s*2.05);c.fillText('SHOWED',70,y0+s*3);c.fillText('UP.',70,y0+s*3.95);
+    c.fillStyle=L;const t=n?`I helped fill ${first()}'s locker.`:'I helped fill a girl\'s locker.';fit(c,t,700,46,940);c.fillText(t,70,y0+s*3.95+(st?120:78));
+    if(from&&st){c.fillStyle=W;c.font=F(700,40);c.fillText(from,70,y0+s*3.95+186)}
+    foot(c,w,h,Y);
+  }
+  if(look==='note'){
+    const nh=st?900:760,ny=top+(st?110:70);c.save();c.translate(w/2,ny+nh/2);c.rotate(-.035);
+    c.fillStyle=K;c.fillRect(-410+18,-nh/2+18,820,nh);c.fillStyle=L;c.fillRect(-410,-nh/2,820,nh);c.lineWidth=8;c.strokeStyle=K;c.strokeRect(-410,-nh/2,820,nh);
+    c.fillStyle=K;c.textAlign='left';const N=n?['DEAR '+n+',']:['DEAR','FUTURE STAR,'];let y=lines(c,N,-345,-nh/2+140,900,92,690,1);
+    c.font=F(500,50);['The gear is yours now.','Get it dirty. Outgrow it.','We\'ll be cheering','the whole time.'].forEach((t,i)=>c.fillText(t,-345,y+105+i*70));
+    const sg=from||'A supporter';c.font=F(500,38);c.fillText('With love,',-345,nh/2-130);fit(c,sg,900,56,690);c.fillText(sg,-345,nh/2-64);c.restore();
+    if(st){c.textAlign='center';c.fillStyle=K;c.font=F(800,52);c.fillText('Fill a locker with me.',w/2,ny+nh+150)}
+    foot(c,w,h,K);
+  }
+  const me=++seq;cv.toBlob(b=>{if(me!==seq)return;blob=b;const o=$('pv').src;$('pv').src=URL.createObjectURL(b);if(o.startsWith('blob:'))URL.revokeObjectURL(o)},'image/png');
+  caps();
+}
+function btns(id,list,cur){$(id).innerHTML=list.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}
+function ui(){btns('look',LOOKS,look);btns('size',SIZES,size)}
+$('look').onclick=e=>{const b=e.target.closest('button');if(b){look=b.dataset.v;ui();draw()}};
+$('size').onclick=e=>{const b=e.target.closest('button');if(b){size=b.dataset.v;ui();draw()}};
+$('from').oninput=draw;$('girl').onchange=()=>{girl=girls.find(g=>g.n===$('girl').value)||null;draw()};
+let CAP=[];
+function caps(){
+  const g=girl,f=first(),who=g?f:'a girl I\'ve never met',sp=g?g.sport.toLowerCase():'';
+  CAP=[`I bought ${who} sports gear and it might be my favorite thing I did all year.\n\nHer family made the list. I picked something off it. That's it.\n\nGo find your girl: theopenlocker.com @openlockercommunity`,
+  `Think about the thing that made you feel like you belonged on the team. ${g?f+' just got hers.':'A girl just got hers.'}\n\nFill a locker with me: theopenlocker.com @openlockercommunity`,
+`did not expect to get this emotional about ${sp?sp+' gear':'cleats'}.\n\n10/10 recommend. theopenlocker.com @openlockercommunity`];
+  $('caps').innerHTML='';CAP.forEach((t,i)=>{const d=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');p.textContent=t;b.type='button';b.textContent='Copy caption';b.onclick=async()=>{try{await navigator.clipboard.writeText(CAP[i]);b.textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy caption',2000)};d.append(p,b);$('caps').append(d)});
+}
+const file=()=>new File([blob],'open-locker-'+size+'.png',{type:'image/png'});
+function save(){if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file().name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('msg').textContent='Saved! Tag @openlockercommunity so we can see it.'}
+$('save').onclick=save;
+$('share').onclick=async()=>{if(!blob)return;const f=file();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});$('msg').textContent='Thank you for spreading the word!'}catch(e){if(e.name!=='AbortError')save()}}else save()};
+async function start(){
+  ui();$('from').value=(Q.get('from')||'').slice(0,26);
+  /* girls and sports come straight from the home page, so this list keeps itself current */
+  try{const t=await fetch('/index.html').then(r=>r.text());const b=t.slice(t.indexOf('const girls'));const re=/\{\s*"?n"?\s*:\s*"(\d+)"[^\n]*?"?name"?\s*:\s*"([^"]+)"[^\n]*?"?sport"?\s*:\s*"([^"]+)"/g;let m;while(m=re.exec(b))girls.push({n:m[1],name:m[2],sport:m[3]});
+    girls.forEach(g=>{const o=document.createElement('option');o.value=g.n;o.textContent=g.name.replace(/\s*\(.*\)/,'')+', locker '+g.n;$('girl').append(o)});
+    const want=(Q.get('l')||'').padStart(2,'0');girl=girls.find(g=>g.n===want)||null;if(girl)$('girl').value=girl.n;
+  }catch(e){}
+  try{await Promise.all([500,700,800,900].map(x=>document.fonts.load(F(x,40),'Aa')))}catch(e){}
+  draw();
+}
+start();
+})();
+</script>
+</body>
+</html>
