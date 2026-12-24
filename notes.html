@@ -21,15 +21,29 @@ small.k{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:upper
 h1{margin:0;font-weight:900;font-size:clamp(36px,10.5vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
 h1 em{font-style:normal;background:var(--pk);color:#fff;border:3px solid #000;border-radius:10px;padding:0 .14em;display:inline-block;transform:rotate(-1.5deg)}
 p{margin:0}
-.locker{position:relative;width:min(240px,64vw);aspect-ratio:3/4.2;margin:4px auto 8px;perspective:900px}
-.locker .inside{position:absolute;inset:0;background:#2a2a2a;border:4px solid #000;border-radius:10px;display:grid;place-items:center;font-size:56px}
-.door{position:absolute;inset:0;background:var(--l);border:4px solid #000;border-radius:10px;box-shadow:6px 6px 0 #000;transform-origin:left center;transition:transform .9s cubic-bezier(.3,1.3,.5,1);display:flex;flex-direction:column;align-items:center;padding:18px 14px}
-.door .vents{display:grid;gap:7px;width:70%}.door .vents i{height:7px;border-radius:4px;background:rgba(0,0,0,.3)}
-.door .num{margin-top:auto;font-weight:900;font-size:44px;line-height:1}
-.door .lock{margin:12px 0 4px;width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid #000;display:grid;place-items:center;font-size:24px}
-.door .handle{position:absolute;right:12px;top:46%;width:9px;height:44px;border-radius:5px;background:#000}
-.open .door{transform:rotateY(-70deg)}
-#lk3{width:min(190px,50vw);margin-left:auto;margin-right:22%}
+.lkr{position:relative;width:min(300px,calc(100vw - 84px));aspect-ratio:300/540;margin:8px auto 14px;transform:translateX(-12px);background:var(--l);border:4px solid #000;border-radius:12px;box-shadow:8px 8px 0 #000;padding:12px}
+.lkr .fr{position:relative;height:100%;border:3px solid rgba(0,0,0,.35);border-radius:6px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lkr .plate{background:#e9e9e9;border:3px solid #000;border-radius:4px;padding:1px 16px;font-weight:900;font-size:14px;display:flex;gap:10px;align-items:center}
+.lkr .plate i{width:6px;height:6px;border-radius:50%;background:#000}
+.lkr .vt{display:grid;gap:6px;width:46%}.lkr .vt i{display:block;height:9px;border-radius:5px;background:rgba(0,0,0,.22);box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.lkr .vt.bt{margin-top:auto}
+.lkr .hg{position:absolute;left:-2px;display:flex;flex-direction:column;gap:5px}.lkr .hg i{width:7px;height:7px;border-radius:50%;background:#000}.lkr .hg i:nth-child(2){height:16px;border-radius:3px}
+.lkr .hdl{position:absolute;right:-28px;top:50%;margin-top:-58px;width:64px;height:116px;background:#d8d8d8;border:4px solid #000;border-radius:6px;box-shadow:4px 4px 0 #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.lkr .pan{position:relative;z-index:2;background:#fff;border:3px solid #000;border-radius:8px;padding:10px 11px;width:72%;max-width:200px;display:flex;flex-direction:column;gap:7px}
+.lkr .pan b{font-size:12.5px;font-weight:900;line-height:1.2}
+.lkr .pan .sm{font-size:10.5px;line-height:1.3}
+.lkr input.in{min-height:38px;border-radius:999px;font-size:16px;padding:0 11px;border-width:2.5px}
+.lkr .btn{min-height:38px;font-size:11.5px;box-shadow:2px 2px 0 #000;border-width:2.5px}
+.lkr .msg{font-size:10.5px;padding:6px 8px;border-radius:8px;border-width:2px}
+.lkr .digits{gap:3px}.lkr .digits input{min-height:36px;font-size:16px;border-radius:6px;border-width:2.5px}
+.rev{position:relative;padding-top:6px}
+.ghost{position:absolute;left:0;right:0;top:6px;height:250px;opacity:0;pointer-events:none;animation:lkgo 2.4s ease-out 1}
+.ghost .bx{position:absolute;left:calc(50% - 90px);width:220px;top:0;bottom:0;background:#2b2b2b;border:4px solid #000;border-radius:10px;box-shadow:7px 7px 0 #000}
+.ghost .dr{position:absolute;left:calc(50% - 130px);top:-6px;bottom:-6px;width:52px;background:var(--l);border:4px solid #000;border-radius:8px;transform:skewY(-12deg);transform-origin:right top}
+#s3 .rev~*{animation:fadin 2.4s ease-out both}
+@keyframes fadin{from{opacity:0}80%{opacity:0}to{opacity:1}}
+@keyframes lkgo{from{opacity:1;transform:none}60%{opacity:1;transform:none}to{opacity:0;transform:translateY(-30px) scale(.85)}}
+@keyframes ntup{from{transform:translateY(190px) rotate(-4deg)}35%{transform:translateY(190px) rotate(-4deg)}to{transform:rotate(-1.5deg)}}
 .card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:16px;display:flex;flex-direction:column;gap:10px}
 label.lb{font-weight:900;font-size:15px;text-transform:uppercase}
 input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;padding:0 14px;font-size:17px;background:#fff}
@@ -43,11 +57,10 @@ input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;pad
 .digits input{min-height:62px;text-align:center;font-size:28px;font-weight:900;border:3px solid #000;border-radius:12px;background:#fff;padding:0}
 .digits input:focus{background:var(--y)}
 .unl{background:var(--l)}
-.pol{background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000;padding:12px 12px 18px;transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both .5s}
-@keyframes drop{from{transform:translateY(-40px) rotate(6deg);opacity:0}}
-.pol .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid #000}
-.pol img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#111;border:2px solid #000}
-.pol q{display:block;quotes:none;font-style:italic;font-weight:500;font-size:19px;line-height:1.35;white-space:pre-wrap}
+.pol{position:relative;z-index:2;margin:0 6px 0 10px;background:#fff;border:3px solid #000;border-radius:6px;box-shadow:6px 6px 0 #000;padding:16px;transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:12px;animation:ntup 2.4s cubic-bezier(.2,.8,.2,1) 1}
+.pol .tag{align-self:flex-start;background:var(--y);border:2px solid #000;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900}
+.pol img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#111;border:3px solid #000}
+.pol q{display:block;quotes:none;font-weight:500;font-size:16px;line-height:1.65;white-space:pre-wrap}
 .pol .sig{font-weight:900;font-size:13px;text-transform:uppercase}
 .keep{background:#fff;border:3px solid #000;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:flex-start}
 .reacts{display:flex;flex-wrap:wrap;gap:8px}
@@ -56,7 +69,45 @@ input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;pad
 .cls{background:#fff;border:3px solid #000;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .cls h2,.card h2{margin:0;font-weight:900;font-size:20px;text-transform:uppercase;line-height:1.1}
 .cls a{display:flex;align-items:center;justify-content:center;min-height:52px;border:3px solid #000;border-radius:999px;background:#000;color:var(--y);font-weight:900;text-decoration:none;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.door,.pol{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.pol,.ghost,#s3 .rev~*{animation:none}.ghost{display:none}}
+
+/* desktop layouts */
+.wall{display:contents}.wall .nb{display:none}
+@media(min-width:900px){
+ .wrap{max-width:1180px;padding:40px 40px 64px}
+ h1{font-size:64px}
+ .lkr .pan{max-width:none;padding:20px 22px;gap:12px;border-width:4px;border-radius:12px}
+ .lkr .pan b{font-size:22px}.lkr .pan .sm{font-size:15px}
+ .lkr input.in{min-height:54px;font-size:17px;padding:0 16px;border-width:3px}
+ .lkr .btn{min-height:54px;font-size:15px;border-width:3px;box-shadow:4px 4px 0 #000}
+ .lkr .msg{font-size:14px;padding:10px 12px}
+ .lkr .digits{gap:8px}.lkr .digits input{min-height:58px;font-size:26px;border-width:3px;border-radius:10px}
+ #sentTo{font-size:15px!important}
+ .lkr .vt{width:40%}.lkr .vt i{height:12px}
+ .lkr .plate{font-size:20px;padding:3px 22px}
+ .lkr .hdl{right:-36px;width:80px;height:150px;margin-top:-75px}.lkr .hdl svg{width:68px;height:96px}
+ .fine{font-size:15px}
+ .pol{padding:22px}.pol q{font-size:19px}
+ .pol:has(img){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start}
+ .pol:has(img) .tag,.pol:has(img) q,.pol:has(img) .sig{grid-column:2}.pol:has(img) .tag{justify-self:start}
+ .pol:has(img) img{grid-column:1;grid-row:1/span 3;max-height:70vh;align-self:center}
+ /* A: big centered locker */
+ #s1,#s2{align-items:center;text-align:center}
+ #s3.on{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 36px;align-items:start}
+ #s3>small,#s3>h1,#s3>.rev{grid-column:1}
+ #s3>.rev{grid-row:3/span 3}
+ #s3>.keep,#s3>.card,#s3>.cls{grid-column:2}
+ #s3>.keep{grid-row:3}
+ /* C: locker wall */
+ #s1,#s2{align-items:center;text-align:center}
+ .wall{display:flex;justify-content:center;align-items:stretch;gap:0;position:relative}
+ .wall .nb{width:200px;background:#e9d3ea;border:4px solid #000;border-radius:10px;margin:28px -4px;opacity:.75;display:flex;flex-direction:column;align-items:center;padding:24px 0;gap:10px}
+ .wall .nb b{background:#e9e9e9;border:3px solid #000;border-radius:4px;padding:0 12px;font-weight:900}
+ .wall .nb i{display:block;width:50%;height:10px;border-radius:5px;background:rgba(0,0,0,.18)}
+ .wall .nb.far{width:120px;opacity:.45}
+ .wall .lkr{width:560px;aspect-ratio:auto;height:660px;transform:none;margin:0;z-index:2}
+ .wall .lkr .pan{width:400px}
+}
 </style>
 </head>
 <body>
@@ -65,27 +116,36 @@ input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;pad
 
  <section class="scr on" id="s1">
   <small class="k" id="k1">Locker</small>
-  <h1>You've got a note from <em id="n1">her</em></h1>
-  <div class="locker"><div class="inside">💌</div><div class="door"><div class="vents"><i></i><i></i><i></i></div><div class="lock">🔒</div><div class="num" id="d1">01</div><span class="handle"></span></div></div>
-  <div class="card">
-    <label class="lb" for="em">Your email</label>
-    <p style="font-size:14px">Use the email you used when you gave to her locker. We'll send you a code to open it.</p>
-    <input class="in" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
-    <div class="msg" id="nope">That email isn't on her list. Try the email you used when you bought her gift.</div>
-    <button class="btn" id="go">Send my code</button>
-  </div>
-  <p class="fine">Her family's notes are only for the people who filled her locker. That's why we check.</p>
+  <h1>A note from <em id="n1">her</em> family</h1>
+  <div class="wall"><div class="nb far" aria-hidden="true"><b>04</b><i></i><i></i><i></i></div><div class="nb " aria-hidden="true"><b>03</b><i></i><i></i><i></i></div><div class="lkr"><div class="fr">
+   <span class="plate"><i></i><span id="d1">01</span><i></i></span>
+   <div class="vt"><i></i><i></i><i></i><i></i></div>
+   <div class="pan"><b>Add your email to get a special code that unlocks her note.</b>
+    <span class="sm">Use the email you used to fill her locker.</span>
+    <label for="em" style="position:absolute;left:-9999px">Your email</label>
+    <input class="in" id="em" type="email" autocomplete="email" inputmode="email" placeholder="Your email">
+    <div class="msg" id="nope">That email isn't on her list. Try the one you used when you bought her gift.</div>
+    <button class="btn" id="go">Send my code</button></div>
+   <div class="vt bt"><i></i><i></i><i></i><i></i></div>
+  </div><span class="hg" style="top:20%"><i></i><i></i><i></i></span><span class="hg" style="bottom:20%"><i></i><i></i><i></i></span>
+  <div class="hdl" aria-hidden="true"><svg width="54" height="76" viewBox="0 0 54 76"><path d="M15 34V20a12 12 0 0 1 24 0v14" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><path d="M15 34V20a12 12 0 0 1 24 0v14" fill="none" stroke="#d9d9d9" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="52" r="22" fill="#2a2a2a" stroke="#111" stroke-width="3"/><circle cx="27" cy="52" r="15" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="27" cy="52" r="4" fill="#111"/><path d="M27 38v4M27 62v4M13 52h4M37 52h4M17 42l3 3M37 42l-3 3M17 62l3-3M37 62l-3-3" stroke="#111" stroke-width="2"/><path d="M27 52l6-7" stroke="#ff2d6f" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="nb " aria-hidden="true"><b>05</b><i></i><i></i><i></i></div><div class="nb far" aria-hidden="true"><b>06</b><i></i><i></i><i></i></div></div>
+  <p class="fine">Her family wrote this just for the people who filled her locker.</p>
  </section>
 
  <section class="scr" id="s2">
   <small class="k" id="k2">Locker</small>
-  <h1>Check your email</h1>
-  <p>We sent a 6 digit code to <b id="sentTo">your email</b>. Type it below to open her locker.</p>
-  <div class="card">
+  <h1>A note from <em id="n2">her</em> family</h1>
+  <div class="wall"><div class="nb far" aria-hidden="true"><b>04</b><i></i><i></i><i></i></div><div class="nb " aria-hidden="true"><b>03</b><i></i><i></i><i></i></div><div class="lkr"><div class="fr">
+   <span class="plate"><i></i><span id="d2">01</span><i></i></span>
+   <div class="vt"><i></i><i></i><i></i><i></i></div>
+   <div class="pan"><b>Check your email</b>
+    <span class="sm">We sent a 6 digit code to <b id="sentTo" style="font-size:10.5px">your email</b>.</span>
     <div class="digits" id="digits"></div>
-    <div class="msg" id="wrong">That code doesn't match. Check the newest email from Open Locker and try again.</div>
-    <button class="btn" id="open">Open her locker</button>
-  </div>
+    <div class="msg" id="wrong">That code doesn't match. Check the newest email from Open Locker.</div>
+    <button class="btn" id="open">Unlock her note</button></div>
+   <div class="vt bt"><i></i><i></i><i></i><i></i></div>
+  </div><span class="hg" style="top:20%"><i></i><i></i><i></i></span><span class="hg" style="bottom:20%"><i></i><i></i><i></i></span>
+  <div class="hdl" aria-hidden="true"><svg width="54" height="76" viewBox="0 0 54 76"><path d="M15 34V20a12 12 0 0 1 24 0v14" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><path d="M15 34V20a12 12 0 0 1 24 0v14" fill="none" stroke="#d9d9d9" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="52" r="22" fill="#2a2a2a" stroke="#111" stroke-width="3"/><circle cx="27" cy="52" r="15" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="27" cy="52" r="4" fill="#111"/><path d="M27 38v4M27 62v4M13 52h4M37 52h4M17 42l3 3M37 42l-3 3M17 62l3-3M37 62l-3-3" stroke="#111" stroke-width="2"/><path d="M27 52l6-7" stroke="#ff2d6f" stroke-width="2.5" stroke-linecap="round"/></svg></div></div><div class="nb " aria-hidden="true"><b>05</b><i></i><i></i><i></i></div><div class="nb far" aria-hidden="true"><b>06</b><i></i><i></i><i></i></div></div>
   <button class="link" id="resend">Didn't get it? Send a new code</button>
   <button class="link" id="back">Use a different email</button>
  </section>
@@ -93,11 +153,14 @@ input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;pad
  <section class="scr" id="s3">
   <small class="k" id="k3">Locker</small>
   <h1>A note from <em id="n3">her</em> family</h1>
-  <div class="locker open" id="lk3"><div class="inside">💌</div><div class="door"><div class="vents"><i></i><i></i><i></i></div><div class="lock">🔓</div><div class="num" id="d3">01</div><span class="handle"></span></div></div>
+  <div class="rev">
+  <div class="ghost" id="lk3" aria-hidden="true"><div class="bx"></div><div class="dr"></div></div>
   <div class="pol" id="pol">
+    <span class="tag">A NOTE FOR YOU</span>
     <div class="ph" id="ph"></div>
     <q id="q"></q>
     <span class="sig" id="sig"></span>
+  </div>
   </div>
   <div id="more" style="display:flex;flex-direction:column;gap:18px"></div>
   <div class="keep"><span aria-hidden="true">🤫</span><span>Her family shared this just with the people who filled her locker. Please keep it between us and don't post it.</span></div>
@@ -111,9 +174,9 @@ input.in{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;pad
     </div>
   </div>
   <div class="cls" id="clsBox">
-    <h2>She's in the Class of 2026</h2>
-    <p style="font-size:14px">See her with every girl whose locker was filled this year.</p>
-    <a href="https://theopenlocker.com" id="clsLink">See the class</a>
+    <h2>Fill another locker</h2>
+    <p style="font-size:14px">More girls are waiting on gear for their season. See who's next.</p>
+    <a href="https://theopenlocker.com" id="clsLink">Explore open lockers</a>
   </div>
  </section>
 
@@ -125,8 +188,8 @@ const Q=new URLSearchParams(location.search),L=Q.get('l')||'',demo=!!Q.get('demo
 const $=id=>document.getElementById(id);
 let name=Q.get('name')||'her',email='';
 const show=n=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s'+n));window.scrollTo(0,0)};
-['k1','k2','k3'].forEach(k=>$(k).textContent='Locker '+(L||'01'));['d1','d3'].forEach(k=>$(k).textContent=L||'01');
-$('n1').textContent=name;$('n3').textContent=name==='her'?'her':name+"'s";
+['k1','k2','k3'].forEach(k=>$(k).textContent='Locker '+(L||'01'));['d1','d2'].forEach(k=>$(k).textContent=L||'01');
+const setN=()=>['n1','n2','n3'].forEach(k=>$(k).textContent=name==='her'?'her':name+"'s");setN();
 $('digits').innerHTML=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" ${i===0?'autocomplete="one-time-code"':''}>`).join('');
 const D=[...$('digits').querySelectorAll('input')];
 D.forEach((d,i)=>{d.addEventListener('input',()=>{const v=d.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>D[i+j].value=c);D[Math.min(5,i+v.length-1)].focus();return}d.value=v;if(v&&i<5)D[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&i>0)D[i-1].focus()})});
@@ -147,20 +210,20 @@ $('open').onclick=async()=>{
   const b=$('open');b.disabled=true;b.textContent='Opening…';let note=null;
   if(demo)note={name,n:L||'01',notes:[{msg:'She loved it! She wore her new cleats to practice the next day and scored. Thank you for seeing her.',sig:'Her family',photo:'',date:'Dec 23'}],inClass:true};
   else try{const r=await fetch(EXEC+'?a=noteopen&l='+encodeURIComponent(L)+'&e='+encodeURIComponent(email)+'&pin='+code).then(x=>x.json());if(r.ok)note=r}catch(e){}
-  b.disabled=false;b.textContent='Open her locker';
+  b.disabled=false;b.textContent='Unlock her note';
   if(!note){$('wrong').classList.add('on');return}
-  if(note.name){name=note.name;$('n1').textContent=name;$('n3').textContent=name+"'s"}
+  if(note.name){name=note.name;setN()}
   const ns=note.notes||[],first=ns[0]||{msg:'Her family hasn\'t shared a note yet. Check back soon.',sig:'Open Locker'};
   $('q').textContent=first.msg||'';$('sig').textContent=(first.sig||'Her family')+' · Locker '+(note.n||L)+(first.date?' · '+first.date:'');
   $('ph').outerHTML=first.photo?`<img id="ph" src="${first.photo}" alt="Photo from her family">`:'<div class="ph" id="ph"></div>';
   if(!first.photo)$('ph').remove();
   const more=$('more');more.innerHTML='';
-  ns.slice(1).forEach(x=>{const d=document.createElement('div');d.className='pol';d.style.transform='rotate(1.5deg)';
+  ns.slice(1).forEach(x=>{const d=document.createElement('div');d.className='pol';d.style.transform='rotate(1.5deg)';d.style.animation='none';
     if(x.photo){const im=document.createElement('img');im.src=x.photo;im.alt='Photo from her family';d.appendChild(im)}
     const q=document.createElement('q');q.textContent=x.msg||'';d.appendChild(q);
     const sg=document.createElement('span');sg.className='sig';sg.textContent=(x.sig||'Her family')+(x.date?' · '+x.date:'');d.appendChild(sg);more.appendChild(d)});
-  $('clsBox').style.display=note.inClass?'':'none';
-  $('lk3').classList.remove('open');show(3);requestAnimationFrame(()=>setTimeout(()=>$('lk3').classList.add('open'),250));
+  
+  show(3);
 };
 $('reacts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');b.textContent='Sent ✓ '+b.textContent;
   if(!demo)fetch(EXEC+'?a=react',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({l:L,e:email,r:b.textContent})}).catch(()=>{})});
