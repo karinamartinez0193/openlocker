@@ -211,17 +211,21 @@ $('digits').innerHTML=Array.from({length:6},(_,i)=>`<input inputmode="numeric" m
 const D=[...$('digits').querySelectorAll('input')];
 D.forEach((d,i)=>{d.addEventListener('input',()=>{const v=d.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>D[i+j].value=c);D[Math.min(5,i+v.length-1)].focus();return}d.value=v;if(v&&i<5)D[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&i>0)D[i-1].focus()})});
 const mask=e=>{const [u,dm]=e.split('@');return (u.slice(0,1)+'•••')+'@'+(dm||'')};
+let lastSent=0,lastEm='',busy=false;
 $('go').onclick=async()=>{
+  if(busy)return;
   email=$('em').value.trim().toLowerCase();$('nope').classList.remove('on');
+  if(email===lastEm&&Date.now()-lastSent<60000){$('sentTo').textContent=mask(email);show(2);D[0].focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('em').focus();return}
-  const b=$('go');b.disabled=true;b.textContent='Checking…';let ok=false;
+  busy=true;const b=$('go');b.disabled=true;b.textContent='Sending…';let ok=false;
   if(demo)ok=!/^not/.test(email);else try{const r=await fetch(EXEC+'?a=notecode&l='+encodeURIComponent(L)+'&e='+encodeURIComponent(email)).then(x=>x.json());ok=!!r.ok}catch(e){}
-  b.disabled=false;b.textContent='Send my code';
+  busy=false;b.disabled=false;b.textContent='Send my code';
   if(!ok){$('nope').classList.add('on');return}
+  lastSent=Date.now();lastEm=email;
   $('sentTo').textContent=mask(email);show(2);D[0].focus();
 };
 $('back').onclick=()=>show(1);
-$('resend').onclick=()=>$('go').click();
+$('resend').onclick=()=>{const left=Math.ceil((60000-(Date.now()-lastSent))/1000);const r=$('resend');if(left>0){r.textContent='You can ask for a new code in '+left+' seconds';setTimeout(()=>r.textContent="Didn't get it? Send a new code",3000);return}lastSent=0;$('go').click()};
 $('open').onclick=async()=>{
   const code=D.map(d=>d.value).join('');$('wrong').classList.remove('on');if(code.length<6){D[code.length].focus();return}
   const b=$('open');b.disabled=true;b.textContent='Opening…';let note=null;
