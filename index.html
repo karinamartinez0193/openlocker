@@ -889,6 +889,19 @@ body .item .imeta{display:none}
   </div>
 </dialog>
 
+<style>
+#ibDlg{border:3px solid #000;border-radius:18px;box-shadow:8px 8px 0 #ff2d6f;background:#fff7a1;color:#000;width:min(440px,calc(100vw - 40px));padding:24px;max-height:88vh;overflow:auto;font-family:Poppins,sans-serif;color-scheme:light;margin:auto}
+#ibDlg::backdrop{background:rgba(0,0,0,.6)}#ibDlg [hidden]{display:none}
+#ibDlg h3{font-size:25px;line-height:1.15;margin:0 0 10px;font-weight:900}#ibDlg p{margin:0 0 16px;font-size:15px;line-height:1.45}
+#ibDlg .ibS{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:6px}#ibDlg p.ibHint{margin-bottom:10px}#ibDlg label.ibC{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #000;border-radius:10px;padding:11px 12px;margin:0 0 8px;font-size:14px;line-height:1.35;cursor:pointer}#ibDlg .ibC input{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#ff2d6f}#ibDlg .ibC:has(:checked){background:#f3c5f6}#ibDlg #ibAll{min-height:44px;margin:0 0 18px;background:none;border:0;text-decoration:underline;font-size:15px}#ibDlg button:disabled{opacity:.4}
+#ibDlg button{width:100%;min-height:52px;border:2px solid #000;border-radius:10px;font:800 16px Poppins,sans-serif;cursor:pointer;margin-top:10px;background:#fff;color:#000}#ibDlg button.y{background:#000;color:#fff}
+#ibDlg label{display:block;font-size:14px;font-weight:700;margin:0 0 12px}#ibDlg input,#ibDlg textarea,#ibDlg select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:2px solid #000;border-radius:8px;padding:11px;font:400 16px Poppins,sans-serif;background:#fff;color:#000}
+#ibDlg label.hp{position:absolute;left:-9999px}#ibErr{color:#b00020;font-weight:700;margin:0 0 6px!important}#ibDlg p.ibF{text-align:center;margin:14px 0 0}#ibDlg .ibF a{color:#000;font-weight:700}
+</style>
+<dialog id="ibDlg" aria-labelledby="ibQ">
+<div id="ib1"><h3 id="ibQ"></h3><form id="ibForm"><p class="ibHint">Check everything you bought for her.</p><div id="ibList"></div><button type="button" id="ibAll"></button><label>Your name<input id="ibName" required pattern=".*\S.*" autocomplete="name"></label><label>Your email<input id="ibEmail" type="email" required autocomplete="email"></label><label>Order number<input id="ibOrder" autocomplete="off"><span class="ibS">It helps us match her package when it arrives. More than one order? Add them all. If you don't have it handy, leave it blank.</span></label><label>Would you like to leave her a note?<textarea id="ibNote" rows="3"></textarea><span class="ibS">We'll pass it along with her gift.</span></label><label>Can we thank you publicly?<select id="ibThanks" required><option value="">Choose one</option><option>Yes, by name</option><option>Yes, anonymously</option><option>No</option></select></label><label class="hp" aria-hidden="true">Website<input id="ibHp" tabindex="-1" autocomplete="off"></label><p id="ibErr" role="alert" hidden>That didn't go through. Please try again, or use the form link below.</p><button class="y" id="ibYes">Yes, I bought it</button><button class="ibClose" type="button">Not yet</button><p class="ibS ibF">Sending a gift card, or don't see your item? <a id="ibForm2" target="_blank" rel="noopener">Tell us here</a></p></form></div>
+<div id="ib2" hidden><h3 id="ibT"></h3><p id="ibBye"></p><button class="y ibClose" type="button">Done</button></div>
+</dialog>
 <script>
 {
   const PAGE_URL = "https://claude.ai/artifact/RktVg8cNkCziVFZCSnuyK7";
@@ -1219,9 +1232,9 @@ body .item .imeta{display:none}
       <li class="item${it.claimed ? " claimed" : ""}${it.mvp ? " mvpItem" : ""}">
         <span class="inum">${k+1}</span>
         <div><div class="iname">${esc(it.t)}</div>${specBlock(it)}</div>
-        <div class="ibtns">${it.claimed ? `<span class="got">Gifted!</span>` : (it.clubOrder || (it.price && (it.raised||0) >= Math.round(it.price*(1+TAX)))) ? "" : `${/^https:\/\//.test(it.url) ? `<a class="btn main buyIt" data-i="${k}" href="${esc(it.url)}" target="_blank" rel="noopener">Buy it</a>` : ""}<a class="ibought" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a>`}</div>${chipIn(it)}
+        <div class="ibtns">${it.claimed ? `<span class="got">Gifted!</span>` : (it.clubOrder || (it.price && (it.raised||0) >= Math.round(it.price*(1+TAX)))) ? "" : `${/^https:\/\//.test(it.url) ? `<a class="btn main buyIt" data-i="${k}" href="${esc(it.url)}" target="_blank" rel="noopener">Buy it</a>` : ""}<a class="ibought" data-i="${k}" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a>`}</div>${chipIn(it)}
       </li>`).join("") : g.items.map(t => `<li>${esc(t)}</li>`).join("");
-    if (rich && g.items.some(it=>it.pair)) { const ul=$("herItems"); const lis=[...ul.children]; const seen={}; g.items.forEach((it,k)=>{ if(!it.pair) return; const key=it.pair; if(!seen[key]){ const grp=g.items.map((x,j)=>[x,j]).filter(([x])=>x.pair===key); const li=document.createElement("li"); li.className="item pairItem"+(grp.every(([x])=>x.claimed)?" claimed":""); const slots=grp.map(([x,j],i)=>x.claimed?`<div class="pslot got2"><b>${esc((x.slotName||"")||("#"+(i+1)))}</b><span>&#10003; Gifted!</span></div>`:`<div class="pslot"><b>${esc("#"+(i+1))}</b>${/^https:\/\//.test(x.url)?`<a class="btn main buyIt" data-i="${j}" href="${esc(x.url)}" target="_blank" rel="noopener">Buy it</a>`:""}<a class="ibought" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a></div>`).join(""); const left=grp.filter(([x])=>!x.claimed).length; li.innerHTML=`<span class="inum"></span><div class="pmain"><div class="iname">${esc(it.pairTitle||it.t)}</div><p class="pneed">She needs ${grp.length}${left<grp.length?` · ${grp.length-left} gifted, ${left} to go`:""}</p>${specBlock(it)}<div class="pslots">${slots}</div></div>`; ul.insertBefore(li, lis[k]); seen[key]=1; } lis[k].remove(); }); [...ul.querySelectorAll(".inum")].forEach((x,i)=>x.textContent=i+1); } if (rich && g.items[0] && g.items[0].mvp) { const ul=$("herItems"); const lis=[...ul.children]; const h=(t,c)=>{const li=document.createElement("li"); li.className="secHead "+c; li.innerHTML=t; return li;}; ul.insertBefore(h("<span>&#9733; Her MVP pick</span><small>The one big item that changes her season</small>","mvp"), lis[0]); ul.insertBefore(h("<span>Her "+(lis.length-1)+" essentials</span><small>The everyday gear she needs to play</small>","ess"), lis[1]); const n0=lis[0].querySelector(".inum"); if(n0) n0.innerHTML="&#9733;"; lis.slice(1).forEach((li,k)=>{const n=li.querySelector(".inum"); if(n) n.textContent=k+1;}); } if (rich && g.items.some(it=>it.grp)) { const ul=$("herItems"); ul.querySelectorAll(".secHead").forEach(x=>x.remove()); const lis=[...ul.children]; const order=[]; const by={}; g.items.forEach((it,k)=>{const gp=it.grp||"More gear"; if(!by[gp]){by[gp]=[];order.push(gp);} by[gp].push(lis[k]);}); const ico={"Volleyball gear":"&#127952;","Bowling gear":"&#127923;"}; const mk=(gp,cls)=>{const d=document.createElement("div"); d.className="spCol "+cls; d.innerHTML=`<p class="spHead">${esc(gp)}</p>`; const u=document.createElement("ul"); u.className="spList"; by[gp].forEach(li=>u.appendChild(li)); d.appendChild(u); return d;}; const intro=document.createElement("li"); intro.className="spIntro"; intro.textContent=`${g.name.split(" ")[0]} plays two sports, so her list is split by sport. The starred item is her MVP pick.`; const wrap=document.createElement("li"); wrap.className="spWrap"; const cols=document.createElement("div"); cols.className="spCols"; order.slice(0,2).forEach((gp,i)=>cols.appendChild(mk(gp,"sp"+(i+1)))); wrap.appendChild(cols); order.slice(2).forEach(gp=>wrap.appendChild(mk(gp,"sp3"))); ul.innerHTML=""; ul.appendChild(intro); ul.appendChild(wrap); let n=0; ul.querySelectorAll(".item").forEach(li=>{const x=li.querySelector(".inum"); if(!x) return; if(li.classList.contains("mvpItem")) x.innerHTML="&#9733;"; else x.textContent=++n;}); }
+    if (rich && g.items.some(it=>it.pair)) { const ul=$("herItems"); const lis=[...ul.children]; const seen={}; g.items.forEach((it,k)=>{ if(!it.pair) return; const key=it.pair; if(!seen[key]){ const grp=g.items.map((x,j)=>[x,j]).filter(([x])=>x.pair===key); const li=document.createElement("li"); li.className="item pairItem"+(grp.every(([x])=>x.claimed)?" claimed":""); const slots=grp.map(([x,j],i)=>x.claimed?`<div class="pslot got2"><b>${esc((x.slotName||"")||("#"+(i+1)))}</b><span>&#10003; Gifted!</span></div>`:`<div class="pslot"><b>${esc("#"+(i+1))}</b>${/^https:\/\//.test(x.url)?`<a class="btn main buyIt" data-i="${j}" href="${esc(x.url)}" target="_blank" rel="noopener">Buy it</a>`:""}<a class="ibought" data-i="${j}" href="${esc(BOUGHT_FORM)}" target="_blank" rel="noopener">I bought this</a></div>`).join(""); const left=grp.filter(([x])=>!x.claimed).length; li.innerHTML=`<span class="inum"></span><div class="pmain"><div class="iname">${esc(it.pairTitle||it.t)}</div><p class="pneed">She needs ${grp.length}${left<grp.length?` · ${grp.length-left} gifted, ${left} to go`:""}</p>${specBlock(it)}<div class="pslots">${slots}</div></div>`; ul.insertBefore(li, lis[k]); seen[key]=1; } lis[k].remove(); }); [...ul.querySelectorAll(".inum")].forEach((x,i)=>x.textContent=i+1); } if (rich && g.items[0] && g.items[0].mvp) { const ul=$("herItems"); const lis=[...ul.children]; const h=(t,c)=>{const li=document.createElement("li"); li.className="secHead "+c; li.innerHTML=t; return li;}; ul.insertBefore(h("<span>&#9733; Her MVP pick</span><small>The one big item that changes her season</small>","mvp"), lis[0]); ul.insertBefore(h("<span>Her "+(lis.length-1)+" essentials</span><small>The everyday gear she needs to play</small>","ess"), lis[1]); const n0=lis[0].querySelector(".inum"); if(n0) n0.innerHTML="&#9733;"; lis.slice(1).forEach((li,k)=>{const n=li.querySelector(".inum"); if(n) n.textContent=k+1;}); } if (rich && g.items.some(it=>it.grp)) { const ul=$("herItems"); ul.querySelectorAll(".secHead").forEach(x=>x.remove()); const lis=[...ul.children]; const order=[]; const by={}; g.items.forEach((it,k)=>{const gp=it.grp||"More gear"; if(!by[gp]){by[gp]=[];order.push(gp);} by[gp].push(lis[k]);}); const ico={"Volleyball gear":"&#127952;","Bowling gear":"&#127923;"}; const mk=(gp,cls)=>{const d=document.createElement("div"); d.className="spCol "+cls; d.innerHTML=`<p class="spHead">${esc(gp)}</p>`; const u=document.createElement("ul"); u.className="spList"; by[gp].forEach(li=>u.appendChild(li)); d.appendChild(u); return d;}; const intro=document.createElement("li"); intro.className="spIntro"; intro.textContent=`${g.name.split(" ")[0]} plays two sports, so her list is split by sport. The starred item is her MVP pick.`; const wrap=document.createElement("li"); wrap.className="spWrap"; const cols=document.createElement("div"); cols.className="spCols"; order.slice(0,2).forEach((gp,i)=>cols.appendChild(mk(gp,"sp"+(i+1)))); wrap.appendChild(cols); order.slice(2).forEach(gp=>wrap.appendChild(mk(gp,"sp3"))); ul.innerHTML=""; ul.appendChild(intro); ul.appendChild(wrap); let n=0; ul.querySelectorAll(".item").forEach(li=>{const x=li.querySelector(".inum"); if(!x) return; if(li.classList.contains("mvpItem")) x.innerHTML="&#9733;"; else x.textContent=++n;}); }
     $("herShip").innerHTML = rich && !g.full ? `
       <div class="ship">
         <h3>Ship it to Open Locker</h3>
@@ -1254,7 +1267,7 @@ body .item .imeta{display:none}
         $("ssMsg").innerHTML = `Gift message: <b>Open Locker ${esc(g.n)}, ${esc(g.name)}</b>`;
         const go = $("ssGo"); go.href = it.url; go.classList.remove("ok"); go.textContent = `Copy address and go to ${store}`;
         $("ssSub").textContent = "We copy it for you, then open her item.";
-        const done = $("ssDone"); done.href = BOUGHT_FORM; done.hidden = true;
+        const done = $("ssDone"); done.href = BOUGHT_FORM; done.dataset.i = a.dataset.i; done.hidden = true;
         sh.showModal(); go.focus();
       }));
       if (!sh.dataset.wired) {
@@ -1329,6 +1342,39 @@ body .item .imeta{display:none}
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);
+  /* I bought this: check off what you bought, then it is marked right away (Apps Script: bought_).
+     Browsers without dialog support just open the Google Form. */
+  { const d=$("ibDlg"), URL_="https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec";
+    if (d && typeof d.showModal === "function") {
+      let busy=false; const show=n=>[1,2].forEach(x=>$("ib"+x).hidden=x!==n), boxes=()=>[...$("ibList").querySelectorAll("input")];
+      const sync=()=>{ const b=boxes(), n=b.filter(x=>x.checked).length; $("ibYes").disabled=busy||!n; $("ibYes").textContent=busy?"Saving...":n>1?`Yes, I bought these ${n}`:"Yes, I bought it"; $("ibAll").textContent=n===b.length?"Clear all":"I bought everything"; };
+      $("ibForm2").href=BOUGHT_FORM;
+      $("ibList").onchange=sync;
+      $("ibAll").onclick=()=>{ const b=boxes(), on=!b.every(x=>x.checked); b.forEach(x=>x.checked=on); sync(); };
+      document.addEventListener("click", e => {
+        const a=e.target.closest("#herItems a.ibought, #ssDone"); if(!a || !CUR) return; const it=CUR.items[+a.dataset.i]; if(!it) return;
+        e.preventDefault(); if(busy) return; if($("shipSheet") && $("shipSheet").open) $("shipSheet").close();
+        const nm=CUR.name.split(" ")[0];
+        $("ibQ").textContent=`What did you buy for ${nm}?`;
+        $("ibList").innerHTML=CUR.items.map((x,k)=>x.claimed?"":`<label class="ibC"><input type="checkbox" value="${k}"${x===it?" checked":""}><span>${esc(x.t)}</span></label>`).join("");
+        $("ibAll").hidden=CUR.items.filter(x=>!x.claimed).length<2;
+        ["ibOrder","ibNote","ibThanks","ibHp"].forEach(k=>$(k).value=""); $("ibErr").hidden=true; sync(); show(1); d.showModal(); d.scrollTop=0;
+      });
+      d.addEventListener("cancel",e=>{ if(busy) e.preventDefault(); });
+      d.querySelectorAll(".ibClose").forEach(b=>b.onclick=()=>{ if(!busy) d.close(); });
+      $("ibForm").onsubmit=async e=>{
+        e.preventDefault(); if(busy) return; const g=CUR, nm=g.name.split(" ")[0], picks=boxes().filter(x=>x.checked).map(x=>g.items[+x.value]); if(!picks.length) return;
+        busy=true; sync(); $("ibErr").hidden=true; let r=null;
+        try { r=await fetch(URL_,{method:"POST",body:new URLSearchParams({a:"bought",girl:g.name,items:JSON.stringify(picks.map(x=>x.t)),name:$("ibName").value,email:$("ibEmail").value,order:$("ibOrder").value,note:$("ibNote").value,thanks:$("ibThanks").value,hp:$("ibHp").value})}).then(x=>x.json()); } catch(_) {}
+        busy=false; sync();
+        if(!r || !r.ok){ $("ibErr").hidden=false; $("ibErr").scrollIntoView({block:"center"}); return; }
+        const got=r.got||[], taken=r.taken||[]; g.items.forEach(x=>{ if(got.includes(x.t)||taken.includes(x.t)) x.claimed=true; }); g.full=g.items.every(x=>x.claimed);
+        $("ibT").textContent=got.length?`${got.length>1?got.length+" items marked":"Marked"} as gifted for ${nm}!`:"Thank you!";
+        $("ibBye").textContent=(taken.length?`Someone else just got ${taken.join(", ")}, so we'll share yours with another girl who needs it. `:"")+`Thank you for showing up for ${nm}.`;
+        show(2); d.scrollTop=0; const y=scrollY; if(CUR===g){ showHer(girls.indexOf(g)); requestAnimationFrame(fitArt); } if(renderGrid) renderGrid(); scrollTo(0,y);
+      };
+    }
+  }
   
   document.body.classList.add("v3");
 route();
