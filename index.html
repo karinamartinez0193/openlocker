@@ -892,6 +892,7 @@ body .item .imeta{display:none}
 
 <style>
 #ibDlg{border:3px solid #000;border-radius:18px;box-shadow:8px 8px 0 #ff2d6f;background:#fff7a1;color:#000;width:min(440px,calc(100vw - 40px));padding:24px;max-height:88vh;overflow:auto;font-family:Poppins,sans-serif;color-scheme:light;margin:auto}
+#ibDlg .ibTop{position:sticky;top:0;height:0;z-index:3}#ibDlg button.ibX{position:absolute;right:-16px;top:-16px;width:44px;min-height:44px;height:44px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}#ibDlg h3{padding-right:42px}
 #ibDlg::backdrop{background:rgba(0,0,0,.6)}#ibDlg [hidden]{display:none}
 #ibDlg h3{font-size:25px;line-height:1.15;margin:0 0 10px;font-weight:900}#ibDlg p{margin:0 0 16px;font-size:15px;line-height:1.45}
 #ibDlg .ibS{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:6px}#ibDlg p.ibHint{margin-bottom:10px}#ibDlg label.ibC{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #000;border-radius:10px;padding:11px 12px;margin:0 0 8px;font-size:14px;line-height:1.35;cursor:pointer}#ibDlg .ibC input{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#ff2d6f}#ibDlg .ibC:has(:checked){background:#f3c5f6}#ibDlg #ibAll{min-height:44px;margin:0 0 18px;background:none;border:0;text-decoration:underline;font-size:15px}#ibDlg button:disabled{opacity:.4}
@@ -899,7 +900,8 @@ body .item .imeta{display:none}
 #ibDlg label{display:block;font-size:14px;font-weight:700;margin:0 0 12px}#ibDlg input,#ibDlg textarea,#ibDlg select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:2px solid #000;border-radius:8px;padding:11px;font:400 16px Poppins,sans-serif;background:#fff;color:#000}
 #ibDlg label.hp{position:absolute;left:-9999px}#ibErr{color:#b00020;font-weight:700;margin:0 0 6px!important}#ibDlg p.ibF{text-align:center;margin:14px 0 0}#ibDlg .ibF a{color:#000;font-weight:700}
 </style>
-<dialog id="ibDlg" aria-labelledby="ibQ">
+<dialog id="ibDlg" aria-labelledby="ibQ" autofocus>
+<div class="ibTop"><button class="ibX ibClose" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="ib1"><h3 id="ibQ"></h3><form id="ibForm"><p class="ibHint">Check everything you bought for her.</p><div id="ibList"></div><button type="button" id="ibAll"></button><label>Your name<input id="ibName" required pattern=".*\S.*" autocomplete="name"></label><label>Your email<input id="ibEmail" type="email" required autocomplete="email"></label><label>Order number<input id="ibOrder" autocomplete="off"><span class="ibS">It helps us match her package when it arrives. More than one order? Add them all. If you don't have it handy, leave it blank.</span></label><label>Would you like to leave her a note?<textarea id="ibNote" rows="3"></textarea><span class="ibS">We'll pass it along with her gift.</span></label><label>Can we thank you publicly?<select id="ibThanks" required><option value="">Choose one</option><option>Yes, by name</option><option>Yes, anonymously</option><option>No</option></select></label><label class="hp" aria-hidden="true">Website<input id="ibHp" tabindex="-1" autocomplete="off"></label><p id="ibErr" role="alert" hidden>That didn't go through. Please try again, or use the form link below.</p><button class="y" id="ibYes">Yes, I bought it</button><button class="ibClose" type="button">Not yet</button><p class="ibS ibF">Sending a gift card? Just email it to <a href="mailto:hello@wearedrafted.co">hello@wearedrafted.co</a>.<br>Don't see your item? <a id="ibForm2" target="_blank" rel="noopener">Tell us here</a>.</p></form></div>
 <div id="ib2" hidden><h3 id="ibT"></h3><p id="ibBye"></p><button class="y ibClose" type="button">Done</button></div>
 </dialog>
@@ -1366,6 +1368,8 @@ body .item .imeta{display:none}
       });
       d.addEventListener("cancel",e=>{ if(busy) e.preventDefault(); });
       d.querySelectorAll(".ibClose").forEach(b=>b.onclick=()=>{ if(!busy) d.close(); });
+      /* A tap outside closes it too, unless they already typed an order number or note */
+      d.addEventListener("click",e=>{ if(e.target!==d||busy) return; const q=d.getBoundingClientRect(); if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom) return; if($("ib2").hidden&&($("ibOrder").value.trim()||$("ibNote").value.trim())) return; d.close(); });
       $("ibForm").onsubmit=async e=>{
         e.preventDefault(); if(busy) return; const g=CUR, nm=g.name.split(" ")[0], picks=boxes().filter(x=>x.checked).map(x=>g.items[+x.value]); if(!picks.length) return;
         busy=true; sync(); $("ibErr").hidden=true; let r=null;
