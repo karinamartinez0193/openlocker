@@ -678,6 +678,12 @@ body .item .imeta{display:none}
 .abText .abSig{font-family:Caveat,cursive;font-size:56px;line-height:1;margin:0 0 14px}
 .abMail{display:inline-block;background:#ff2d6f;color:#fff;border:3px solid #111;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #111}
 @media(max-width:760px){.abSec{padding:40px 14px}.abPaper{grid-template-columns:1fr;gap:28px;padding:30px 20px 30px 44px}.abMargin{left:28px}.abHoles{display:none}.abPol{width:72%;margin:8px auto 0;padding-bottom:36px}.abCap{font-size:19px;white-space:nowrap;bottom:6px}.abText p{font-size:15.5px}}
+.abTv{max-width:1000px;margin:48px auto 0;background:#111;border:3px solid #111;border-radius:8px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;text-decoration:none}
+.abTv>span{display:flex;align-items:center;justify-content:center;min-height:124px;padding:16px;box-sizing:border-box}
+.abTv img{display:block;width:124px;height:auto;filter:invert(1)}
+.abTv .abTvY{background:#fff7a1;color:#111;font-weight:800;font-size:18px}
+.abTv:hover .abTvY{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.abTv{grid-template-columns:1fr;margin-top:36px}.abTv>span{min-height:96px}.abTv .abTvY{min-height:54px;font-size:16px}}
 /* Mobile: side by side to cut scrolling */
 @media(max-width:600px){
 .whyGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
@@ -811,6 +817,10 @@ body .item .imeta{display:none}
       <a class="abMail" href="mailto:karina@wearedrafted.co">karina@wearedrafted.co</a>
     </div>
   </div>
+  <a class="abTv" href="https://abcnews.com/video/139103651/" target="_blank" rel="noopener">
+    <span><img src="abc-news-live.png" width="600" height="322" alt="ABC News Live"></span>
+    <span class="abTvY">As seen on ABC. Watch &rarr;</span>
+  </a>
 </section>
 </main>
 
