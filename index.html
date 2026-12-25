@@ -619,8 +619,12 @@ body .item .imeta{display:none}
 .meetSec .cellsBar,.meetSec .barFrac{display:none}
 @media(min-width:701px){
 .meetSec .tally{flex-direction:column}
-.meetSec .cells{display:none}
-.meetSec .cellsBar{display:flex;gap:10px;width:100%;align-self:stretch;margin-top:6px}
+.meetSec .cells{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.meetSec .cells i{width:40px;height:72px;border-width:3px}
+.meetSec .cells i::before{top:8px;height:7px;border-top-width:3px;border-bottom-width:3px}
+.meetSec .cells i.stack{width:64px;margin:12px 22px 0 0;box-shadow:6px -6px 0 -1px #ff2d6f,6px -6px 0 2px #000,12px -12px 0 -1px #ff2d6f,12px -12px 0 2px #000}
+.meetSec .cells i.stack span{font-size:20px}
+.meetSec .cellsBar{display:none!important;gap:10px;width:100%;align-self:stretch;margin-top:6px}
 .meetSec .cellsBar i{position:relative;flex:1;height:84px;border-radius:4px;background:#fff7a1;border:3px solid #000}
 .meetSec .cellsBar i::before{content:"";position:absolute;left:12%;right:12%;top:9px;height:7px;border-top:3px solid rgba(0,0,0,.35);border-bottom:3px solid rgba(0,0,0,.35)}
 .meetSec .cellsBar i.on{background:#ff2d6f}
@@ -662,6 +666,10 @@ body .item .imeta{display:none}
 .ssDone[hidden]{display:none}
 .bar a.navAbout{font-weight:800;font-size:14px;text-transform:uppercase;text-decoration:none;color:#111;background:#fff7a1;border:2px solid #111;border-radius:999px;padding:5px 14px}
 .bar a.navAbout:hover{background:#ff2d6f;color:#fff}
+.bar .navR{display:flex;gap:8px}
+@media(max-width:420px){.bar a.navAbout{font-size:12px;padding:4px 10px}}
+.classLink{display:inline-block;color:#111;text-decoration:none;font:900 15px Poppins,sans-serif;background:#fff7a1;border:2.5px solid #000;border-radius:999px;padding:6px 16px;box-shadow:3px 3px 0 #000}
+.meetSec .barFrac{display:block!important;margin:10px 0 0;text-align:center}
 .abSec{background:#f3c5f6;border-top:3px solid #111;border-bottom:3px solid #111;padding:64px 24px;scroll-margin-top:60px}
 .abKick{text-align:center;margin:0 0 36px}
 .abKick span{display:inline-block;color:#111;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,46px);line-height:1;background:#fff7a1;border:3px solid #111;border-radius:10px;padding:6px 16px;box-shadow:5px 5px 0 #111}
@@ -714,7 +722,7 @@ body .item .imeta{display:none}
 <nav class="bar">
   
   <a class="home" href="#">Open Locker</a>
-  <a class="navAbout" href="#about">About</a>
+  <span class="navR"><a class="navAbout navClass" href="class.html">Class of 2026</a><a class="navAbout" href="#about">About</a></span>
 </nav>
 
 <div id="homeView">
@@ -1078,7 +1086,7 @@ body .item .imeta{display:none}
   const R1 = girls.filter(g => !g.round || g.round === 1), R2 = girls.filter(g => g.round === 2);
   let FILTER="need";
   const renderGrid = () => { const sets={all:[...girls.filter(g=>!g.full),...girls.filter(g=>g.full)],need:girls.filter(g=>!g.full),nw:girls.filter(g=>g.round===2&&!g.noNew&&!g.full),full:girls.filter(g=>g.full)};
-    const lab={need:"Still need gear",nw:"New",full:"Full",all:"All"};
+    const lab={need:"Still need gear",nw:"New"};
     let ch=$("chips2"); if(!ch){ch=document.createElement("div");ch.id="chips2";ch.className="chips2";$("grid").before(ch);}
     ch.innerHTML=Object.keys(lab).map(k=>`<button type="button" data-f="${k}" class="${k===FILTER?"on":""}">${lab[k]}<b>${sets[k].length}</b></button>`).join("");
     ch.querySelectorAll("button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderGrid();});
@@ -1092,7 +1100,7 @@ body .item .imeta{display:none}
     op.innerHTML = openN>0 ? `${openN} open right now →` : "All lockers full right now"; }
   $("cells").innerHTML = (fullCount ? `<i class="on stack"><span>+${fullCount}</span></i>` : "") + girls.filter(g=>!g.full).map(g => `<i></i>`).join("");
   $("cellsBar").innerHTML = girls.filter(g=>g.full).map(()=>`<i class="on"></i>`).join("") + girls.filter(g=>!g.full).map(()=>`<i></i>`).join("");
-  $("barFrac").textContent = `${fullCount} lockers full so far`;
+  $("barFrac").innerHTML = `<a class="classLink" href="class.html">Meet the Class of 2026 →</a>`;
 
   const xs = [];
   for (let x = 12; x < 1200; x += 108) xs.push(x);
