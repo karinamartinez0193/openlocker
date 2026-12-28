@@ -108,9 +108,6 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     <h2>Her wish list</h2>
     <p>List five items, starting with the one she needs most. A link to a major store helps, but a description and size works too, like "soccer cleats, youth size 5." Items can be any price.</p>
     <div class="card" id="items"></div>
-    <div class="card">
-      <div class="f"><label class="lb" for="more">Anything else we should know? (optional)</label><textarea class="in" id="more"></textarea></div>
-    </div>
     <p class="fine">Open Locker is a community gear giving platform built by DRAFTED, a for profit media company. Nominations join our ongoing waitlist. Support depends on available resources, and a nomination doesn't guarantee a gift.</p>
   </section>
 
@@ -162,9 +159,9 @@ $("next").onclick = async () => {
   if (step < 3) return go(step+1);
   $("next").disabled = true;
   const v = id => $(id).value.trim();
-  const payload = {a:"nominate", name:v("name"), email:v("email"), know:v("know"), confirm:"I confirm", first:v("first"), init:v("init"), age:v("age"), where:v("where"), sport:v("sport"), impact:v("impact"), soon:soon, seasonStart:v("sdate"), parent:v("parent"), items:[1,2,3,4,5].map(n=>v("i"+n)), more:v("more"), hp:$("hp").value};
+  const payload = {a:"nominate", name:v("name"), email:v("email"), know:v("know"), confirm:"I confirm", first:v("first"), init:v("init"), age:v("age"), where:v("where"), sport:v("sport"), impact:v("impact"), soon:soon, season:v("sdate"), parent:v("parent"), i1:v("i1"), i2:v("i2"), i3:v("i3"), i4:v("i4"), i5:v("i5"), hp:$("hp").value};
   let ok = true;
-  if (!PREVIEW) { try { await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}); } catch(e){ ok = false; } }
+  if (!PREVIEW) { try { await fetch(API,{method:"POST",mode:"no-cors",body:new URLSearchParams(payload)}); } catch(e){ ok = false; } }
   if (!ok){ $("err").textContent = "That didn't go through. Please try again."; $("err").classList.add("on"); $("next").disabled = false; return; }
   STEPS.forEach(id=>$(id).classList.remove("on")); $("nav").style.display="none"; document.querySelector(".steps").style.display="none";
   $("dTitle").textContent = v("first") + " is on the list!";

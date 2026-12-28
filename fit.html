@@ -165,7 +165,7 @@ function sync(){ const p = Object.values(picks); $("send").disabled = !p.length 
 
 async function post(payload){
   if (PREVIEW) return true;
-  try { await fetch(API, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(payload)}); return true; }
+  try { const b = new URLSearchParams(); Object.entries(payload).forEach(([k,v]) => b.append(k, typeof v === "string" ? v : JSON.stringify(v))); await fetch(API, {method:"POST", mode:"no-cors", body: b}); return true; }
   catch(e){ return false; }
 }
 $("send").onclick = async () => {
