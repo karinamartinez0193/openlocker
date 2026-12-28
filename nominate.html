@@ -58,6 +58,7 @@ textarea.in{min-height:96px;resize:vertical}
 a.btn{display:grid;place-items:center;text-decoration:none}
 .hp{position:absolute;left:-9999px}
 @media(max-width:420px){.row2{grid-template-columns:1fr}}
+.card.last{background:var(--l)}.last .chips{flex-direction:column}.last .chip{width:100%;border-radius:14px;min-height:50px}
 </style>
 </head>
 <body>
@@ -108,6 +109,12 @@ a.btn{display:grid;place-items:center;text-decoration:none}
     <h2>Her wish list</h2>
     <p>List five items, starting with the one she needs most. A link to a major store helps, but a description and size works too, like "soccer cleats, youth size 5." Items can be any price.</p>
     <div class="card" id="items"></div>
+    <div class="card last" id="lastq">
+      <h2>Two last questions</h2>
+      <p>We're always learning how to help more girls play. Your answers help us get better at it.</p>
+      <div class="f" style="gap:10px"><span class="lb" id="nowL">What is she using now? (optional)</span><span class="hint">Pick all that apply.</span><div class="chips" id="now" role="group" aria-labelledby="nowL"><button type="button" class="chip" role="checkbox" aria-checked="false">Nothing yet</button><button type="button" class="chip" role="checkbox" aria-checked="false">Borrowed gear or hand me downs</button><button type="button" class="chip" role="checkbox" aria-checked="false">Gear she's outgrown</button><button type="button" class="chip" role="checkbox" aria-checked="false">Gear that's worn out or broken</button><button type="button" class="chip" role="checkbox" aria-checked="false">She has some of it, but not everything she needs</button><button type="button" class="chip" role="checkbox" aria-checked="false">I'm not sure</button></div></div>
+      <div class="f" style="gap:10px"><span class="lb" id="withoutL">If she doesn't get this gear, what's most likely to happen? (optional)</span><div class="chips" id="without" role="radiogroup" aria-labelledby="withoutL"><button type="button" class="chip" role="radio" aria-checked="false">She'd keep playing with what she has</button><button type="button" class="chip" role="radio" aria-checked="false">She'd keep playing, but miss some practices or games</button><button type="button" class="chip" role="radio" aria-checked="false">She'd probably have to stop</button><button type="button" class="chip" role="radio" aria-checked="false">She wouldn't be able to start</button><button type="button" class="chip" role="radio" aria-checked="false">I'm not sure</button></div></div>
+    </div>
     <p class="fine">Open Locker is a community gear giving platform built by DRAFTED, a for profit media company. Nominations join our ongoing waitlist. Support depends on available resources, and a nomination doesn't guarantee a gift.</p>
   </section>
 
@@ -129,6 +136,11 @@ if (PREVIEW) $("prev").hidden = false;
 $("items").innerHTML = [1,2,3,4,5].map(n => `<div class="item"><span class="num">${n}</span><div class="f" style="flex:1"><label class="lb" for="i${n}">${n===1?"Item 1 (most needed)":"Item "+n} <b>*</b></label><textarea class="in" id="i${n}" required placeholder="${n===1?"Example: Easton bat, 29 inch, or a link":""}"></textarea></div></div>`).join("");
 let soon = "";
 document.querySelectorAll("#soon .chip").forEach(c=>c.onclick=()=>{document.querySelectorAll("#soon .chip").forEach(x=>x.setAttribute("aria-checked",x===c));soon=c.textContent;$("soon").classList.remove("bad");});
+document.querySelectorAll("#without .chip").forEach(c=>c.onclick=()=>{const on=c.getAttribute("aria-checked")!=="true";document.querySelectorAll("#without .chip").forEach(x=>x.setAttribute("aria-checked",on&&x===c));});
+// "I'm not sure" clears the other picks, and any other pick clears it
+const nowChips=[...document.querySelectorAll("#now .chip")];
+nowChips.forEach((c,i)=>c.onclick=()=>{const on=c.getAttribute("aria-checked")!=="true",last=nowChips.length-1;if(on)nowChips.forEach((x,j)=>{if(i===last||j===last)x.setAttribute("aria-checked",false)});c.setAttribute("aria-checked",on);});
+const picked = id => [...document.querySelectorAll("#"+id+" .chip[aria-checked=true]")].map(x=>x.textContent).join("; ");
 let step = 1;
 const STEPS = ["s1","s2","s3"];
 function go(n){
@@ -159,7 +171,7 @@ $("next").onclick = async () => {
   if (step < 3) return go(step+1);
   $("next").disabled = true;
   const v = id => $(id).value.trim();
-  const payload = {a:"nominate", name:v("name"), email:v("email"), know:v("know"), confirm:"I confirm", first:v("first"), init:v("init"), age:v("age"), where:v("where"), sport:v("sport"), impact:v("impact"), soon:soon, season:v("sdate"), parent:v("parent"), i1:v("i1"), i2:v("i2"), i3:v("i3"), i4:v("i4"), i5:v("i5"), hp:$("hp").value};
+  const payload = {a:"nominate", name:v("name"), email:v("email"), know:v("know"), confirm:"I confirm", first:v("first"), init:v("init"), age:v("age"), where:v("where"), sport:v("sport"), impact:v("impact"), soon:soon, season:v("sdate"), parent:v("parent"), i1:v("i1"), i2:v("i2"), i3:v("i3"), i4:v("i4"), i5:v("i5"), now:picked("now"), without:picked("without"), hp:$("hp").value};
   let ok = true;
   if (!PREVIEW) { try { await fetch(API,{method:"POST",mode:"no-cors",body:new URLSearchParams(payload)}); } catch(e){ ok = false; } }
   if (!ok){ $("err").textContent = "That didn't go through. Please try again."; $("err").classList.add("on"); $("next").disabled = false; return; }
