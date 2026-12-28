@@ -96,6 +96,7 @@ const L = (q.get("l")||"").padStart(2,"0"), D = q.get("d"), PREVIEW = q.get("pre
 const $ = id => document.getElementById(id);
 const show = id => { document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on", s.id===id)); scrollTo(0,0); };
 if (PREVIEW) $("prev").hidden = false;
+const BACKUPS = ["A gift card for the same amount","I'll send a link to something else","You pick something similar"];
 const REASONS = ["Too small","Too big","Wrong color","Not what she wanted","Damaged"];
 let girl, picks = {};
 
@@ -120,9 +121,12 @@ show("sLoad");
       <button type="button" aria-expanded="false"><span class="box">✓</span><span><span class="t">${esc(it.t)}</span><br><span class="s">${it.size && it.size!=="One size" ? "Size sent: "+esc(it.size) : "One size"}</span></span></button>
       <div class="more">
         <span class="lb">What's wrong?</span>
-        <div class="chips">${REASONS.map(r=>`<button type="button" class="chip" aria-pressed="false">${r}</button>`).join("")}</div>
+        <div class="chips">${REASONS.map(r=>`<button type="button" class="chip rs" aria-pressed="false">${r}</button>`).join("")}</div>
         <span class="lb">${it.size && it.size!=="One size" ? "What size does she need?" : "What would work better?"}</span>
         <input class="in need" placeholder="${it.size && it.size!=="One size" ? "Example: Youth 3" : "Tell us in a few words"}">
+        <span class="lb">If it's sold out, what works best?</span>
+        <div class="chips">${BACKUPS.map(r=>`<button type="button" class="chip bk" aria-pressed="false">${r}</button>`).join("")}</div>
+        <input class="in alink" hidden placeholder="Paste a link to something she'd love">
       </div>
     </div>`).join("");
   document.querySelectorAll(".item").forEach(el => {
@@ -130,13 +134,19 @@ show("sLoad");
     el.querySelector("button").onclick = () => {
       const on = el.classList.toggle("on");
       el.querySelector("button").setAttribute("aria-expanded", on);
-      if (on) picks[i] = picks[i] || {item: it.t, sent: it.size||"", reason: "", need: ""}; else delete picks[i];
+      if (on) picks[i] = picks[i] || {item: it.t, sent: it.size||"", reason: "", need: "", ifSoldOut: "", link: ""}; else delete picks[i];
       sync();
     };
-    el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
-      el.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===c));
+    el.querySelectorAll(".chip.rs").forEach(c => c.onclick = () => {
+      el.querySelectorAll(".chip.rs").forEach(x => x.setAttribute("aria-pressed", x===c));
       picks[i].reason = c.textContent; sync();
     });
+    el.querySelectorAll(".chip.bk").forEach(c => c.onclick = () => {
+      el.querySelectorAll(".chip.bk").forEach(x => x.setAttribute("aria-pressed", x===c));
+      picks[i].ifSoldOut = c.textContent;
+      el.querySelector(".alink").hidden = c.textContent !== BACKUPS[1];
+    });
+    el.querySelector(".alink").oninput = e => { picks[i].link = e.target.value; };
     el.querySelector(".need").oninput = e => { picks[i].need = e.target.value; };
   });
   show("sForm");
