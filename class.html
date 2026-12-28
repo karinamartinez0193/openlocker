@@ -184,7 +184,7 @@ const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<button c
 const close=()=>{ov.classList.remove('on');document.body.style.overflow=''};
 ov.querySelector('.x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.querySelectorAll('.slot').forEach(s=>{const p=s.querySelector('.pair');
-  p.onclick=()=>{const c=ov.querySelector('.ovc');c.innerHTML=cardHtml(G[s.dataset.i]);const q=c.querySelector('.pair');const k=Math.min((innerWidth-40)/268,(innerHeight-150)/398,small()?9:1.9);q.style.transform='scale('+k+')';c.style.width=(260*k)+'px';c.style.height=(390*k)+'px';flipOn(q);ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>q.classList.add('f'),350)};
+  p.onclick=()=>{const c=ov.querySelector('.ovc');c.innerHTML=cardHtml(G[s.dataset.i]);const q=c.querySelector('.pair');const k=Math.min((innerWidth-40)/268,(innerHeight-190)/398,small()?9:1.9);q.style.transform='scale('+k+')';c.style.width=(260*k)+'px';c.style.height=(390*k)+'px';flipOn(q);ov.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>q.classList.add('f'),350)};
   p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick()}}});
 const nx=document.getElementById('lks');if(nx)nx.innerHTML=N.map(([n,nm,sp])=>`<div class="lk"><span class="pl">${n}</span><span class="v"></span><b>${nm}</b><small>${sp}</small><span class="tag">Full</span></div>`).join('');
 })();</script></body></html>
