@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker · Nominate a girl</title>
+<meta name="description" content="Know a girl who needs gear to play? Nominate her for Open Locker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff7a1;--l:#f3c5f6;--pk:#ff2d6f;--g:#b8f5c8;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--y);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.prev{background:#000;color:var(--y);font-weight:800;font-size:12px;text-align:center;padding:6px}
+.top{background:#000;color:var(--y);padding:14px 18px;font-weight:900;font-size:17px}.top a{color:inherit;text-decoration:none}
+.wrap{max-width:580px;margin:0 auto;padding:26px 16px 56px;display:flex;flex-direction:column;gap:18px}
+small.k{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0;font-weight:900;font-size:clamp(34px,10vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+h1 em{font-style:normal;background:var(--pk);color:#fff;border:3px solid #000;border-radius:10px;padding:0 .14em;display:inline-block;transform:rotate(-1.5deg)}
+h2{margin:0;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:-.02em}
+p{margin:0}
+.steps{display:flex;gap:8px}
+.steps i{flex:1;height:10px;border:3px solid #000;border-radius:999px;background:#fff}
+.steps i.on{background:var(--pk)}
+.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:18px;display:flex;flex-direction:column;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.lb{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.lb b{color:var(--pk)}
+.hint{font-size:13.5px;color:#444;margin-top:-2px}
+input.in,textarea.in{width:100%;min-height:52px;border:3px solid #000;border-radius:12px;padding:10px 12px;font-size:16px;background:#fff}
+textarea.in{min-height:96px;resize:vertical}
+.in.bad{border-color:var(--pk);background:#fff0f4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--l);border:3px solid #000;border-radius:14px;padding:12px;font-weight:700;font-size:14.5px;cursor:pointer}
+.chk input{flex:none;width:26px;height:26px;accent-color:var(--pk);margin:0}
+.note{background:var(--l);border:3px solid #000;border-radius:14px;padding:12px 14px;font-size:14px}
+.item{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border:3px solid #000;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--y);margin-top:9px}
+.item:first-child .num{background:var(--pk);color:#fff}
+.item textarea.in{min-height:64px}
+.btns{display:flex;gap:12px}
+.btn{min-height:58px;border:3px solid #000;border-radius:999px;background:var(--pk);color:#fff;font-weight:900;font-size:17px;text-transform:uppercase;box-shadow:4px 4px 0 #000;flex:1;padding:0 18px}
+.btn.back{background:#fff;color:#000;flex:0 0 auto}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}.btn[disabled]{opacity:.5}
+.msg{display:none;background:#ffe3ec;border:3px solid var(--pk);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}.msg.on{display:block}
+.scr{display:none;flex-direction:column;gap:18px}.scr.on{display:flex}
+.fine{font-size:12.5px;color:#444}
+.done{background:var(--g);border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.done .big{font-size:56px;line-height:1}
+a.btn{display:grid;place-items:center;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prev" id="prev" hidden>PREVIEW · nothing gets saved yet</div>
+<div class="top"><a href="https://theopenlocker.com">OPEN LOCKER</a></div>
+<main class="wrap">
+  <div id="hero" style="display:flex;flex-direction:column;gap:12px">
+    <small class="k">Nominations are open all year</small>
+    <h1>Nominate <em>a girl</em></h1>
+    <p>Know a girl under 18 who needs gear to play? Tell us about her. Parents, caregivers, coaches and community members can all nominate.</p>
+  </div>
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <!-- 1: About you -->
+  <section class="scr on" id="s1">
+    <h2>About you</h2>
+    <div class="card">
+      <div class="f"><label class="lb" for="name">Your name <b>*</b></label><input class="in" id="name" autocomplete="name" required></div>
+      <div class="f"><label class="lb" for="email">Your email <b>*</b></label><input class="in" id="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label class="lb" for="know">How do you know her? <b>*</b></label><input class="in" id="know" placeholder="Example: I'm her coach" required></div>
+      <label class="chk"><input type="checkbox" id="ok" required><span>I'm 18 or older, and I'm her parent or caregiver or have their permission to nominate her.</span></label>
+    </div>
+  </section>
+
+  <!-- 2: About her -->
+  <section class="scr" id="s2">
+    <h2>About her</h2>
+    <p class="note">If she's selected, we'll reach out to you to confirm her sizes and exactly what she needs, so every gift fits and gets used. Only her first name and last initial are shared with people who want to give. Everything else stays private.</p>
+    <div class="card">
+      <div class="row2">
+        <div class="f"><label class="lb" for="first">Her first name <b>*</b></label><input class="in" id="first" required></div>
+        <div class="f"><label class="lb" for="init">Last initial <b>*</b></label><input class="in" id="init" maxlength="2" required></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label class="lb" for="age">Her age <b>*</b></label><input class="in" id="age" inputmode="numeric" maxlength="2" required></div>
+        <div class="f"><label class="lb" for="sport">Her sport <b>*</b></label><input class="in" id="sport" placeholder="Example: Softball" required></div>
+      </div>
+      <div class="f"><label class="lb" for="where">Where does she live? <b>*</b></label><input class="in" id="where" placeholder="City, state and country" required></div>
+      <div class="f"><label class="lb" for="impact">What would new gear mean for her and her family? <b>*</b></label><span class="hint">Tell us how it would change her season, her confidence or what her family is juggling right now.</span><textarea class="in" id="impact" required></textarea></div>
+      <div class="f"><label class="lb" for="parent">Parent or caregiver contact (optional)</label><span class="hint">With their permission, share a parent or caregiver's name and email or phone, or a public team or athlete profile they've approved. We only use it privately to follow up.</span><input class="in" id="parent"></div>
+    </div>
+  </section>
+
+  <!-- 3: Wish list -->
+  <section class="scr" id="s3">
+    <h2>Her wish list</h2>
+    <p>List five items, starting with the one she needs most. A link to a major store helps, but a description and size works too, like "soccer cleats, youth size 5." Items can be any price.</p>
+    <div class="card" id="items"></div>
+    <div class="card">
+      <div class="f"><label class="lb" for="more">Anything else we should know? (optional)</label><textarea class="in" id="more"></textarea></div>
+    </div>
+    <p class="fine">Open Locker is a community gear giving platform built by DRAFTED, a for profit media company. Nominations join our ongoing waitlist. Support depends on available resources, and a nomination doesn't guarantee a gift.</p>
+  </section>
+
+  <section class="scr" id="sDone">
+    <div class="done"><div class="big">💛</div><h2 id="dTitle">She's on the list!</h2><p id="dText">Thank you for looking out for her. If she's selected, we'll reach out to you by email.</p></div>
+    <a class="btn" href="https://theopenlocker.com">Explore open lockers</a>
+  </section>
+
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" id="err"></div>
+  <div class="btns" id="nav"><button class="btn back" id="back" hidden>Back</button><button class="btn" id="next">Next</button></div>
+</main>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec";
+const PREVIEW = new URLSearchParams(location.search).get("preview")==="1";
+const $ = id => document.getElementById(id);
+if (PREVIEW) $("prev").hidden = false;
+$("items").innerHTML = [1,2,3,4,5].map(n => `<div class="item"><span class="num">${n}</span><div class="f" style="flex:1"><label class="lb" for="i${n}">${n===1?"Item 1 (most needed)":"Item "+n} <b>*</b></label><textarea class="in" id="i${n}" required placeholder="${n===1?"Example: Easton bat, 29 inch, or a link":""}"></textarea></div></div>`).join("");
+let step = 1;
+const STEPS = ["s1","s2","s3"];
+function go(n){
+  step = n;
+  STEPS.forEach((id,i)=>$(id).classList.toggle("on", i===n-1));
+  document.querySelectorAll(".steps i").forEach((el,i)=>el.classList.toggle("on", i<n));
+  $("back").hidden = n===1; $("next").textContent = n===3 ? "Send nomination" : "Next";
+  $("hero").style.display = n===1 ? "flex" : "none";
+  $("err").classList.remove("on"); scrollTo(0,0);
+}
+function check(){
+  const sec = $(STEPS[step-1]); let bad = null;
+  sec.querySelectorAll("[required]").forEach(el=>{
+    const v = el.type==="checkbox" ? el.checked : el.value.trim();
+    const okEmail = el.type!=="email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    const fail = !v || !okEmail;
+    if (el.type!=="checkbox") el.classList.toggle("bad", fail);
+    if (fail && !bad) bad = el;
+  });
+  if (bad){ $("err").textContent = bad.type==="checkbox" ? "Please tick the box to confirm." : bad.type==="email" && bad.value ? "That email doesn't look quite right." : "Please fill in the highlighted boxes."; $("err").classList.add("on"); bad.focus(); return false; }
+  return true;
+}
+$("back").onclick = () => go(step-1);
+$("next").onclick = async () => {
+  if (!check()) return;
+  if (step < 3) return go(step+1);
+  $("next").disabled = true;
+  const v = id => $(id).value.trim();
+  const payload = {a:"nominate", name:v("name"), email:v("email"), know:v("know"), confirm:"I confirm", first:v("first"), init:v("init"), age:v("age"), where:v("where"), sport:v("sport"), impact:v("impact"), parent:v("parent"), items:[1,2,3,4,5].map(n=>v("i"+n)), more:v("more"), hp:$("hp").value};
+  let ok = true;
+  if (!PREVIEW) { try { await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}); } catch(e){ ok = false; } }
+  if (!ok){ $("err").textContent = "That didn't go through. Please try again."; $("err").classList.add("on"); $("next").disabled = false; return; }
+  STEPS.forEach(id=>$(id).classList.remove("on")); $("nav").style.display="none"; document.querySelector(".steps").style.display="none";
+  $("dTitle").textContent = v("first") + " is on the list!";
+  $("sDone").classList.add("on"); scrollTo(0,0);
+};
+</script>
+</body>
+</html>
