@@ -67,7 +67,7 @@ textarea.in{min-height:84px;resize:vertical}
   <h1>Did it all <em>fit?</em></h1>
   <p id="intro">Kids grow fast. If anything from her locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll send next steps.</p>
   <p class="calm"><em>Don't worry about upsetting the people who gave the gifts. Getting it right from here is our job, and we're happy to do it.</em></p>
-  <span class="clock" id="clock">⏱ Open for 7 days</span>
+  <span class="clock" id="clock">⏰ Open for 7 days</span>
   <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
   <div class="card">
     <span class="lb">Anything else we should know? (optional)</span>
@@ -116,11 +116,13 @@ show("sLoad");
   } catch (e) {}
   if (!girl) return show("sBad");
   const first = girl.name.split(" ")[0];
-  const left = D ? Math.ceil((new Date(D+"T00:00:00").getTime() + 7*864e5 - Date.now())/864e5) : 7;
+  const end = D ? new Date(new Date(D+"T00:00:00").getTime() + 8*864e5) : null;
+  const left = end ? Math.ceil((end.getTime() - Date.now())/864e5) : 8;
+  const lastDay = end ? new Date(end.getTime() - 864e5).toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}) : "";
   if (left <= 0 && !PREVIEW) return show("sShut");
   $("kick").textContent = "Locker " + girl.n + " · " + first;
   $("intro").textContent = "Kids grow fast. If anything from " + first + "'s locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll send next steps.";
-  $("clock").textContent = "⏱ " + (left >= 7 ? "Open for 7 days" : left === 1 ? "Last day to tell us" : left + " days left to tell us");
+  $("clock").textContent = left === 1 ? "⏰ Today is the last day to tell us" : lastDay ? "⏰ Open until " + lastDay : "⏰ Open for 7 days";
   const items = girl.items.filter(i => i.claimed);
   $("list").innerHTML = items.map((it,i) => `
     <div class="item" data-i="${i}">
