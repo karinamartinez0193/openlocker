@@ -134,6 +134,7 @@ function go(n){
   $("err").classList.remove("on"); scrollTo(0,0);
 }
 function check(){
+  if (PREVIEW) return true;
   const sec = $(STEPS[step-1]); let bad = null;
   sec.querySelectorAll("[required]").forEach(el=>{
     const v = el.type==="checkbox" ? el.checked : el.value.trim();
