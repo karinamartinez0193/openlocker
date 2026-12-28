@@ -58,7 +58,7 @@ textarea.in{min-height:84px;resize:vertical}
 <section class="scr" id="sForm">
   <small class="k" id="kick">Locker</small>
   <h1>Did it all <em>fit?</em></h1>
-  <p id="intro">Kids grow fast. If anything from her locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll take care of it from here.</p>
+  <p id="intro">Kids grow fast. If anything from her locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll send next steps.</p>
   <span class="clock" id="clock">⏱ Open for 7 days</span>
   <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
   <div class="card">
@@ -110,7 +110,7 @@ show("sLoad");
   const left = D ? Math.ceil((new Date(D+"T00:00:00").getTime() + 7*864e5 - Date.now())/864e5) : 7;
   if (left <= 0 && !PREVIEW) return show("sShut");
   $("kick").textContent = "Locker " + girl.n + " · " + first;
-  $("intro").textContent = "Kids grow fast. If anything from " + first + "'s locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll take care of it from here.";
+  $("intro").textContent = "Kids grow fast. If anything from " + first + "'s locker doesn't fit or isn't right, tap it below and tell us what she needs. We'll send next steps.";
   $("clock").textContent = "⏱ " + (left >= 7 ? "Open for 7 days" : left === 1 ? "Last day to tell us" : left + " days left to tell us");
   const items = girl.items.filter(i => i.claimed);
   $("list").innerHTML = items.map((it,i) => `
