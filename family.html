@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Locker · Family form</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Tell us what she needs and where to bring it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff7a1;--l:#f3c5f6;--pk:#ff2d6f;--g:#b8f5c8;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--y);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.prev{background:#000;color:var(--y);font-weight:800;font-size:12px;text-align:center;padding:6px}
+.top{background:#000;color:var(--y);padding:14px 18px;font-weight:900;font-size:17px}.top a{color:inherit;text-decoration:none}
+.wrap{max-width:580px;margin:0 auto;padding:26px 16px 56px;display:flex;flex-direction:column;gap:18px}
+small.k{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0;font-weight:900;font-size:clamp(34px,10vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+h1 em{font-style:normal;background:var(--pk);color:#fff;border:3px solid #000;border-radius:10px;padding:0 .14em;display:inline-block;transform:rotate(-1.5deg)}
+h2{margin:0;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:-.02em}
+p{margin:0}
+.steps{display:flex;gap:8px}
+.steps i{flex:1;height:10px;border:3px solid #000;border-radius:999px;background:#fff}
+.steps i.on{background:var(--pk)}
+.card{background:#fff;border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:18px;display:flex;flex-direction:column;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.lb{font-weight:800;font-size:16.5px;line-height:1.3;color:#000}
+.lb b{color:var(--pk)}
+.hint{font-size:15px;color:#222;line-height:1.4;margin-top:-2px}
+input.in,textarea.in{width:100%;min-height:52px;border:3px solid #000;border-radius:12px;padding:10px 12px;font-size:16px;background:#fff}
+textarea.in{min-height:96px;resize:vertical}
+.in.bad{border-color:var(--pk);background:#fff0f4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:3px solid #000;border-radius:999px;background:#fff;padding:10px 15px;font-weight:800;font-size:15.5px;text-align:left}
+.chip[aria-checked=true]{background:#000;color:var(--y)}
+.chips.bad .chip{border-color:var(--pk)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--l);border:3px solid #000;border-radius:14px;padding:14px;font-weight:700;font-size:16px;line-height:1.4;cursor:pointer}
+.chk input{flex:none;width:26px;height:26px;accent-color:var(--pk);margin:0}
+.note{background:var(--pk);color:#fff;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;padding:16px;font-size:16px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+.note b{font-size:18px;font-weight:900}
+.item{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border:3px solid #000;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--y);margin-top:9px}
+.item:first-child .num{background:var(--pk);color:#fff}
+.item textarea.in{min-height:64px}
+.btns{display:flex;gap:12px}
+.btn{min-height:58px;border:3px solid #000;border-radius:999px;background:var(--pk);color:#fff;font-weight:900;font-size:17px;text-transform:uppercase;box-shadow:4px 4px 0 #000;flex:1;padding:0 18px}
+.btn.back{background:#fff;color:#000;flex:0 0 auto}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}.btn[disabled]{opacity:.5}
+.msg{display:none;background:#ffe3ec;border:3px solid var(--pk);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}.msg.on{display:block}
+.scr{display:none;flex-direction:column;gap:18px}.scr.on{display:flex}
+.fine{font-size:14px;color:#222}
+.done{background:var(--g);border:3px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.done .big{font-size:56px;line-height:1}
+a.btn{display:grid;place-items:center;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.card.last{background:var(--l)}.last .chips{flex-direction:column}.last .chip{width:100%;border-radius:14px;min-height:50px}
+
+:root{color-scheme:light}[hidden]{display:none!important}
+.sz{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mvp{background:var(--l)}.mvp h3,.card h3{margin:0;font-weight:900;font-size:19px;line-height:1.2}
+.tagm{align-self:flex-start;background:var(--pk);color:#fff;border:3px solid #000;border-radius:8px;font-weight:900;font-size:13px;padding:3px 10px;transform:rotate(-2deg)}
+.more{border:3px solid #000;border-radius:14px;padding:0 14px;background:#fff}
+.more>summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"+";font-weight:900;font-size:22px}.more[open]>summary::after{content:"×"}
+.more>div{display:flex;flex-direction:column;gap:16px;padding:4px 0 16px}
+.add{min-height:54px;border:3px dashed #000;border-radius:16px;background:transparent;font-weight:900;width:100%}
+.rm{background:none;border:0;text-decoration:underline;font-weight:700;min-height:44px;padding:0;align-self:flex-start}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.saved{font-size:14px;font-weight:700;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prev" id="prev" hidden>PRACTICE COPY · nothing gets saved or sent</div>
+<div class="top"><a href="https://theopenlocker.com">OPEN LOCKER</a></div>
+<main class="wrap">
+  <div id="hero" style="display:flex;flex-direction:column;gap:12px">
+    <h1><span id="hName">She</span>'s <em>in!</em></h1>
+    <p>Let's fill her locker. A parent or legal guardian should fill this out. We save your answers on this phone as you go, so you can stop and come back.</p>
+    <p class="fine">Your contact details and address stay private.</p>
+  </div>
+  <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="lb" id="stepL" aria-live="polite"></p>
+  <div id="form"></div>
+  <section class="scr" id="sDone">
+    <div class="done"><div class="big">💛</div><h2 id="dTitle"></h2><p>Thank you! We'll look over her list and reach out if we have a question.</p></div>
+    <a class="btn" href="https://theopenlocker.com">See Open Locker</a>
+  </section>
+  <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" id="err" role="alert"></div>
+  <div class="btns" id="nav"><button class="btn back" id="back" hidden>Back</button><button class="btn" id="next">Next</button></div>
+</main>
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbzp1tf96PDCs9_FwGiFqoE1YzkVWzF8hkNZr76zjWW31CxOk-44yVYeR8LnSjregIpjPA/exec";
+// Her link looks like theopenlocker.com/family.html#vivienne-g, so her name is already filled in.
+const PREVIEW=!/(^|\.)theopenlocker\.com$/.test(location.hostname)||new URLSearchParams(location.search).get("preview")==="1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY=(location.hash.slice(1).match(/^[a-z0-9-]{2,40}$/)||[""])[0];
+const kp=KEY.split("-"),cap=s=>s?s[0].toUpperCase()+s.slice(1):"";
+const STORE="olfam:"+(KEY||"form");
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const blank=()=>({step:1,n:1,id:newId(),v:{first:cap(kp[0]),init:kp.length>1&&kp[kp.length-1].length===1?kp[kp.length-1].toUpperCase():""}});
+let S=blank(),busy=false;
+if(!PREVIEW)try{const d=JSON.parse(localStorage.getItem(STORE));if(d&&d.v)S=d}catch(e){}
+const save=()=>{if(!PREVIEW)try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
+const her=()=>(S.v.first||"").trim()||"her";
+
+const T=(k,l,o={})=>`<div class="f"><label class="lb" for="${k}">${l}${o.r?" <b>*</b>":o.q?"":" (optional)"}</label>${o.h?`<span class="hint">${o.h}</span>`:""}${o.area?`<textarea class="in" id="${k}" ${o.r?"required":""} placeholder="${esc(o.p||"")}">${esc(S.v[k])}</textarea>`:`<input class="in" id="${k}" value="${esc(S.v[k])}" ${o.r?"required":""} placeholder="${esc(o.p||"")}" ${o.a||""}>`}</div>`;
+const C=(k,l,opts,o={})=>{const cur=S.v[k]||(o.multi?[]:"");return `<div class="f" style="gap:10px"><span class="lb" id="${k}L">${l}${o.r?" <b>*</b>":o.q?"":" (optional)"}</span>${o.h?`<span class="hint">${o.h}</span>`:""}<div class="chips" id="${k}" role="${o.multi?"group":"radiogroup"}" aria-labelledby="${k}L" ${o.r?'data-req="1"':""}>${opts.map(x=>{const[val,lab]=Array.isArray(x)?x:[x,x];return `<button type="button" class="chip" role="${o.multi?"checkbox":"radio"}" aria-checked="${o.multi?cur.includes(val):cur===val}" data-k="${k}" data-v="${esc(val)}" ${o.multi?'data-m="1"':""}>${esc(lab)}</button>`}).join("")}</div></div>`};
+const SZ=(k,l,kinds,ph)=>`<div class="sz">${C(k+"K",l,[...kinds,["N/A","Doesn't need it"]],{r:1})}${S.v[k+"K"]&&S.v[k+"K"]!=="N/A"?`<input class="in" id="${k}S" required aria-label="${l}, size" placeholder="${ph}" value="${esc(S.v[k+"S"])}">`:""}</div>`;
+const IT=(p,req)=>T(p+"n","What is it?",{r:req,q:1,p:p==="m"?"Example: fastpitch bat":"Example: practice shorts"})+`<div class="row2">${T(p+"s","Size",{q:1,p:"Example: youth M"})}${T(p+"c","Color",{q:1,p:"Example: pink, or any"})}</div>`+T(p+"l","Link",{p:"Paste a link from a store",a:'inputmode="url"'});
+
+const STEPS=[
+["You",()=>`<div class="card">${T("name","Your full name",{r:1,a:'autocomplete="name"'})}${C("rel","Your relationship to her",["Parent","Legal guardian","Other caregiver"],{r:1})}${T("phone","Your phone number",{r:1,a:'type="tel" autocomplete="tel"'})}${T("email","Your email",{r:1,a:'type="email" autocomplete="email"'})}${C("reach","Best way to reach you",["Text","Phone call","Email"],{r:1})}</div>`],
+["Her",()=>`<div class="card"><div class="row2">${T("first","Her first name",{r:1})}${T("init","Last initial",{r:1,a:'maxlength="2"'})}</div><div class="row2">${T("age","Her age",{r:1,a:'inputmode="numeric" maxlength="2"'})}${T("sport","Her sport",{r:1,p:"Example: Softball"})}</div>${T("team","Team or club name")}${T("colors","Favorite colors or brands",{r:1})}${T("athlete","Favorite athlete")}${T("about","What should we know about her?",{area:1,h:"What she's like, what she's working on, what makes her laugh."})}</div>`],
+["Her sizes",()=>`<div class="card">${SZ("shoe","Shoes or cleats",["Youth","Women's","Men's"],"Size, example: 5.5")}${SZ("top","Tops",["Youth","Women's","Men's"],"Size, example: Medium")}${SZ("bot","Shorts or pants",["Youth","Women's","Men's"],"Size, example: Medium")}</div>
+<details class="more" ${S.v.glove||S.v.hand||S.v.other?"open":""}><summary>Gloves, bats and other sizes</summary><div>${T("glove","Glove size",{q:1})}${C("hand","Which hand does she use?",["Right","Left","Both"],{q:1})}${T("other","Any other sizes",{q:1,p:"Bat length, ball size, jersey number"})}</div></details>`],
+["Her wish list",()=>`<p>A name and a size is enough. A link to a regular store helps us get the exact one. Everything has to be new, so please skip resale sites.</p>
+<div class="card mvp"><span class="tagm">MVP ITEM</span><p>The one big piece of gear she's been wishing for.</p>${IT("m",1)}${T("mx","Anything else about this one?")}</div>
+<h2>Everyday items</h2><p>Up to 5 things she'll use all the time, like socks, practice clothes or a ball.</p>
+${Array.from({length:S.n},(_,i)=>`<div class="card"><div class="hd"><h3>Item ${i+1}</h3>${i===S.n-1&&i>0?'<button type="button" class="rm" data-a="rm">Remove</button>':""}</div>${IT("i"+(i+1),i===0)}</div>`).join("")}
+${S.n<5?'<button type="button" class="add" data-a="add">+ Add another item</button>':""}
+<div class="card">${C("sub","If something sells out, can we pick a similar one in her size?",[["Yes","Yes, go for it"],["Please check with me first","Ask me first"]],{r:1})}${C("stores","Which stores carry what she needs?",["DICK’S Sporting Goods","Nike","Amazon","Target","Walmart","Big 5 Sporting Goods"],{multi:1,h:"Some supporters give gift cards. Pick all that work."})}${T("store2","Another store",{p:"Example: a golf or fencing shop"})}</div>`],
+["Delivery",()=>`<div class="card">${T("street","Street address",{r:1,a:'autocomplete="address-line1"'})}${T("apt","Apartment or unit",{a:'autocomplete="address-line2"'})}<div class="row2">${T("city","City",{r:1,a:'autocomplete="address-level2"'})}${T("zip","ZIP code",{r:1,a:'inputmode="numeric" autocomplete="postal-code" maxlength="10"'})}</div>${T("dnote","Gate code, parking or anything else")}</div>
+<div class="card">${C("times","When are you usually around?",["Weekday mornings","Weekday afternoons","Weekday evenings","Weekends"],{r:1,multi:1,h:"Pick all that work."})}${T("away","Any dates you'll be away?")}${C("surprise",`Is this a surprise for ${esc(her())}?`,[["Yes","Yes, keep it secret"],["No","No, she knows"]],{r:1})}</div>`],
+["Your choices",()=>`<p>These are up to you. Nothing here changes the gear she gets.</p><div class="card">${C("show","What name should her list use?",["First name and last initial","First name only","Nickname or alias"],{r:1})}${S.v.show==="Nickname or alias"?T("nick","What should we call her?",{r:1}):""}
+${C("story","Can we share her story on social media?",[["Yes, you can share her story using the name I approved for the gift list","Yes, with the name above"],["Yes, anonymously","Yes, without her name"],["Please show me the story and ask for my approval before posting","Show me first"],["No, please keep her story private","No"]],{r:1})}
+${C("photo","Can we take photos or video at delivery?",["Yes","Ask me first","No"],{r:1})}
+${S.v.photo&&S.v.photo!=="No"?C("post","Can we post them publicly?",["Yes","Ask me first","No"],{r:1}):""}</div>
+<label class="chk"><input type="checkbox" id="ok" required ${S.v.ok?"checked":""}><span>I'm her parent or legal guardian, and everything here is right.</span></label>`]
+];
+const N=STEPS.length;
+function draw(){
+  $("form").innerHTML=`<section class="scr on"><h2>${S.step===1?"About you":S.step===2?"About her":STEPS[S.step-1][0]}</h2>${STEPS[S.step-1][1]()}</section>`;
+  document.querySelectorAll(".steps i").forEach((e,i)=>e.classList.toggle("on",i<S.step));
+  $("stepL").textContent=`Step ${S.step} of ${N}`;
+  $("back").hidden=S.step===1;$("next").textContent=S.step===N?"Send it":"Next";
+  $("hero").hidden=S.step>1;$("hero").style.display=S.step>1?"none":"flex";
+  $("hName").textContent=KEY?cap(kp[0]):"She";
+}
+const fail=t=>{$("err").textContent=t;$("err").classList.add("on")};
+const clear=()=>$("err").classList.remove("on");
+function go(n){S.step=n;save();draw();clear();scrollTo(0,0)}
+document.addEventListener("input",e=>{const t=e.target;if(!t.id||t.id==="hp"||!t.closest("#form"))return;S.v[t.id]=t.type==="checkbox"?t.checked:t.value;t.classList.remove("bad");save()});
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip[data-k]");
+  if(c){const k=c.dataset.k,v=c.dataset.v;
+    if(c.dataset.m){const a=S.v[k]||[];S.v[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else S.v[k]=v;
+    save();const y=scrollY,ds=[...document.querySelectorAll("#form details")].map(d=>d.open);draw();document.querySelectorAll("#form details").forEach((d,i)=>{if(ds[i])d.open=true});scrollTo(0,y);
+    const again=[...document.querySelectorAll(".chip")].find(x=>x.dataset.k===k&&x.dataset.v===v);if(again)again.focus({preventScroll:true});return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="add"){S.n++;save();const y=scrollY;draw();scrollTo(0,y);$("i"+S.n+"n").focus()}
+  if(b.dataset.a==="rm"){["n","s","c","l"].forEach(x=>delete S.v["i"+S.n+x]);S.n--;save();const y=scrollY;draw();scrollTo(0,y)}
+});
+function check(){
+  if(PREVIEW)return true;
+  let bad=null,why="Please fill in the highlighted boxes.";
+  $("form").querySelectorAll("[required],[data-req]").forEach(el=>{
+    let miss;
+    if(el.dataset.req){const v=S.v[el.id];miss=!v||!v.length}
+    else if(el.type==="checkbox")miss=!el.checked;
+    else{const v=el.value.trim();miss=!v;
+      if(v&&el.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){miss=true;if(!bad)why="That email doesn't look quite right."}
+      if(v&&el.type==="tel"&&v.replace(/\D/g,"").length<10){miss=true;if(!bad)why="That phone number looks too short."}}
+    el.classList.toggle("bad",miss);
+    if(miss&&!bad){bad=el;if(el.type==="checkbox")why="Please tick the box to confirm."}
+  });
+  if(!bad)return true;
+  fail(why);const f=bad.matches(".chips")?bad.querySelector("button"):bad;f.focus({preventScroll:true});bad.scrollIntoView({block:"center"});return false;
+}
+const tv=k=>String(S.v[k]??"").trim();
+const size=k=>S.v[k+"K"]==="N/A"?"N/A":[tv(k+"K"),tv(k+"S")].filter(Boolean).join(" ");
+const item=p=>[tv(p+"n"),tv(p+"s"),tv(p+"c")].filter(Boolean).join(", ");
+function payload(){
+  const o={a:"family",id:S.id,key:KEY,hp:$("hp").value,name:tv("name"),rel:tv("rel"),phone:tv("phone"),email:tv("email"),reach:tv("reach"),
+    girl:(tv("first")+" "+tv("init").replace(/\./g,"").toUpperCase()).trim()+(tv("init")?".":""),age:tv("age"),sport:tv("sport")+(tv("team")?" ("+tv("team")+")":""),colors:tv("colors"),athlete:tv("athlete"),about:tv("about"),
+    shoe:size("shoe"),top:size("top"),bottom:size("bot"),glove:tv("glove"),hand:tv("hand"),other:tv("other"),
+    mvp:item("m"),mvpLink:tv("ml"),mvpNote:tv("mx"),sub:tv("sub"),stores:[...(S.v.stores||[]),tv("store2")].filter(Boolean).join(", "),
+    address:[tv("street"),tv("apt")].filter(Boolean).join(", "),city:[tv("city"),tv("zip")].filter(Boolean).join(" "),dnote:tv("dnote"),times:(S.v.times||[]).join(", "),away:tv("away"),surprise:tv("surprise"),
+    show:tv("show"),nick:S.v.show==="Nickname or alias"?tv("nick"):"",story:tv("story"),photo:tv("photo"),post:S.v.photo==="No"?"No":tv("post"),ok:S.v.ok?"yes":""};
+  for(let i=1;i<=5;i++){o["i"+i]=i<=S.n?item("i"+i):"";o["l"+i]=i<=S.n?tv("i"+i+"l"):""}
+  return o;
+}
+$("back").onclick=()=>go(S.step-1);
+$("next").onclick=async()=>{
+  clear();if(busy||!check())return;
+  if(S.step<N)return go(S.step+1);
+  const p=payload();
+  if(!PREVIEW){
+    busy=true;$("next").disabled=true;$("next").textContent="Sending…";
+    let r=null;try{const q=await fetch(API,{method:"POST",body:new URLSearchParams(p)});r=await q.json()}catch(e){}
+    busy=false;$("next").disabled=false;$("next").textContent="Send it";
+    // Only say thank you once it is really saved.
+    if(!r||!r.ok)return fail("That didn't go through. Your answers are still here, so please tap Send it again.");
+    try{localStorage.removeItem(STORE)}catch(e){}
+  }
+  $("form").innerHTML="";$("nav").style.display="none";document.querySelector(".steps").style.display="none";$("stepL").hidden=true;
+  $("dTitle").textContent=(tv("first")||"She")+"'s form is in!";$("sDone").classList.add("on");scrollTo(0,0);
+  if(window.afterPreview)window.afterPreview(p);
+};
+$("prev").hidden=!PREVIEW;
+const start=d=>{if(PREVIEW&&d&&d.v)S=d;draw()};
+if(PREVIEW)window.claude?.hot?.snapshot?.(()=>S);
+if(PREVIEW&&window.claude?.hot?.ready)window.claude.hot.ready(start);else start();
+}
+</script>
+</body>
+</html>
