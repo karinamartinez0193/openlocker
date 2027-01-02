@@ -364,7 +364,7 @@ async function load(){
   renderTabs();draw();renderPick();
   view('player'); /* family notes now live at /note.html */
   if(DEMO){setGirl(Q.get('name')||'Angela',L||'26',Q.get('sport')||'Soccer');draw();return}
-  const dead="This link isn't working. Email hello@wearedrafted.co and we'll send you a new one.";
+  const dead="This link isn't working. Email hello@theopenlocker.com and we'll send you a new one.";
   if(!L||!C)return fail(dead);
   let r;
   try{r=await fetch(EXEC+'?a=avinfo&l='+encodeURIComponent(L)+'&code='+encodeURIComponent(C)).then(x=>x.json())}
